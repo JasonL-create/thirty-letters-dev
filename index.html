@@ -99,7 +99,7 @@ html[data-tl-look="night"] a{color:var(--tl-accent)}
 html[data-tl-look="night"] :is(#board,#bank) .tile:not(.empty):not(.used):not(.flash):not(.solve-flash){background:linear-gradient(165deg,#345640,#203d2b);color:#e6d8bf;border-color:#45634d;box-shadow:inset 0 1px 0 #ffffff30,inset 0 -2px 0 #0003,0 2px 3px #0005}
 html[data-tl-look="night"] :is(#board,#bank) .tile:not(.empty):not(.used):not(.flash):not(.solve-flash) small{color:#d0c3ab}
 html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
-</style><script id="appearancePreviewScript">(()=>{const key=DEV?'tl-dev-appearance-preview':'tl-appearance';const root=document.documentElement;function apply(v){if(v==='classic'||v==='night')root.dataset.tlLook=v;else delete root.dataset.tlLook;document.querySelector('meta[name="theme-color"]').content=v==='night'?'#2e2e2e':'#F9F6EE';}let v='classic';try{v=localStorage.getItem(key)||v}catch(e){}if(!(DEV?['original','classic','night']:['original','classic']).includes(v))v='classic';apply(v);document.addEventListener('DOMContentLoaded',()=>{const section=document.getElementById('tlAppearancePreview'),select=document.getElementById('tlAppearanceChoice');section.hidden=false;if(DEV)select.add(new Option('Dark Mode (preview)','night'));select.value=v;select.addEventListener('change',()=>{v=select.value;apply(v);try{localStorage.setItem(key,v)}catch(e){}});});})();</script><style id="leaderboardFullHeight62be">
+</style><script id="appearancePreviewScript">(()=>{const key=DEV?'tl-dev-appearance-preview':'tl-appearance';const root=document.documentElement;function apply(v){if(v==='classic'||v==='night')root.dataset.tlLook=v;else delete root.dataset.tlLook;document.querySelector('meta[name="theme-color"]').content=v==='night'?'#2e2e2e':'#F9F6EE';}let v='classic';if(!(DEV?['original','classic','night']:['original','classic']).includes(v))v='classic';apply(v);document.addEventListener('DOMContentLoaded',()=>{const section=document.getElementById('tlAppearancePreview'),select=document.getElementById('tlAppearanceChoice');section.hidden=false;if(DEV)select.add(new Option('Dark Mode (preview)','night'));select.value=v;select.addEventListener('change',()=>{v=select.value;apply(v);});});})();</script><style id="leaderboardFullHeight62be">
 #raceDialog[open]{display:flex;flex-direction:column;overflow:hidden;max-width:none;min-height:0}
 #raceDialog>header,#groupRankLabel,#rankDetailName53,#raceFooter{flex-shrink:0}
 #rankDetail53{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
@@ -350,4 +350,16 @@ html[data-tl-look="night"] #board .tile.flash:not(.solve-flash){background:#d9c6
 html[data-tl-look="night"] #board .tile.flash:not(.solve-flash) small{color:#29382e}
 html[data-tl-look="night"] #dailyPreview{background:var(--tl-bg);color:var(--tl-ink);border-color:var(--tl-edge)}
 html[data-tl-look="night"] #dailyPreview .dp-tools{background:var(--tl-panel);border-color:var(--tl-edge)}
+</style><style id="release62bi">
+html[data-tl-look="night"] #dailyPreview{background:#f5efe1;color:#2e2e2e;border-color:#bcb4a4;color-scheme:light}
+html[data-tl-look="night"] #dailyPreview .dp-tools{background:#eee9df;border-color:#d4cbb9}
+html[data-tl-look="night"] #dailyPreview small{color:#6c6b60}
+html[data-tl-look="night"] #dailyPreview button{background:#f9f6ee;color:#2e2e2e;border-color:#d4cbb9}
+html[data-tl-look="night"] #dailyPreview .dp-start{background:#1f6b5b;color:white}
+html[data-tl-look="night"] #dailyPreview .dp-start:disabled{background:#aaa;color:white}
+html[data-tl-look="night"] #dailyPreview .dp-link{background:none;color:#1f6b5b}
+html[data-tl-look="night"] #dailyPreview [style*="color:#1F6B5B"],html[data-tl-look="night"] #dailyPreview [style*="color: #1F6B5B"]{color:#1f6b5b!important}
+html[data-tl-look="night"] main.resting,html[data-tl-look="night"] main.resting>header{background:#f9f6ee;color:#2e2e2e;color-scheme:light;--tl-ink:#2e2e2e;--tl-muted:#77776e;--tl-accent:#1f6b5b}
+html[data-tl-look="night"] main.resting :is(#dailyWelcome,#overnight){color:#2e2e2e}
+html[data-tl-look="night"] main.resting :is(#previousWinner,#overnightWinner){background:#e6d8bf;color:#1f6b5b}
 </style></body></html>
