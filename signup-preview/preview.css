@@ -1,0 +1,19 @@
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2E2E2E;background:#F9F6EE;--green:#1F6B5B;--line:#d4cbb9;--muted:#77776e;--panel:#fffdf7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh}button,input,select{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer}input,select,button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9bc7b7;outline-offset:2px}[hidden]{display:none!important}
+.dev-note{background:var(--green);color:white;text-align:center;font-size:11px;letter-spacing:.25px;font-weight:650;padding:7px 12px}
+main{width:min(100%,440px);margin:0 auto;padding:28px 22px 30px}
+.brand{display:flex;gap:12px;align-items:center;justify-content:center}.brand img{border-radius:12px}.brand strong{font-size:25px;line-height:.95;letter-spacing:-.5px;font-weight:850}.brand strong span{color:var(--green)}
+.tagline{text-align:center;margin:11px 0 24px;font-weight:550;color:#66655c;font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 23px;box-shadow:0 3px 12px #4b433410}
+h1{font-size:25px;letter-spacing:-.7px;margin:0 0 8px;line-height:1.2}.intro{font-size:14px;color:#68685f;line-height:1.45;margin:0 0 20px}
+.invite{font-size:12px;color:var(--green);background:#ebf3ec;border:1px solid #ccdccc;border-radius:7px;padding:8px 10px;margin:0 0 18px;font-weight:650}.invite span{margin-right:7px}
+form{display:flex;flex-direction:column;gap:8px}label{font-weight:650;font-size:14px;margin-top:7px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}.label-hint{font-size:11px;font-weight:400;color:var(--muted)}input,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:7px;padding:12px;min-height:46px;font-size:16px}input::placeholder{color:#9b9a91}select:invalid{color:#9b9a91}
+.password-control{display:flex;position:relative}.password-control input{padding-right:64px}.password-control button{position:absolute;right:5px;top:5px;bottom:5px;border:0;color:var(--green);background:transparent;padding:0 10px;font-weight:650;font-size:13px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+#code-group{display:grid;gap:8px}
+.status{color:#a44a34;font-size:13px;margin:0;line-height:1.45}.status:empty{display:none}
+.primary{border:1px solid var(--green);border-radius:7px;padding:13px 14px;min-height:47px;background:var(--green);color:white;font-weight:750;width:100%;margin-top:12px}
+.signin{margin:19px 0 0;text-align:center;font-size:14px;color:#66655c}a{color:var(--green);font-weight:650;text-underline-offset:3px}
+footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin-top:19px}footer p{margin:0 0 9px}
+.success{text-align:center}.success-mark{margin:0 auto 14px;width:50px;height:50px;display:grid;place-items:center;background:#e6f0e7;border:1px solid #a1c4af;border-radius:50%;font-size:27px;color:var(--green)}.success p{line-height:1.5}.success .hint{margin-top:14px}
+@media(max-width:380px){main{padding:20px 14px}.panel{padding:20px 16px}.tagline{margin-bottom:18px}}

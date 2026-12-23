@@ -1,0 +1,7 @@
+# Signup UX preview (DEV)
+
+A standalone, non-networked prototype. Open `signup-preview/?invite=demo` to preview an invitation already included in a link; open `signup-preview/` for the old-code path. Use fictional credentials and a sample code. Submitting only demonstrates a success screen, creates no accounts, and sends/stores nothing. The existing DEV play/sign-in flow and LIVE registration are unchanged.
+
+Proposed rollout: remain invite-only during the next beta, allow a reusable link with server-side max redemptions, expiry and revocation, preserve existing unredeemed codes, and later enable open registration intentionally. Keep username/password and state on the form for now; the existing regional leaderboard uses US states and defaults unconfigured accounts to Oregon. Keep username rules and the existing account IDs for current players. Do not require email verification on initial creation; before public launch, design an optional verified recovery method and an explicit account recovery flow. Rate-limit and protect signup server-side, never rely on hiding invite fields or a DEV URL for access control. Do not deploy a new account-creation endpoint until the backend authorizes it, including username uniqueness, transaction/compensating cleanup, and safe handling of existing auth sessions. DEV and LIVE currently share auth and player records; the preview does not write to either.
+
+Run `node signup-preview/test.cjs` in the DEV repository to validate both preview paths, password toggle, input validation, and reset.
