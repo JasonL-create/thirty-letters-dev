@@ -294,7 +294,8 @@ $('simulate60a').onclick=()=>{
       btn.disabled=false
     }
   };
-$('devControls57').hidden=!DEV;
+$('devControls57').hidden=true;
+let devAdminAccess=false;
   let refreshing=false,publishing=false,dirty=false,lastSent='',lastFetch=0,finalReady=false,rankBusy=false;
 async function fetchOfficialStats(){
     if(!liveUser)return;
@@ -1020,11 +1021,15 @@ $('feedbackForm').addEventListener('submit',async e=>{
   async function unlock(name){
     let session=await client.auth.getSession();
     if(DEV){
-      let access=await client.rpc('tl_is_admin');
-      if(access.error||access.data!==true){
+      const access=await client.rpc('tl_can_play_dev');
+      if(access.error)throw access.error;
+      if(access.data!==true){
         await client.auth.signOut({scope:'local'});
-        throw Error('Private development site: admin access required.');
+        throw Error('Private development site: test player access required.');
       }
+      const adminAccess=await client.rpc('tl_is_admin');
+      devAdminAccess=!adminAccess.error&&adminAccess.data===true;
+      $('devControls57').hidden=!devAdminAccess;
     }
     liveUser=session.data.session.user.id;
     await refreshPuzzle();
@@ -1095,10 +1100,10 @@ function syncMode(){
     $('betaCode').disabled=!fresh;
     $('betaPassword').autocomplete=fresh?'new-password':'current-password';
     $('betaPasswordLabel').textContent=fresh?'Create Password':'Password';
-    $('betaName').placeholder=fresh?'Choose a username (3–24 characters)':'Enter your username';
+    $('betaName').placeholder=fresh?'Choose a username (3–24 characters)':DEV?'Enter your email or username':'Enter your username';
     $('betaPassword').placeholder=fresh?'At least 8 characters':'Enter your password';
     join.textContent=fresh?'Create Account':'Sign In';
-    message(fresh?'Enter your invitation to join.':'Sign in with your username and password.');
+    message(fresh?'Enter your invitation to join.':DEV?'Sign in with your email or username and password.':'Sign in with your username and password.');
   }
 $('authMode').onchange=syncMode;
 let signingOut=false;
@@ -1276,7 +1281,7 @@ $('signOutButton').onclick=async()=>{
 };
 
 async function authCall(action,password,username){
-    let {data,error}=await client.functions.invoke('player-auth',{body:{action,password,username}});
+    let {data,error}=await client.functions.invoke(DEV&&action==='login'?'player-email-auth':'player-auth',{body:{action,password,username}});
     if(error){
       let detail;
       try{
@@ -1325,8 +1330,14 @@ form.addEventListener('submit',async e=>{
     let password=$('betaPassword').value;
     try{
       if(DEV||$('authMode').value==='login'){
-        let d=await authCall('login',password,$('betaName').value);
-        let r=await client.auth.setSession({access_token:d.access_token,refresh_token:d.refresh_token});
+        const identifier=$('betaName').value.trim();
+        let r;
+        if(DEV&&identifier.includes('@')){
+          r=await client.auth.signInWithPassword({email:identifier.toLowerCase(),password});
+        }else{
+          const d=await authCall('login',password,identifier);
+          r=await client.auth.setSession({access_token:d.access_token,refresh_token:d.refresh_token});
+        }
         if(r.error)throw r.error;
       }else{
         let {data,error}=await client.auth.getSession();
