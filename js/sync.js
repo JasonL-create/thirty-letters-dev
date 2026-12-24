@@ -1071,6 +1071,14 @@ $('feedbackForm').addEventListener('submit',async e=>{
       if(typeof fitBoard==='function')fitBoard()
     })
   }
+// DEV has one public-facing account screen. The in-game gate is only
+// retained for initial session checks and connection retry.
+function openDevSignIn(reason=''){
+    const query=new URLSearchParams({mode:'login',v:'4'});
+    if(reason==='signedout')query.set('signedout','1');
+    else if(reason)query.set('reason',reason);
+    location.replace('account/?'+query.toString());
+  }
 function retry(t){
     gate.classList.remove('checking');
     message(t);
@@ -1097,6 +1105,14 @@ async function check(){
           return
         }
       }
+      if(DEV){
+        if(data.session){
+          const result=await client.auth.signOut({scope:'local'});
+          if(result.error)throw result.error;
+        }
+        openDevSignIn();
+        return;
+      }
       gate.classList.remove('checking');
       ready=true;
       fields.hidden=false;
@@ -1104,6 +1120,10 @@ async function check(){
       syncMode();
       join.disabled=false
     }catch(e){
+      if(DEV&&e.message==='Private development site: test player access required.'){
+        openDevSignIn('dev-access');
+        return;
+      }
       retry(e.message||'Could not connect.')
     }
   }
@@ -1289,7 +1309,11 @@ $('signOutButton').onclick=async()=>{
         let k=devStorage.key(i);
         if(k&&(/^(test-)?thirty-v39-/.test(k)||(/^tl-sync-meta:/.test(k))||/^thirty-started-/.test(k)||/^wordshift-race-/.test(k)||k==='thirty-v31-demo-day'))devStorage.removeItem(k);
       }
-  location.reload();
+  if(DEV){
+    // Clear only the temporary account-page session, not LIVE auth.
+    try{localStorage.removeItem('thirty-email-account-test-auth');}catch(e){}
+    openDevSignIn('signedout');
+  }else location.reload();
  }catch(e){
       note.textContent=e.message||'Could not sign out. Please try again.';
       btn.disabled=false;

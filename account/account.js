@@ -4,10 +4,17 @@ const API='https://ssktawhcaxhjqyrzggqo.supabase.co', KEY='sb_publishable_9BfTDw
 const SESSION_KEY='thirty-email-account-test-auth', PENDING_KEY='thirty-email-account-test-pending';
 const callback=location.origin+location.pathname;
 const params=new URLSearchParams(location.hash.slice(1));
-const legacyLink=params.has('invite')||new URLSearchParams(location.search).has('invite');
+const query=new URLSearchParams(location.search);
+const signedOut=query.get('signedout')==='1'&&!params.has('access_token');
+if(signedOut){
+ // Explicit sign-out must never recover a stale temporary DEV account session.
+ try{localStorage.removeItem(SESSION_KEY);}catch{}
+ history.replaceState(null,'',location.pathname+'?mode=login&v=4');
+}
+const legacyLink=params.has('invite')||query.has('invite');
 if(legacyLink)history.replaceState(null,'',location.pathname+'?mode=signup');
 sessionStorage.removeItem('thirty-test-invite');
-let mode=legacyLink||new URLSearchParams(location.search).get('mode')==='signup'?'signup':'login', busy=false, client, currentUser=null, resendEmail='', pending=null;
+let mode=!signedOut&&(legacyLink||query.get('mode')==='signup')?'signup':'login', busy=false, client, currentUser=null, resendEmail='', pending=null;
 try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null')}catch{}
 function savePending(value){pending=value;if(value)localStorage.setItem(PENDING_KEY,JSON.stringify(value));else localStorage.removeItem(PENDING_KEY);}
 function field(name,shown,required=shown){$(name+'-field').hidden=!shown;$(name).disabled=!shown;$(name).required=required;}
@@ -70,7 +77,7 @@ async function play(){
   const result=await game.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});if(result.error)throw result.error;
   // Transfer ownership of this local session to the DEV game. Do not revoke it.
   localStorage.removeItem(SESSION_KEY);
-  location.assign('../?v=62dp');
+  location.assign('../?v=62dq');
  }catch(e){try{await client.auth.startAutoRefresh();}catch{}$('message-status').textContent=readable(e);$('message-action').disabled=false;}
 }
 async function signOut(){
@@ -80,6 +87,13 @@ async function ready(user){
  currentUser=user;
  const player=await checkActive();
  if(player?.active){
+  const access=await client.rpc('tl_can_play_dev');
+  if(access.error)throw access.error;
+  if(access.data!==true){
+   await signOut();
+   status('This account does not have access to private DEV testing.');
+   return;
+  }
   if(pending?.email===user.email)savePending(null);
   message('Welcome, '+player.username+'!','Opening today’s game…','Play Thirty Letters',play);
   await play();
@@ -133,7 +147,7 @@ async function submit(){
   }else if(mode==='recovery'){
    const {data,error}=await client.auth.updateUser({password:password()});clearPassword();if(error)throw error;await ready(data.user);
   }
-  if(!$('account-form').hidden&&mode!=='finish')status('');
+  if(!$('account-form').hidden&&mode!=='finish'&&$('status').textContent==='Connecting…')status('');
  }catch(e){status(readable(e));}
  finally{busy=false;$('submit').disabled=false;}
 }
@@ -152,6 +166,7 @@ $('show-password').onclick=()=>{const visible=$('password').type==='password';$(
   const {data,error}=await client.auth.getSession();if(error)throw error;
   if(params.get('error'))throw Error('That email link is expired or invalid. Sign in or request a new link.');
   if(recovery&&data.session){currentUser=data.session.user;show('recovery');}
-  else if(data.session){await ready(data.session.user);}
+  else if(data.session&&!signedOut){await ready(data.session.user);}
+  else if(query.get('reason')==='dev-access')status('This account does not have access to private DEV testing.');
  }catch(e){status(readable(e));}finally{$('submit').disabled=false;}
 })();
