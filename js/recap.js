@@ -129,7 +129,7 @@ btn.onclick=async()=>{
     lastTryKey=key;
     busy=true;
     try{
-      const data=await window.tlRecapLoad62bz();
+      const data=await window.tlRecapLoad62bz(st.open);
       const now=window.tlRecapState62bz?.();
       if(!now||now.user!==st.user||now.date!==st.date||now.open!==st.open||now.started&&now.open||now.accepted&&now.open)return;
       if(!data||data.date!==(st.open?new Date(Date.parse(st.date+'T12:00:00Z')-86400000).toISOString().slice(0,10):st.date)){
@@ -137,6 +137,13 @@ btn.onclick=async()=>{
           window.tlRecapAccept62bz();
           clock();
         }
+        return;
+      }
+      if(st.open&&data.participated===false){
+        // No previous-day participation: keep start/play separate so today's
+        // welcome, challenge and help still appear, with no recap to dismiss.
+        window.tlRecapAccept62bz();
+        clock();
         return;
       }
       actual=true;

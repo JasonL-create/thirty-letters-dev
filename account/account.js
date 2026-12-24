@@ -65,12 +65,13 @@ async function play(){
  $('message-action').disabled=true;
  try{
   const {data:{session},error}=await client.auth.getSession();if(error||!session)throw Error('Sign in again.');
+  await client.auth.stopAutoRefresh();
   const game=window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'thirty-private-dev-auth'}});
   const result=await game.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});if(result.error)throw result.error;
   // Transfer ownership of this local session to the DEV game. Do not revoke it.
-  await client.auth.stopAutoRefresh();localStorage.removeItem(SESSION_KEY);
-  location.assign('../');
- }catch(e){$('message-status').textContent=readable(e);$('message-action').disabled=false;}
+  localStorage.removeItem(SESSION_KEY);
+  location.assign('../?v=62dp');
+ }catch(e){try{await client.auth.startAutoRefresh();}catch{}$('message-status').textContent=readable(e);$('message-action').disabled=false;}
 }
 async function signOut(){
  await client.auth.signOut({scope:'local'});currentUser=null;show('login');
@@ -78,15 +79,26 @@ async function signOut(){
 async function ready(user){
  currentUser=user;
  const player=await checkActive();
- if(player?.active){if(pending?.email===user.email)savePending(null);message('Welcome, '+player.username+'!','You are signed in. Continue to the DEV game.','Play Thirty Letters',play);$('resend').hidden=false;$('resend').textContent='Sign out';$('resend').onclick=signOut;return;}
+ if(player?.active){
+  if(pending?.email===user.email)savePending(null);
+  message('Welcome, '+player.username+'!','Opening today’s game…','Play Thirty Letters',play);
+  await play();
+  return;
+ }
  if(player&&!player.active){await signOut();status('This player account is not active.');return;}
  if(!user.email||user.email.endsWith('@players.thirtyletters.invalid')){await signOut();status('No player account was found.');return;}
  if(!user.email_confirmed_at){await signOut();status('Confirm your email before finishing registration.');return;}
  if(pending?.email===user.email&&pending.confirmationDisabled){await signOut();status('Email confirmation was disabled for this test account. Enable confirmation and use a fresh test email.');return;}
- if(pending?.email===user.email){$('username').value=pending.username;$('region').value=pending.region;}
- else {$('username').value=String(user.user_metadata?.username||'').slice(0,24);$('region').value=user.user_metadata?.region||'';}
+ // The confirmation link can open in a different email/browser app. The
+ // verified Auth user's signup details are sufficient to populate the form;
+ // the backend still independently checks eligibility and the requested profile.
+ const details=pending?.email===user.email?pending:user.user_metadata||{};
+ $('username').value=String(details.username||'').slice(0,24);
+ $('region').value=details.region||'';
  show('finish');
- if(pending?.email===user.email&&pending.username&&pending.region){try{await finish();}catch(e){status(readable(e));}}
+ if(/^[A-Za-z0-9_ -]{3,24}$/.test($('username').value.trim())&&$('region').value){
+  try{await finish();}catch(e){status(readable(e));}
+ }
 }
 async function finish(){
  const info=profile();await edge('finish',info,'player-email-pilot');
@@ -101,7 +113,7 @@ async function submit(){
    const {data,error}=await client.auth.signUp({email,password:pass,options:{emailRedirectTo:callback,data:{username:info.username,region:info.region}}});
    clearPassword();if(error)throw error;savePending({email,...info});resendEmail=email;
    if(data.session){savePending({email,...info,confirmationDisabled:true});await client.auth.signOut({scope:'local'});throw Error('Email confirmation is disabled on the backend. Enable Confirm email before continuing the pilot. The test slot was not used.');}
-   message('Check Your Email','Open the confirmation email to verify your account. Then return here to finish signup.','Sign In',()=>{show('login');$('identifier').value=email;},true);
+   message('Check Your Email','Open the confirmation email to verify your account and start playing.','Sign In',()=>{show('login');$('identifier').value=email;},true);
    $('resend').textContent='Resend confirmation';$('resend').onclick=async()=>{
     $('resend').disabled=true;$('message-status').textContent='Sending…';
     try{const {error}=await client.auth.resend({type:'signup',email:resendEmail,options:{emailRedirectTo:callback}});if(error)throw error;$('message-status').textContent='If another email can be sent, check your inbox.';}catch(e){$('message-status').textContent=readable(e);}finally{$('resend').disabled=false;}

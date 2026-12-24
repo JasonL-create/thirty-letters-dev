@@ -587,10 +587,27 @@ let recapAccepted62bz=new Set();
     }catch(e){}
     return true
   };
-  window.tlRecapLoad62bz=async()=>{
+  // Only a player who participated should receive yesterday's morning recap.
+  // A score/rank is sufficient, but a zero-score player may have a played achievement.
+  async function playedRecapDay(data){
+    if(data.my_result!=null)return true;
+    const key='thirty-started-'+liveUser+'-'+(testMode?'test-':'')+data.date;
+    try{if(startedMemory.has(key)||devStorage.getItem(key)==='1')return true;}catch(e){}
+    try{
+      const r=await client.rpc(DEV?'tl_my_test_stats60':'tl_my_official_stats61');
+      if(r.error||!Array.isArray(r.data))return null;
+      return r.data.some(row=>row.date===data.date&&(
+        row.played===true||Number(row.score)>0||Number(row.words)>0||Number(row.used)>0||
+        row.solved===true||row.all_letters===true||row.point_complete===true
+      ));
+    }catch(e){return null;}
+  }
+  window.tlRecapLoad62bz=async(checkParticipation=false)=>{
     const r=await client.rpc(DEV?'tl_dev_latest_transition62bx':'tl_live_recap62bz');
     if(r.error)throw r.error;
-    return r.data
+    if(!r.data||!checkParticipation)return r.data;
+    const participated=await playedRecapDay(r.data);
+    return {...r.data,participated};
   };
   let wasOpen62cb=true,observedOpen62cs=false,closing62cs=false;
   function clock(){
