@@ -1,6 +1,6 @@
 # Thirty Letters — development guide
 
-## Source layout (V62DN)
+## Source layout (V62DR)
 
 - `index.html`: markup, small early environment/theme bootstrap, script and stylesheet load order. Keep the classic script order; the game depends on shared globals and synchronous initialization.
 - `js/words.js`: canonical 14,823-entry dictionary (before the existing MEGA/MEG correction in game.js).
@@ -8,8 +8,9 @@
 - `js/sync.js`: authentication, puzzle/session transitions, server RPCs, board synchronization, leaderboard/career data and DEV tools.
 - `js/recap.js`: daily welcome/recap and DEV preview presentation.
 - `js/install.js`: Home Screen guidance.
+- `css/theme.css`: shared Classic and Dark Mode design tokens used by the game and account page. Original gameplay stays distinct. Change the palette here rather than adding per-screen colors.
 - `css/base.css`: ordered head styles, including the three released appearance modes.
-- `css/dialogs.css`: ordered late overrides, kept at their existing cascade position. Small timing-sensitive late styles remain in HTML.
+- `css/dialogs.css`: dialog-specific geometry, contrast, and layout; shared palette tokens are defined in `css/theme.css`. Small timing-sensitive late styles remain in HTML.
 - `images/`: exact original welcome, gameplay example and recap artwork, formerly inlined as data URLs.
 - `tests/verify-cleanup.cjs`: V62DN migration regression comparison, including 1,000 deterministic board cases. Requires Node 24 (bundled Acorn parser); no network or database access.
 
@@ -31,6 +32,10 @@ node tests/verify-cleanup.cjs /tmp/thirty-letters-v62dm.html
 ```
 
 The migration check verifies equivalent retained functions, sync/install and recap behavior, exact dictionary and artwork bytes, CSS cascade order, referenced files, script syntax, scoring across randomized layouts, per-board discoveries, save/restore, archive limit, reload, and legacy payload migration. This is a comparison against the **pre-cleanup** snapshot, not a substitute for browser and backend integration tests.
+
+### V62DR visual continuity and onboarding checks
+
+Run `node account/test.cjs`, `node tests/verify-default-sign-in.cjs`, `node tests/verify-dev-access.cjs`, and `node tests/verify-recap-onboarding.cjs` for account handoff, sign-out confirmation/save ordering, private DEV access, and participating vs missed-day recap routing. The closed-day welcome keeps results available by choice; no change to scoring or gameplay.
 
 ### Upcoming work
 

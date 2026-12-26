@@ -587,7 +587,7 @@ let recapAccepted62bz=new Set();
     }catch(e){}
     return true
   };
-  // Only a player who participated should receive yesterday's morning recap.
+  // Only a player who participated should receive an automatic recap.
   // A score/rank is sufficient, but a zero-score player may have a played achievement.
   async function playedRecapDay(data){
     if(data.my_result!=null)return true;
@@ -602,7 +602,7 @@ let recapAccepted62bz=new Set();
       ));
     }catch(e){return null;}
   }
-  window.tlRecapLoad62bz=async(checkParticipation=false)=>{
+  window.tlRecapLoad62bz=async(checkParticipation=true)=>{
     const r=await client.rpc(DEV?'tl_dev_latest_transition62bx':'tl_live_recap62bz');
     if(r.error)throw r.error;
     if(!r.data||!checkParticipation)return r.data;
@@ -630,7 +630,10 @@ let recapAccepted62bz=new Set();
     const recapReady=recapAccepted62ch();
     $('dailyWelcome').hidden=!welcome||!recapReady||!!document.querySelector('#dailyPreview[open][data-actual]');
     $('overnight').hidden=true;
-    $('recapWaiting62ci').hidden=!closing62cs||liveOpen||!gate.hidden||!!document.querySelector('dialog[open]');
+    const waiting=resting&&$('dailyWelcome').hidden&&!document.querySelector('dialog[open]');
+    $('recapWaiting62ci').hidden=!waiting;
+    const waitingText=closing62cs&&!liveOpen?'Calculating today’s results…':'Opening Thirty Letters…';
+    if($('recapWaitingText62dr').textContent!==waitingText)$('recapWaitingText62dr').textContent=waitingText;
     main.classList.toggle('resting',resting);
     main.inert=!gate.hidden||!boardReady;
     if(welcome&&DEV)renderPreviousWinner();
@@ -1074,7 +1077,7 @@ $('feedbackForm').addEventListener('submit',async e=>{
 // DEV has one public-facing account screen. The in-game gate is only
 // retained for initial session checks and connection retry.
 function openDevSignIn(reason=''){
-    const query=new URLSearchParams({mode:'login',v:'4'});
+    const query=new URLSearchParams({mode:'login',v:'62dr'});
     if(reason==='signedout')query.set('signedout','1');
     else if(reason)query.set('reason',reason);
     location.replace('account/?'+query.toString());
@@ -1269,7 +1272,8 @@ $('devOpen').onclick=()=>devControl(true);
     }
   };
 
-$('signOutButton').onclick=async()=>{
+$('signOutCancel').onclick=()=>$('signOutDialog').close();
+$('signOutButton').onclick=()=>{
  if(signingOut)return;
  const btn=$('signOutButton'),note=$('signOutStatus');
  note.hidden=true;
@@ -1278,7 +1282,12 @@ $('signOutButton').onclick=async()=>{
       note.hidden=false;
       return;
     }
- if(!confirm('Are you sure you want to sign out?'))return;
+ $('signOutDialog').showModal();
+};
+$('signOutConfirm').onclick=async()=>{
+ if(signingOut)return;
+ $('signOutDialog').close();
+ const btn=$('signOutButton'),note=$('signOutStatus');
  signingOut=true;
     btn.disabled=true;
     note.hidden=false;

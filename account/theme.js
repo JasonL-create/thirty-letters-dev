@@ -1,0 +1,2 @@
+// The account page shares the game palette; retain the selected Dark Mode on this device.
+(()=>{const root=document.documentElement;try{const key=location.pathname.toLowerCase().split('/').includes('thirty-letters-dev')?'tl-dev-appearance-preview':'tl-appearance';if(localStorage.getItem(key)==='night')root.dataset.tlLook='night';}catch{}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=root.dataset.tlLook==='night'?'#232625':'#f9f6ee';})();

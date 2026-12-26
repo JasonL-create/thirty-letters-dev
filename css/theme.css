@@ -1,0 +1,53 @@
+/* Shared Thirty Letters appearance tokens. Classic is the brand default.
+   Original gameplay deliberately retains its original rules. */
+:root {
+  --tl-radius:12px;
+  --tl-button-radius:8px;
+  --tl-backdrop:#2e2e2e66;
+}
+html[data-tl-look] {
+  --tl-bg:#f9f6ee;
+  --tl-panel:#faf5e9;
+  --tl-ink:#2e2e2e;
+  --tl-muted:#77776e;
+  --tl-edge:#d4cbb9;
+  --tl-field-edge:#a69e8f;
+  --tl-accent:#1f6b5b;
+  --tl-primary:#1f6b5b;
+  --tl-primary-ink:#ffffff;
+  --tl-primary-edge:#1f6b5b;
+  --tl-empty:#ebe6db;
+  --tl-used:#deddd7;
+  --tl-used-ink:#aaa9a2;
+  --tl-control:#f7f2e7;
+  --tl-shadow:#51452c24;
+  --tl-highlight:#ffffffa0;
+  --tl-gold:#94651d;
+  --tl-disabled:#e2ddd2;
+  --tl-disabled-ink:#68665f;
+}
+html[data-tl-look="night"] {
+  color-scheme:dark;
+  --tl-bg:#232625;
+  --tl-panel:#2c322f;
+  --tl-ink:#e8e1d3;
+  --tl-muted:#b4bdb6;
+  --tl-edge:#4b5851;
+  --tl-field-edge:#718076;
+  --tl-accent:#a8d5bd;
+  --tl-primary:#405e4d;
+  --tl-primary-ink:#e8e1d3;
+  --tl-primary-edge:#638d73;
+  --tl-empty:#363d39;
+  --tl-used:#363d39;
+  --tl-used-ink:#a1aaa3;
+  --tl-control:var(--tl-bg);
+  --tl-shadow:#0005;
+  --tl-highlight:#ffffff12;
+  --tl-tile:#405e4d;
+  --tl-gold:#e0b77c;
+  --tl-tile-edge:#638d73;
+  --tl-disabled:#363d39;
+  --tl-disabled-ink:#b4bdb6;
+  --tl-backdrop:#0008;
+}

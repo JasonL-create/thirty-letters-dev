@@ -9,7 +9,7 @@ const signedOut=query.get('signedout')==='1'&&!params.has('access_token');
 if(signedOut){
  // Explicit sign-out must never recover a stale temporary DEV account session.
  try{localStorage.removeItem(SESSION_KEY);}catch{}
- history.replaceState(null,'',location.pathname+'?mode=login&v=4');
+ history.replaceState(null,'',location.pathname+'?mode=login&v=62dr');
 }
 const legacyLink=params.has('invite')||query.has('invite');
 if(legacyLink)history.replaceState(null,'',location.pathname+'?mode=signup');
@@ -77,7 +77,7 @@ async function play(){
   const result=await game.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});if(result.error)throw result.error;
   // Transfer ownership of this local session to the DEV game. Do not revoke it.
   localStorage.removeItem(SESSION_KEY);
-  location.assign('../?v=62dq');
+  location.replace('../?v=62dr');
  }catch(e){try{await client.auth.startAutoRefresh();}catch{}$('message-status').textContent=readable(e);$('message-action').disabled=false;}
 }
 async function signOut(){
@@ -127,7 +127,7 @@ async function submit(){
    const {data,error}=await client.auth.signUp({email,password:pass,options:{emailRedirectTo:callback,data:{username:info.username,region:info.region}}});
    clearPassword();if(error)throw error;savePending({email,...info});resendEmail=email;
    if(data.session){savePending({email,...info,confirmationDisabled:true});await client.auth.signOut({scope:'local'});throw Error('Email confirmation is disabled on the backend. Enable Confirm email before continuing the pilot. The test slot was not used.');}
-   message('Check Your Email','Open the confirmation email to verify your account and start playing.','Sign In',()=>{show('login');$('identifier').value=email;},true);
+   message('Check Your Email','Open the confirmation email to verify your account and start playing. If you don’t see it, check your junk or spam folder.','Sign In',()=>{show('login');$('identifier').value=email;},true);
    $('resend').textContent='Resend confirmation';$('resend').onclick=async()=>{
     $('resend').disabled=true;$('message-status').textContent='Sending…';
     try{const {error}=await client.auth.resend({type:'signup',email:resendEmail,options:{emailRedirectTo:callback}});if(error)throw error;$('message-status').textContent='If another email can be sent, check your inbox.';}catch(e){$('message-status').textContent=readable(e);}finally{$('resend').disabled=false;}
