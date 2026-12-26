@@ -203,31 +203,69 @@ $('devCareerPreview62cw').onclick=()=>{
     careerShow62cw(289,327)
   };
 
-let pointCongratsPending59=null,pointCongratsSeen59=new Set();
+let pointCongratsPending59=null,pointCongratsSeen59=new Set(),pointCongratsView59=0;
+const pointTips62dt=[
+  'Have you tried moving your lines using the arrows?',
+  'Try a fresh board in My Boards. Your personal best stays saved.',
+  'Use today’s hint to find all 3 Mystery Words for bonus points.',
+  'Try connecting multiple words with a single letter.',
+  'Make the game your own. Try Dark Mode or Original in Settings → Appearance.',
+  'Can you find a place for all 30 letters?',
+  'Turn on Smart Selection or Show Available Moves in Settings for a little extra help.'
+];
+function pointTip62dt(date){
+  const n=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
+  return pointTips62dt[Number.isFinite(n)?((n%pointTips62dt.length)+pointTips62dt.length)%pointTips62dt.length:0]
+}
+function paintPointStreak62dt(current,best){
+  $('pointStreakCurrent62dt').textContent=current===1?'1 Day':current+' Days';
+  $('pointStreakBest62dt').textContent=current===1&&best===1?'Your first challenge streak!':'Your Best Streak: '+best+' '+(best===1?'Day':'Days');
+  $('pointStreak62dt').hidden=false
+}
+function showPointCard62dt(score,target,date,preview=false){
+  const view=++pointCongratsView59;
+  $('pointCongratsScore59').textContent=score+' / '+target;
+  $('pointTip62dt').textContent=preview?pointTips62dt[0]:pointTip62dt(date);
+  $('pointStreak62dt').hidden=true;
+  if(preview)paintPointStreak62dt(7,16);
+  $('pointCongrats59').showModal();
+  return view
+}
+async function loadPointStreak62dt(p,view){
+  try{
+    const r=await client.rpc(DEV?'tl_my_test_stats60':'tl_my_official_stats61');
+    if(r.error||!Array.isArray(r.data))throw Error(r.error?.message||'Missing challenge history');
+    if(view!==pointCongratsView59||p.user!==liveUser||p.date!==day||!$('pointCongrats59').open)return;
+    // The score crossing was already confirmed by the challenge RPC. Include
+    // today even if the stats endpoint has not yet caught up.
+    const dates=[...r.data.filter(r=>r.date<p.date&&r.point_complete===true).map(r=>r.date),p.date];
+    const [current,best]=streak60a(dates,p.date);
+    paintPointStreak62dt(current,best)
+  }catch(e){console.warn('Challenge streak:',e.message)}
+}
 function queuePointCongrats59(d){
+    if(!d||!Number.isFinite(Number(d.target))||Number(d.target)<=0||Number(d.best_score)<Number(d.target))return;
     let k='point-congrats59:'+liveUser+':'+d.date;
     try{
       if(devStorage.getItem(k))return
     }catch(e){}
-    if(pointCongratsSeen59.has(k))return;
-    pointCongratsSeen59.add(k);
-    try{
-      devStorage.setItem(k,'1')
-    }catch(e){}
+    if(pointCongratsSeen59.has(k)||pointCongratsPending59?.key===k)return;
     pointCongratsPending59={key:k,user:liveUser,date:d.date,score:d.best_score,target:d.target};
     showPendingPoint59()
   }
 function showPendingPoint59(){
     let p=pointCongratsPending59;
     if(!p)return;
-    if(p.user!==liveUser||p.date!==day){
+    if(p.user!==liveUser||p.date!==day||!liveOpen){
       pointCongratsPending59=null;
       return
     }
-    if(document.querySelector('dialog[open]'))return;
+    if(!gate.hidden||!hasStarted()||document.hidden||gesture||picked!==null||document.querySelector('dialog[open]'))return;
+    const view=showPointCard62dt(p.score,p.target,p.date);
     pointCongratsPending59=null;
-    $('pointCongratsScore59').textContent=p.score+' of '+p.target;
-    $('pointCongrats59').showModal()
+    pointCongratsSeen59.add(p.key);
+    try{devStorage.setItem(p.key,'1')}catch(e){}
+    void loadPointStreak62dt(p,view)
   }
 document.addEventListener('close',()=>queueMicrotask(showPendingPoint59),true);
 function previewAchievements59(point,theme){
@@ -268,8 +306,8 @@ $('devPreview59').onclick=()=>{
   $('previewPopup59').onclick=()=>{
     if(!DEV)return;
     let t=challenge59Data?.target||218;
-    $('pointCongratsScore59').textContent=(t+18)+' of '+t;
-    $('pointCongrats59').showModal()
+    $('preview59').close();
+    showPointCard62dt(t+18,t,day,true)
   };
 $('simulate60a').onclick=()=>{
     if(!DEV)return;
@@ -616,6 +654,7 @@ let recapAccepted62bz=new Set();
     liveOpen=livePuzzle.open&&now<Date.parse(livePuzzle.closes_at);
     if(liveOpen&&gate.hidden)observedOpen62cs=true;
     if(!liveOpen&&wasOpen62cb&&gate.hidden){
+      cancelBoardGesture(false);
       closeBoards62cx();
       closing62cs=observedOpen62cs;
       observedOpen62cs=false;
@@ -644,11 +683,14 @@ let recapAccepted62bz=new Set();
       careerPaint62cw();
       void careerLoad62cw();
       $('welcomeHintLive').textContent=livePuzzle.theme||'—';
-      $('welcomeTargetLive').textContent=challenge59Data?.date===livePuzzle.date&&challenge59Data.target!=null?challenge59Data.target:'Unavailable';
+      const target=challenge59Data?.date===livePuzzle.date?challenge59Data.target:null;
+      $('welcomeTargetLive').textContent=target??'—';
+      $('welcomeTargetLive').setAttribute('aria-label',target==null?'Point challenge unavailable':String(target));
     }
     $('welcomeDate').textContent=new Date(livePuzzle.date+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
     $('leaderboardDate62bs').textContent=new Date(livePuzzle.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
     if(wasResting&&!resting)requestAnimationFrame(fitBoard);
+    if(!resting)showPendingPoint59();
     if(!liveOpen){
       if(!finalReady){
         $('overnightWinner').textContent='Finalizing today’s results…';
@@ -737,6 +779,7 @@ function applyCloud(x,animate=false){
     if(!validCloud(x))throw Error('Invalid cloud board');
     boardApplying=true;
     try{
+      cancelBoardGesture(false);
       b=x.current.slice();
       bestBoard=x.board.slice();
       best=boardScore(find(bestBoard));
@@ -959,6 +1002,7 @@ async function refreshPuzzle(){
       let changed=!livePuzzle||livePuzzle.id!==p.id||modeChanged,wasOpen=liveOpen;
       if(changed){
         puzzleTransition=true;
+        cancelBoardGesture(false);
         $('dailyWelcome').hidden=true;
         const recap=document.querySelector('#dailyPreview[open][data-actual]');
         if(recap)recap.close();
@@ -1256,7 +1300,7 @@ $('devRestart62br').onclick=async()=>{
       const id=livePuzzle.id,date=livePuzzle.date;
       const r=await client.rpc('tl_dev_restart62cu',{p_id:id});
       if(r.error)throw r.error;
-      for(const k of [discoveryKey62cn(),startKey(),welcomeKey(),welcomeKey()+'-recap',syncMetaKey(),saveKey(),'test-thirty-v39-'+date,'test-thirty-v39-loading-'+date,'wordshift-race-'+date])devStorage.removeItem(k);
+      for(const k of [discoveryKey62cn(),startKey(),welcomeKey(),welcomeKey()+'-recap','point-congrats59:'+liveUser+':'+date,syncMetaKey(),saveKey(),'test-thirty-v39-'+date,'test-thirty-v39-loading-'+date,'wordshift-race-'+date])devStorage.removeItem(k);
       for(const k of ['test-thirty-v39-stats','test-thirty-v39-solve-history','thirty-v39-stats','thirty-v39-solve-history']){
         let x=JSON.parse(devStorage.getItem(k)||'{}');
         delete x[date];

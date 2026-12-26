@@ -129,3 +129,32 @@ html[data-tl-look] #menuDialog::backdrop,html[data-tl-look] #dailyPreview::backd
 #signOutDialog footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 #signOutDialog footer button{min-height:44px;border-radius:var(--tl-button-radius);font-weight:600}
 #signOutDialog #signOutConfirm{background:var(--tl-primary,#1f6b5b)!important;color:var(--tl-primary-ink,#fff)!important;border-color:var(--tl-primary-edge,#1f6b5b)}
+
+/* V62DT: one visual hierarchy for the actual and preview daily welcome. */
+:is(#dailyWelcome,#dailyPreview) .daily-goal62dt{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.3vh,24px);text-align:center}
+:is(#dailyWelcome,#dailyPreview) .daily-goal62dt :is(h2,h3,p,small){margin:0}
+:is(#dailyWelcome,#dailyPreview) .daily-goal62dt h2{font-size:clamp(23px,5.6vw,30px);line-height:1.2;color:var(--tl-ink,#2e2e2e)!important}
+.daily-goal62dt [data-welcome-part="welcomeDate"],#dailyWelcome .daily-goal62dt #welcomeDate{font-size:13px;color:var(--tl-muted,#77776e);margin:0}
+.daily-goal62dt .daily-challenge62dt{padding:12px 0 6px}
+.daily-challenge62dt p{font-size:18px}
+.daily-challenge62dt strong{display:block;font-size:clamp(52px,13vw,72px);font-variant-numeric:tabular-nums;line-height:1.15;color:var(--tl-accent,#1f6b5b);font-weight:800}
+.daily-mystery62dt{border-top:1px solid var(--tl-edge,#d4cbb9);padding:18px 8px 0;line-height:1.45;font-size:16px}
+:is(#dailyWelcome,#dailyPreview) .daily-mystery62dt p+p{margin-top:5px}
+.daily-goal62dt :is(#careerGoal62cw,[data-welcome-part="careerGoal62cw"]){font-size:14px;padding-top:12px;border-top:1px solid var(--tl-edge,#d4cbb9)}
+.daily-goal62dt :is(#careerGoal62cw,[data-welcome-part="careerGoal62cw"]) strong{display:block;font-size:27px;color:var(--tl-gold,#94651d)}
+:is(#dailyWelcome,#dailyPreview) .daily-goal62dt .dp-start{margin:0;min-height:48px;font-weight:700}
+:is(#dailyWelcome,#dailyPreview) .daily-goal62dt .dp-link{margin:-8px auto 0;min-height:30px}
+:is(#dailyWelcome,#dailyPreview) .daily-goal62dt .dp-muted{font-size:12px}
+#pointCongrats59{width:min(90vw,380px);text-align:center;padding:24px;max-height:90dvh;overflow:auto;background:var(--tl-panel,#faf5e9);color:var(--tl-ink,#2e2e2e);border:1px solid var(--tl-edge,#d4cbb9);border-radius:var(--tl-radius)}
+#pointCongrats59 h2{font-size:25px;line-height:1.15;margin:12px 0 18px;color:var(--tl-accent,#1f6b5b)}
+#pointCongrats59 p{margin:6px 0;line-height:1.4}
+#pointCongrats59 .point-check62dt{display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font-weight:700;font-size:24px;width:42px;height:42px;margin:auto;color:var(--tl-accent,#1f6b5b)}
+#pointCongratsScore59{display:block;font-size:42px;color:var(--tl-accent,#1f6b5b);line-height:1.2;font-variant-numeric:tabular-nums}
+#pointCongrats59 :is(.point-streak62dt,.point-tip62dt){border-top:1px solid var(--tl-edge,#d4cbb9);padding:14px 0;margin-top:16px}
+#pointStreakCurrent62dt{display:block;font-size:32px;line-height:1.2;color:var(--tl-gold,#94651d)}
+#pointStreakBest62dt{display:block;font-size:13px;color:var(--tl-muted,#77776e);margin-top:5px}
+#pointCongrats59 .point-tip62dt h3{font-size:19px;margin:0 0 6px}
+#pointCongrats59 .point-tip62dt p{font-size:14px;color:var(--tl-muted,#77776e)}
+#pointCongrats59 footer{display:block;margin:4px 0 0}
+#pointCongrats59 footer button{width:100%;min-height:46px;background:var(--tl-primary,#1f6b5b);color:var(--tl-primary-ink,#fff);border:1px solid var(--tl-primary-edge,#1f6b5b);font-weight:700;border-radius:var(--tl-button-radius)}
+@media(max-height:670px){#pointCongrats59{padding:16px}#pointCongrats59 h2{margin:8px 0 12px}#pointCongrats59 :is(.point-streak62dt,.point-tip62dt){padding:10px 0;margin-top:10px}}

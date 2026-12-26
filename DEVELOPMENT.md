@@ -1,6 +1,6 @@
 # Thirty Letters — development guide
 
-## Source layout (V62DS)
+## Source layout (V62DT)
 
 - `index.html`: markup, small early environment/theme bootstrap, script and stylesheet load order. Keep the classic script order; the game depends on shared globals and synchronous initialization.
 - `js/words.js`: canonical 14,823-entry dictionary (before the existing MEGA/MEG correction in game.js).
@@ -44,3 +44,22 @@ The existing themed sign-in gate remains visually in place (routing class) until
 ### Upcoming work
 
 For the admin dashboard and analytics, keep data collection separate from the game engine and enforce authorization server-side. Do not expose personal data, admin permissions, or secret credentials in public client code. The existing DEV flag recognizes the `thirty-letters-dev` URL path; re-evaluate environment identification explicitly if moving DEV to a custom subdomain.
+
+### V62DT daily challenge and touch lifecycle
+
+The welcome makes the server-provided point target primary; the preview clones the
+same markup. The point completion dialog uses the existing verified score crossing
+and official challenge history, and remembers presentation per player/date/device.
+Tips rotate by puzzle date; no new RPC, scoring rule, or database migration.
+A failed stats refresh omits the streak rather than inventing it.
+
+Capture occupied-tile pointers on the stable board element, finish cleanup before
+render/mutation, and cancel on capture loss, touch cancellation, page backgrounding,
+orientation change, cloud restore, and day rollover. The 180 ms hold and 5 px drag
+threshold remain unchanged. Blank selections no longer advertise moves; actual
+line movement rules remain unchanged.
+
+Run `node tests/verify-gesture-logic.cjs` and the startup/recap/access tests. With
+Playwright and Chromium installed, run `node tests/verify-challenge-and-gestures.cjs`
+for touch and visual layout regression checks using offline stubs. Real iPhone Safari
+and installed web app testing are still required before promoting to LIVE.

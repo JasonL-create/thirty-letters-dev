@@ -23,7 +23,18 @@ function render(mode){
         if(sharedPuzzle)hint=puzzleFor(day)[0];
         if(challenge59Data?.date===day)target=challenge59Data.target
       }catch(e){}
-      c.innerHTML=`<div class="dp-center"><div class="dp-script"><img class="dp-heading-art" src="images/welcome.png" alt="Welcome to" style="width:190px" width="380" height="64"></div><h2>Thirty Letters</h2><p>We all get the same 30 letters to build words and score points, but how you use them is up to you.</p><p><b>Good Luck!</b></p><p class="dp-muted">Today's game ends at 9 PM Pacific.</p><div class="dp-quests"><b>TODAY'S SIDE QUESTS</b><p>Find three mystery words to earn extra points.</p><div class="dp-muted">Today's hint is</div><h2 style="color:#1f6b5b">– ${escapeDP(hint)} –</h2><hr><p>Reach today's point challenge.</p><h2 style="color:#1f6b5b">– ${escapeDP(target)} –</h2></div><button class="dp-start" data-action="play">START PLAYING</button><button class="dp-link" data-action="help">Learn More About the Game</button></div>`;
+      // Reuse the real welcome markup so the DEV preview stays visually identical.
+      const welcome=document.querySelector('#dailyWelcome .daily-goal62dt').cloneNode(true);
+      welcome.querySelector('#welcomeDate').textContent=new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+      welcome.querySelector('#welcomeTargetLive').textContent=target??'Unavailable';
+      welcome.querySelector('#welcomeHintLive').textContent=hint;
+      welcome.querySelector('#startToday').dataset.action='play';
+      welcome.querySelector('#welcomeHelpLive').dataset.action='help';
+      for(const el of welcome.querySelectorAll('[id]')){
+        el.dataset.welcomePart=el.id;
+        el.removeAttribute('id');
+      }
+      c.replaceChildren(welcome);
       return;
     }
 const data=previewData;

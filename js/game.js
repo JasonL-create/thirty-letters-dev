@@ -545,7 +545,7 @@ function canMove62cj(dir){
   return dir==='left'?row[0]==null:dir==='right'?row[5]==null:dir==='up'?sel.r>0:dir==='down'?sel.r<5:false;
 }
 function paintMoves62cj(){
-  document.querySelectorAll('.dpad [data-dir]').forEach(t=>t.classList.toggle('move-available62cj',$('moveHints62cj').checked&&canMove62cj(t.dataset.dir)));
+  document.querySelectorAll('.dpad [data-dir]').forEach(t=>t.classList.toggle('move-available62cj',$('moveHints62cj').checked&&!!sel&&b[sel.r*6+sel.c]!=null&&canMove62cj(t.dataset.dir)));
 }
 function render(){
   paintMoves62cj();
@@ -557,7 +557,6 @@ function render(){
   $('board').replaceChildren(...b.map((id,i)=>{
     let r=Math.floor(i/6),c=i%6,f=flash.get(i);
     let t=tile(id,(picked===i?'picked ':'')+(id==null?'empty ':'')+(sel&&sel.r===r&&sel.c===c?'selected ':'')+(middle.has(i)||f&&f.id===id&&f.until>Date.now()?'flash':''),()=>{
-      if(suppressClick)return;
       if(showAll){
         exitWords();
         return
@@ -566,9 +565,7 @@ function render(){
         drop(i);
         return
       }
-      chooseDirection(r,c);
-      sel={r,c,single:true};
-      render()
+      selectBoardSquare(r,c)
     },`Row ${r+1} square ${c+1} ${id==null?'empty':L[id]}`);
     let sf=solveFlash.get(i);
     if(sf&&sf.id===id&&sf.until>Date.now())t.classList.add("solve-flash");
@@ -587,6 +584,11 @@ function render(){
   $('redo').disabled=!redo.length;
   $('restore').disabled=!best
 }
+function selectBoardSquare(r,c){
+  chooseDirection(r,c);
+  sel={r,c,single:true};
+  render()
+}
 function drop(i){
   let from=picked;
   picked=null;
@@ -602,14 +604,23 @@ function drop(i){
 }
 const grid=$('board');
 grid.addEventListener('click',e=>{
+  if(suppressClick&&e.detail!==0){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return
+  }
   if(showAll){
     e.stopImmediatePropagation();
     exitWords()
   }
 },true);
 function endGesture(){
-  if(gesture)clearTimeout(gesture.timer);
+  const active=gesture;
   gesture=null;
+  if(active){
+    clearTimeout(active.timer);
+    try{if(grid.hasPointerCapture(active.pointerId))grid.releasePointerCapture(active.pointerId)}catch(e){}
+  }
   if(ghost){
     ghost.remove();
     ghost=null
@@ -631,7 +642,11 @@ function at(x,y){
 grid.addEventListener('contextmenu',e=>e.preventDefault());
 grid.addEventListener('dragstart',e=>e.preventDefault());
 function liftGesture(){
-  if(!gesture||gesture.long||b[gesture.i]!==gesture.id)return;
+  if(!gesture||gesture.long)return;
+  if(b[gesture.i]!==gesture.id){
+    cancelBoardGesture();
+    return
+  }
   clearTimeout(gesture.timer);
   let i=gesture.i;
   gesture.long=true;
@@ -644,17 +659,27 @@ function liftGesture(){
   document.body.append(ghost);
   render()
 }
-grid.addEventListener('pointerdown',e=>{
+// Capture on the stable grid, not a tile that render() replaces.
+document.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  if(gesture){
+    cancelBoardGesture(false);
+    grid.querySelectorAll('.picked').forEach(t=>t.classList.remove('picked'));
+  }
   suppressClick=false;
+},true);
+grid.addEventListener('pointerdown',e=>{
   if(showAll||picked!==null||gesture||e.button!==0||!e.isPrimary)return;
   let t=e.target.closest('[data-index]');
   if(!t||b[+t.dataset.index]==null)return;
   let i=+t.dataset.index,rect=t.getBoundingClientRect();
+  try{grid.setPointerCapture(e.pointerId)}catch(e){return}
   gesture={i,id:b[i],pointerId:e.pointerId,mouse:e.pointerType==='mouse',x:e.clientX,y:e.clientY,width:rect.width,height:rect.height,moved:false,long:false};
   gesture.timer=setTimeout(liftGesture,180)
 });
 window.addEventListener('pointermove',e=>{
   if(!gesture||e.pointerId!==gesture.pointerId)return;
+  if(gesture.mouse&&e.buttons===0){cancelBoardGesture();return}
   let d=Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y);
   if(d>5){
     gesture.moved=true;
@@ -667,32 +692,39 @@ window.addEventListener('pointermove',e=>{
 });
 window.addEventListener('pointerup',e=>{
   if(!gesture||e.pointerId!==gesture.pointerId)return;
-  if(gesture.long){
-    let i=at(e.clientX,e.clientY);
-    if(gesture.moved){
-      if(i!==null&&i!==picked)drop(i);else{
-        picked=null;
-        render()
-      }
-    }
-    suppressClick=true;
-    setTimeout(()=>suppressClick=false,0)
+  const g=gesture,i=at(e.clientX,e.clientY);
+  // Clear capture/timer/ghost before any redraw or board mutation can throw.
+  suppressClick=true;
+  endGesture();
+  if(b[g.i]!==g.id){picked=null;render();return}
+  if(g.long&&g.moved){
+    if(i!==null&&i!==g.i)drop(i);
+    else{picked=null;render()}
+  }else if(!g.long&&i===g.i){
+    selectBoardSquare(Math.floor(i/6),i%6)
   }
-  endGesture()
+  // A stationary long press intentionally leaves the tile picked for tap-to-drop.
 });
-function cancelBoardGesture(){
+function cancelBoardGesture(redraw=true){
   if(!gesture)return;
-  let lifted=gesture.long;
+  const lifted=gesture.long;
+  suppressClick=true;
   endGesture();
   if(lifted){
     picked=null;
-    render()
+    if(redraw)render()
   }
 }
 window.addEventListener('pointercancel',e=>{
   if(gesture&&e.pointerId===gesture.pointerId)cancelBoardGesture()
 });
-window.addEventListener('blur',cancelBoardGesture);
+grid.addEventListener('lostpointercapture',e=>{
+  if(e.target===grid&&gesture?.pointerId===e.pointerId)cancelBoardGesture()
+});
+window.addEventListener('blur',()=>cancelBoardGesture());
+window.addEventListener('pagehide',()=>cancelBoardGesture());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelBoardGesture()});
+window.addEventListener('orientationchange',()=>cancelBoardGesture());
 let smart=true;
 try{
   smart=devStorage.getItem('thirty-smart-selection')!=='0'
@@ -854,6 +886,7 @@ function boardsAvailable62cy(){
 }
 function changeBoard62cx(target){
  if(!boardsAvailable62cy())return;
+ cancelBoardGesture(false);
  if(target&&sameLayout62cx(target.board,b)){
     closeBoards62cx();
     return
@@ -1018,6 +1051,7 @@ document.addEventListener('keydown',e=>{
   if(window.tlQueue&& (!liveOpen||!$('dailyWelcome').hidden||!$('betaGate').hidden||document.querySelector('main').inert))return;
   if(e.target.closest?.('input, textarea, select, [contenteditable]')||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
   if(e.key==='Escape'){
+    cancelBoardGesture(false);
     if(showAll){
       exitWords();
       return
@@ -1026,6 +1060,8 @@ document.addEventListener('keydown',e=>{
     resetDirection();
     picked=null;
     render()
+  }else if(gesture){
+    return
   }else if(e.key==='Backspace'&&sel){
     e.preventDefault();
     $('return').click()
@@ -1039,6 +1075,7 @@ function checkDay(){
   if(window.thirtyRefresh)window.thirtyRefresh()
 }
 function resetDay(next){
+  cancelBoardGesture(false);
   for(let id of ["clearDialog","checkpointDialog","checkpointTutorial","hintDialog","solveDialog"])if($(id).open)$(id).close();
   closeBoards62cx();
   savedBoards62cx=[];
