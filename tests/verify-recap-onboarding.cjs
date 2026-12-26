@@ -15,7 +15,7 @@ async function display({data=prev,started=false,accepted=false,open=true}={}){
  const tools={hidden:false},dialog={open:false,querySelector:()=>tools,querySelectorAll:()=>[],removeAttribute(){},setAttribute(){},addEventListener(){},show(){this.open=true},close(){this.open=false},focus(){}};
  const content={innerHTML:'',textContent:'',querySelector:()=>null};
  const other={};
- const ctx=vm.createContext({DEV:true,document:{getElementById:id=>id==='dailyPreview'?dialog:id==='dpContent'?content:other,querySelector:()=>null},window:{tlRecapState62bz:()=>state,tlRecapLoad62bz:async check=>{assert.equal(check,true);loads++;return data},tlRecapAccept62bz:()=>{state.accepted=true;accepts++;return true}},setInterval:fn=>{timer=fn},clock:()=>{clocks++},console});
+ const ctx=vm.createContext({DEV:true,document:{getElementById:id=>id==='dailyPreview'?dialog:id==='dpContent'?content:other,querySelector:()=>null},window:{tlRecapState62bz:()=>state,tlRecapLoad62bz:async check=>{assert.equal(check,true);loads++;return data},tlRecapAccept62bz:()=>{state.accepted=true;accepts++;return true},tlRecapPaint62ds:()=>{clocks++}},setInterval:fn=>{timer=fn},console});
  vm.runInContext(recap,ctx);
  await timer();
  return {dialog,content,accepts,loads,clocks};

@@ -631,11 +631,14 @@ let recapAccepted62bz=new Set();
     $('dailyWelcome').hidden=!welcome||!recapReady||!!document.querySelector('#dailyPreview[open][data-actual]');
     $('overnight').hidden=true;
     const waiting=resting&&$('dailyWelcome').hidden&&!document.querySelector('dialog[open]');
-    $('recapWaiting62ci').hidden=!waiting;
-    const waitingText=closing62cs&&!liveOpen?'Calculating today’s results…':'Opening Thirty Letters…';
-    if($('recapWaitingText62dr').textContent!==waitingText)$('recapWaitingText62dr').textContent=waitingText;
+    // Keep the same branded gate visible after authentication until the first
+    // destination is ready. The hidden flag still represents auth state.
+    const calculating=waiting&&closing62cs&&!liveOpen;
+    const opening=waiting&&!calculating;
+    gate.classList.toggle('routing',opening);
+    $('recapWaiting62ci').hidden=!calculating;
     main.classList.toggle('resting',resting);
-    main.inert=!gate.hidden||!boardReady;
+    main.inert=!gate.hidden||!boardReady||opening;
     if(welcome&&DEV)renderPreviousWinner();
     if(welcome){
       careerPaint62cw();
@@ -659,6 +662,11 @@ let recapAccepted62bz=new Set();
       $('overnightClock').textContent=testMode?'Test paused':n===0?'Opening…':[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':');
     }
   }
+  // Called by recap.js as soon as a destination has been rendered.
+  window.tlRecapPaint62ds=(finalized=false)=>{
+    if(finalized)closing62cs=false;
+    clock();
+  };
 function scoreSubmission62ct(){
     let solve=solveRecords[day]?.board||null,full=b.filter(x=>x!=null).length===30?b.slice():null,board=bestBoard.slice();
     return {solve,full,board,key:JSON.stringify([livePuzzle.id,board,solve,full])}
@@ -1083,7 +1091,7 @@ function openDevSignIn(reason=''){
     location.replace('account/?'+query.toString());
   }
 function retry(t){
-    gate.classList.remove('checking');
+    gate.classList.remove('checking','routing');
     message(t);
     join.disabled=false;
     join.textContent='Retry connection';

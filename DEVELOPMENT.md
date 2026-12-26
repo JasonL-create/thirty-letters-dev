@@ -1,6 +1,6 @@
 # Thirty Letters — development guide
 
-## Source layout (V62DR)
+## Source layout (V62DS)
 
 - `index.html`: markup, small early environment/theme bootstrap, script and stylesheet load order. Keep the classic script order; the game depends on shared globals and synchronous initialization.
 - `js/words.js`: canonical 14,823-entry dictionary (before the existing MEGA/MEG correction in game.js).
@@ -36,6 +36,10 @@ The migration check verifies equivalent retained functions, sync/install and rec
 ### V62DR visual continuity and onboarding checks
 
 Run `node account/test.cjs`, `node tests/verify-default-sign-in.cjs`, `node tests/verify-dev-access.cjs`, and `node tests/verify-recap-onboarding.cjs` for account handoff, sign-out confirmation/save ordering, private DEV access, and participating vs missed-day recap routing. The closed-day welcome keeps results available by choice; no change to scoring or gameplay.
+
+### V62DS startup transition
+
+The existing themed sign-in gate remains visually in place (routing class) until the first destination is ready; its hidden flag still represents authentication. Only an observed day close displays the calculating-results message. Recap rendering notifies the sync clock directly; no new delay or backend call. Run `node tests/verify-startup-transition.cjs` along with the V62DR checks.
 
 ### Upcoming work
 

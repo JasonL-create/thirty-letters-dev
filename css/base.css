@@ -54,7 +54,7 @@ main>header{background:#F9F6EE;position:relative}
 
 /* Base layout section 2 */
 #betaGate{position:fixed;inset:0;z-index:99999;background:#F9F6EE;display:grid;place-items:center;padding:24px;overflow:auto}#betaGate[hidden]{display:none}#betaGate form{width:min(100%,360px);display:grid;gap:12px}#betaGate input{width:100%;font:inherit;padding:12px;border:1px solid #d4cbb9;border-radius:8px;background:white}#betaGate button{background:#1F6B5B;color:white;padding:12px}#betaGate p{margin:0;line-height:1.5}#betaGate img{width:64px;height:64px}#betaStatus{min-height:24px;font-size:14px}#betaGate label{font-size:14px;font-weight:600}
-#betaGate.checking{background:var(--tl-bg,#f9f6ee);color:var(--tl-ink,#2e2e2e)}#betaGate.checking form>*:not(img){display:none}#betaGate.checking form{justify-items:center}#betaGate.checking img{width:100px;height:100px}
+#betaGate.routing[hidden]{display:grid}#betaGate:is(.checking,.routing){background:var(--tl-bg,#f9f6ee);color:var(--tl-ink,#2e2e2e)}#betaGate:is(.checking,.routing) form>*:not(img){display:none}#betaGate:is(.checking,.routing) form{justify-items:center}#betaGate:is(.checking,.routing) img{width:100px;height:100px}
 #submitScore{display:none!important}.race-panel .own-score{flex:0 0 48%}#overnight{position:fixed;inset:0;z-index:100;background:#F9F6EE;color:#2E2E2E;display:grid;place-items:center;padding:24px}#overnight[hidden]{display:none}#overnight article{text-align:center;max-width:380px;width:100%}#overnight button{margin:5px}#overnight h2{color:#1F6B5B}#overnightClock{font-size:36px;font-variant-numeric:tabular-nums}
 
 /* Base layout section 3 */

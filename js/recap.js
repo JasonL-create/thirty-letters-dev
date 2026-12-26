@@ -87,7 +87,7 @@ btn.onclick=async()=>{
           d.close();
           d.removeAttribute('data-actual');
           tools.hidden=false;
-          clock();
+          window.tlRecapPaint62ds();
         }
       }else render('welcome');
     }
@@ -101,7 +101,7 @@ btn.onclick=async()=>{
     if(a==='stats'){
       renderStats();
       document.getElementById('statsDialog').showModal();
-      clock()
+      window.tlRecapPaint62ds()
     }
     if(a==='global'||a==='regional'){
       const rows=(previewData?.standings||[]).filter(r=>a==='global'||r.region===previewData.region).sort((x,y)=>(a==='global'?x.global_rank-y.global_rank:x.regional_rank-y.regional_rank)||x.username.localeCompare(y.username));
@@ -123,7 +123,7 @@ btn.onclick=async()=>{
         d.removeAttribute('data-actual');
         actual=false;
         tools.hidden=false;
-        clock();
+        window.tlRecapPaint62ds();
       }
       return;
     }
@@ -161,7 +161,7 @@ btn.onclick=async()=>{
           actual=false;
           tools.hidden=false;
         }
-        clock();
+        window.tlRecapPaint62ds();
         return;
       }
       actual=true;
@@ -179,8 +179,7 @@ btn.onclick=async()=>{
         d.show();
         d.focus({preventScroll:true});
       }
-      closing62cs=false;
-      clock();
+      window.tlRecapPaint62ds(true);
     }catch(e){
       console.warn('Recap:',e.message)
     }finally{
