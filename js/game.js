@@ -39,11 +39,15 @@ function saveSolves(){
 }
 function renderChallenge59(){
   let d=challenge59Data;
-  let ok=!!d&&d.date===day; 
+  let ok=!!d&&d.date===day;
+  const target=ok&&Number.isFinite(Number(d.target))&&Number(d.target)>0?Number(d.target):null;
+  const score=Math.max(best||0,ok?Number(d.best_score)||0:0);
+  $('scoreTarget62dv').textContent=target??'—';
+  $('todayBest62bm').textContent='Today’s Best '+score;
+  $('pointBestCheck62dv').hidden=target===null||score<target;
   $('challenge59').hidden=!ok;
   $('menuChallenge59').hidden=!ok;
   if(!ok)return;
-  let score=Math.max(best||0,d.best_score||0);
   $('menuTarget59').textContent=d.target;
   $('challengeScore59').textContent=score+' of '+d.target;
   $('challengeCheck59').hidden=score<d.target;
@@ -435,9 +439,8 @@ function renderRace(){
   $('leaderScore').textContent=top?.best_score??0;
   $('gapText').textContent='See Leaderboards';
   $('raceLabel62df').textContent=(groups53.find(g=>g.id===group53)?.name||'All Players').toUpperCase();
-  $('rankText').textContent=you?'#'+rank(you):'Unranked';
-  $('best').hidden=false;
-  $('best').textContent='See My Stats';
+  $('raceLabel62df').title=$('raceLabel62df').textContent;
+  $('rankText').textContent=you?'My Rank #'+rank(you):'Unranked';
   $('rankings').replaceChildren(...entries.map(e=>{
     let tr=document.createElement('tr');
     if(e.player_id===liveUser)tr.className='you';
@@ -473,7 +476,6 @@ function update(quiet=false){
   previous=new Set(words.map(w=>w.key));
   $('submitScore').disabled=best===0;
   $('score').textContent=score;
-  $('todayBest62bm').textContent='Today’s Best '+best;
   renderRace();
   window.tlQueue?.();
   $('summary').textContent=`Words found (${words.length})`;
