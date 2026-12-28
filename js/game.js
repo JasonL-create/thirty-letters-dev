@@ -439,7 +439,8 @@ function renderRace(){
   $('leaderScore').textContent=top?.best_score??0;
   $('leaderScore').classList.toggle('my-lead62dw',!!you&&rank(you)===1);
   $('gapText').textContent='See Leaderboards';
-  $('raceLabel62df').textContent=(groups53.find(g=>g.id===group53)?.name||'All Players').toUpperCase();
+  const groupName=groups53.find(g=>g.id===group53)?.name||'All Players';
+  $('raceLabel62df').textContent=group53===1?groupName.replace(/^Region\s*[–—-]\s*/i,''):groupName;
   $('raceLabel62df').title=$('raceLabel62df').textContent;
   $('rankText').textContent=you?'My Rank #'+rank(you):'Unranked';
   $('rankings').replaceChildren(...entries.map(e=>{

@@ -176,7 +176,7 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel .score-progress62dv{grid-area:progress;display:flex;align-items:baseline;gap:.18em;white-space:nowrap;color:var(--tl-ink,#2e2e2e)}
 .race-panel #score{color:var(--tl-accent,#1f6b5b)}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
-.race-panel :is(#scoreTarget62dv,.score-slash62dv){font-weight:400}
+.race-panel :is(#scoreTarget62dv,.score-slash62dv){font-weight:400;font-size:.88em}
 .race-panel .score-best62dv{grid-area:besttoday;display:flex;align-items:center;gap:3px;min-width:0;white-space:nowrap;color:var(--tl-muted,#77776e)}
 .race-panel #todayBest62bm{min-width:0}
 .race-panel #pointBestCheck62dv{font-size:12px;font-weight:700;line-height:1;color:var(--tl-accent,#1f6b5b);flex:none}
