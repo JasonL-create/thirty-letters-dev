@@ -94,8 +94,9 @@ main{gap:clamp(5px,1.3vh,12px)}#board{margin:0}#feedback{height:0;position:fixed
 /* Base layout section 12 */
 #dailyTheme:has(#themeTiles:not([hidden])){display:block;text-align:center;padding:12px}#themeTiles[hidden],#hintButton[hidden]{display:none!important}.theme51row{display:flex;align-items:center;gap:4px;margin:8px 0}.theme51tile{display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#E6D8BF;font-weight:700}.theme51tile.hit{background:#1F6B5B;color:white}.theme51row b{margin-left:auto;font-size:12px}.theme51total{border-top:1px solid #d4cbb9;padding-top:8px;color:#1F6B5B;font-weight:700}#words{border:1px solid #d4cbb9;border-radius:9px;padding:8px}#wordDialog #showAll{margin-bottom:8px}#wordDialog #dailyTheme{margin-bottom:8px}
 
-/* Base layout section 13 */
-#wordDialog #dailyTheme{cursor:default}#wordDialog #dailyTheme:has(#themeTiles:not([hidden])){display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:12px}#wordDialog #dailyTheme:has(#themeTiles:not([hidden]))>div:not(#themeTiles){justify-content:center;flex-wrap:nowrap}#wordDialog #themeTiles:not([hidden]){display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;width:100%;gap:8px}#wordDialog .theme51row{width:100%;display:flex;flex-wrap:nowrap;gap:4px;margin:0;align-items:center}#wordDialog .theme51tile{flex:0 0 auto;width:clamp(24px,7.2vw,30px);height:clamp(24px,7.2vw,30px)}#wordDialog .theme51row b{margin-left:auto;white-space:nowrap;text-align:right}#wordDialog .theme51total{width:100%;text-align:center;margin-top:4px}#wordDialog #words:empty{display:none}
+/* Words layout is defined in dialogs.css. */
+#wordDialog #dailyTheme{cursor:default}
+#wordDialog #words:empty{display:none}
 
 /* Base layout section 14 */
 #dailyWelcome #welcomeDate{display:block;margin-bottom:14px}#previousWinner{padding:18px 14px;margin:0 0 22px;text-align:center;font-weight:400}#previousWinner .winner-trophy{font-size:32px;line-height:1.15;margin-bottom:6px}#previousWinner .winner-label{font-size:11px;letter-spacing:1px;color:#55564f;font-weight:600}#previousWinner .winner-group{margin-top:8px}#previousWinner .winner-group+.winner-group{border-top:1px solid #cbbda5;padding-top:8px}#previousWinner .winner-name{font-size:24px;font-weight:700}#previousWinner .winner-score{font-size:24px;color:#2e2e2e;font-weight:700;margin:3px 0}#previousWinner .winner-bonus{font-size:13px;margin-top:5px}#previousWinner .winner-detail{font-size:12px;color:#55564f;margin-top:3px}#dailyWelcome article{max-height:calc(100dvh - 100px);overflow:auto}
@@ -107,7 +108,7 @@ main{gap:clamp(5px,1.3vh,12px)}#board{margin:0}#feedback{height:0;position:fixed
 #raceDialog{position:fixed;margin:0;right:auto;bottom:auto;padding:10px;box-sizing:border-box;background:#F9F6EE;overflow:auto;border:1px solid #d4cbb9;border-radius:12px}#raceDialog::backdrop{background:transparent}#raceDialog header{margin:0 0 8px;font-size:14px}#groupRankLabel{display:grid;gap:3px;background:#F9F6EE;margin:0 0 7px;padding:5px}#groupRankLabel button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:9px 8px;color:#1F6B5B;font-size:13px;min-height:0}#groupRankLabel button span:last-child{color:#2e2e2e;white-space:nowrap;font-variant-numeric:tabular-nums}#groupRankLabel button[aria-pressed=true]{background:#e3eae0;color:#1F6B5B}#rankDetail53{border:1px solid #d4cbb9;border-radius:9px;padding:9px}#rankDetailName53{color:#1F6B5B;font-size:14px}#rankScroll53{max-height:230px;overflow:auto;margin-top:6px}#raceFooter{font-size:11px;margin-top:6px}#rankings{font-size:13px}#raceDialog p{margin:8px 0 0}
 
 /* Base layout section 17 */
-#wordDialog #showAll{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;background:#E8EDE5;border-color:#A4B9A9;font-weight:600;min-height:76px}#showAll svg{max-width:90%;flex-shrink:0}
+
 
 /* Base layout section 18 */
 #region56{display:block;width:100%;padding:10px;margin:8px 0;font:inherit}#saveRegion56{margin-bottom:8px}

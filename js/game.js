@@ -49,8 +49,8 @@ function renderChallenge59(){
   $('menuChallenge59').hidden=!ok;
   if(!ok)return;
   $('menuTarget59').textContent=d.target;
-  $('challengeScore59').textContent=score+' of '+d.target;
-  $('challengeCheck59').hidden=score<d.target;
+  $('challengeScore59').textContent=target??'—';
+  $('challengeCheck59').hidden=target===null||score<target;
 }
 var discoveryCounts62cn={},discoverySent62cr='',discoveryCloud62cu={},discoveryLoaded62cu='';
 function discovered62cu(){
@@ -84,7 +84,8 @@ function renderDiscovery62cu(words){
       row.append(t)
     }
   const pts=document.createElement('b');
-    pts.textContent='+5 pts '+(onBoard?'✓':'○');
+    pts.textContent='+5 '+(onBoard?'✓':'○');
+    pts.className='word-bonus62eb'+(onBoard?' earned62eb':'');
     pts.title=onBoard?'Bonus on current board':revealed?'Discovered — not on current board':'Not on current board';
     row.append(pts);
     tiles.append(row);
@@ -92,13 +93,15 @@ function renderDiscovery62cu(words){
  const completion=document.createElement('div');
   completion.className='theme51row';
   const label=document.createElement('span'),award=document.createElement('b');
-  label.textContent='Completion Bonus';
-  award.textContent='+10 pts '+(current.size===3?'✓':'○');
+  label.textContent='All 3 Bonus';
+  award.textContent='+10 '+(current.size===3?'✓':'○');
+  award.className='word-bonus62eb'+(current.size===3?' earned62eb':'');
+  completion.classList.add('completion62eb');
   completion.append(label,award);
   tiles.append(completion);
  const note=document.createElement('small');
   note.className='theme51bonusNote62dm';
-  note.textContent='Discovered words stay revealed. Bonuses shown are for the current board.';
+  note.textContent='Found words stay revealed. Bonuses apply to this board.';
   tiles.append(note);
 }
 function discoveryKey62cn(){
@@ -480,13 +483,18 @@ function update(quiet=false){
   $('score').textContent=score;
   renderRace();
   window.tlQueue?.();
-  $('summary').textContent=`Words found (${words.length})`;
+  $('wordsOnBoard62eb').textContent=`Words on Current Board (${words.length})`;
+  $('wordsEmpty62eb').hidden=words.length>0;
   $('words').replaceChildren(...words.map(w=>{
     let s=document.createElement('div');
     s.className='wordline'+(puzzleFor(day)[1].includes(w.w)?' daily-match':'');
-    let name=document.createElement('b'),points=document.createElement('span');
-    name.textContent=w.w+' '+({H:'→',V:'↓',D:'↘',D2:'↙'}[w.dir]);
-    points.textContent=w.bonus?(w.p-w.bonus)+' + 5 bonus = '+w.p+' pts':w.p+' pts';
+    let name=document.createElement('span'),points=document.createElement('span'),direction=document.createElement('small');
+    name.textContent=w.w;
+    direction.className='word-direction62eb';
+    direction.textContent=' '+({H:'→',V:'↓',D:'↘',D2:'↙'}[w.dir]);
+    name.append(direction);
+    points.textContent=w.p;
+    if(w.bonus){points.title=(w.p-w.bonus)+' + '+w.bonus+' bonus = '+w.p+' pts';points.setAttribute('aria-label',points.title)}
     s.append(name,points);
     return s
   }));
@@ -554,7 +562,7 @@ function paintMoves62cj(){
 function render(){
   paintMoves62cj();
   $('summary').classList.toggle('return-game',showAll);
-  $('summary').textContent=showAll?'Return to Game':`Words found (${find().length})`;
+  $('summary').textContent=showAll?'Return to Game':'Words';
   if(picked!==null&&b[picked]==null)picked=null;
   let middle=new Set(showMiddle?find().filter(w=>w.dir!=='H').flatMap(w=>w.ids):[]);
   let used=new Set(b.filter(x=>x!=null));

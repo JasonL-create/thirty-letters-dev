@@ -6,7 +6,7 @@ const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,{textConten
 let calls=[];
 const ctx=vm.createContext({$,day:'2026-12-27',best:222,challenge59Data:{date:'2026-12-27',target:209,best_score:222},liveUser:'me',liveRows:[{player_id:'other',best_score:299,players:{username:'SallyM'}},{player_id:'me',best_score:222,players:{username:'Jason'}}],groups53:[],group53:0,rankUpdated:0,recordStats:r=>calls.push(r),renderStats:()=>{},document:{createElement:()=>({insertCell:()=>({})})}});
 vm.runInContext(challenge+race,ctx);ctx.renderChallenge59();ctx.renderRace();
-assert.equal($('scoreTarget62dv').textContent,209);assert.equal($('todayBest62bm').textContent,'Today’s Best 222');assert.equal($('pointBestCheck62dv').hidden,false);
+assert.equal($('scoreTarget62dv').textContent,209);assert.equal($('challengeScore59').textContent,209);assert.equal($('challengeCheck59').hidden,false);assert.equal($('todayBest62bm').textContent,'Today’s Best 222');assert.equal($('pointBestCheck62dv').hidden,false);
 assert.equal($('leaderName').textContent,'SallyM');assert.equal($('leaderScore').textContent,299);assert.equal($('rankText').textContent,'My Rank #2');assert.equal($('raceLabel62df').textContent,'All Players');
 ctx.best=222;ctx.renderChallenge59();assert.equal($('pointBestCheck62dv').hidden,false);
 ctx.best=100;ctx.challenge59Data.best_score=0;ctx.renderChallenge59();assert.equal($('pointBestCheck62dv').hidden,true);
@@ -28,9 +28,9 @@ console.log('PASS: daily target, check based on best, date reset, rank and regio
 assert.match(css,/\.race-panel \.race-rank62dv\{[^}]*flex-direction:column/);
 assert.doesNotMatch(css,/#rankText::before/);
 assert.match(html,/<div class="race-rank62dv"><small id="raceLabel62df">All Players<\/small><small id="rankText">Unranked<\/small>/);
-assert.match(html,/<div class="leftcontrols">[\s\S]*?<button id="manageBoards"[^>]*>My Boards<\/button>[\s\S]*?<button id="summary"[^>]*>Words Found<\/button>/);
+assert.match(html,/<div class="leftcontrols">[\s\S]*?<button id="manageBoards"[^>]*>Manage Boards<\/button>[\s\S]*?<button id="summary"[^>]*>Words<\/button>/);
 assert.match(html,/<section id="myBoards62cx"[^>]*hidden>/);
-assert.match(html,/<dialog id="wordDialog"><header><div class="word-heading62df"><b>Words Found<\/b>/);
+assert.match(html,/<dialog id="wordDialog" aria-labelledby="wordTitle62eb"><header><b id="wordTitle62eb">Words<\/b>/);
 assert.match(game,/function positionBoards62cx\(/);
 assert.match(game,/function boardMysteryCount62dm\(/);
 console.log('PASS: two-row scoreboard with stacked rank, separate saved boards and words found, and per-board mystery counts.');

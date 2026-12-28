@@ -206,7 +206,7 @@ $('devCareerPreview62cw').onclick=()=>{
 let pointCongratsPending59=null,pointCongratsSeen59=new Set(),pointCongratsView59=0;
 const pointTips62dt=[
   'Have you tried moving your lines using the arrows?',
-  'Try a fresh board in My Boards. Your personal best stays saved.',
+  'Try a fresh board in Manage Boards. Your personal best stays saved.',
   'Use today’s hint to find all 3 Mystery Words for bonus points.',
   'Try connecting multiple words with a single letter.',
   'Make the game your own. Try Dark Mode or Original in Settings → Appearance.',
@@ -280,7 +280,7 @@ function previewAchievements59(point,theme){
       c.querySelector('.check59').hidden=!done;
       if(id==='challenge59'){
         let t=challenge59Data?.target||218;
-        c.querySelector('strong').textContent=(done?t+18:Math.max(0,t-20))+' of '+t
+        c.querySelector('strong').textContent=t
       }else{
         let tiles=c.querySelectorAll('.theme51tile');
         let chars=(puzzleFor(day)[1]||[]).slice().sort((a,b)=>a.length-b.length).join('');
@@ -289,7 +289,7 @@ function previewAchievements59(point,theme){
           el.classList.toggle('hit',done);
           el.classList.remove('discovered62dm')
         });
-        c.querySelectorAll('.theme51row b').forEach(el=>el.textContent=el.textContent.replace(/[✓○]/g,done?'✓':'○'));
+        c.querySelectorAll('.theme51row b').forEach(el=>{el.textContent=el.textContent.replace(/[✓○]/g,done?'✓':'○');el.classList.toggle('earned62eb',done)});
         c.querySelectorAll('button').forEach(el=>el.remove())
       }
       host.append(c)

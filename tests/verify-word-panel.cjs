@@ -1,0 +1,27 @@
+const assert=require('assert/strict'),fs=require('fs'),vm=require('vm');
+const game=fs.readFileSync(__dirname+'/../js/game.js','utf8'),html=fs.readFileSync(__dirname+'/../index.html','utf8'),css=fs.readFileSync(__dirname+'/../css/dialogs.css','utf8');
+function node(){return {className:'',textContent:'',children:[],hidden:false,append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},classList:{add(){}}}}
+const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
+const context=vm.createContext({$,document:{createElement:node},day:'today',puzzleFor:()=>['Forest',['ELM','PINE','TREES']],bonusEnabled:true,solveRecords:{},find:()=>[],discovered62cu:()=>new Set(['PINE']),discoveryCounts62cn:{}});
+vm.runInContext(game.slice(game.indexOf('function renderDiscovery62cu('),game.indexOf('function discoveryKey62cn(')),context);
+context.renderDiscovery62cu([{w:'ELM'}]);
+const rows=$('themeTiles').children;
+assert.equal($('solveProgress').textContent,'2 / 3 found');
+assert.equal(rows[0].children.slice(0,-1).map(x=>x.textContent).join(''),'ELM');
+assert.equal(rows[0].children.at(-1).textContent,'+5 ✓');
+assert.equal(rows[1].children.slice(0,-1).map(x=>x.textContent).join(''),'PINE');
+assert.equal(rows[1].children.at(-1).textContent,'+5 ○');
+assert.equal(rows[2].children.slice(0,-1).map(x=>x.textContent).join(''),'?????');
+assert.equal(rows[3].children.at(-1).textContent,'+10 ○');
+context.renderDiscovery62cu([{w:'ELM'},{w:'PINE'},{w:'TREES'}]);
+assert.equal($('themeCheck59').hidden,false);
+assert.equal($('themeTiles').children[3].children.at(-1).textContent,'+10 ✓');
+context.bonusEnabled=false;context.renderDiscovery62cu();assert.equal($('themeTiles').hidden,true);
+assert.match(html,/<button id="manageBoards"[^>]*>Manage Boards<\/button>/);
+assert.match(html,/<button id="summary"[^>]*>Words<\/button>/);
+assert.match(html,/id="wordsOnBoard62eb"[^>]*>Words on Current Board \(0\)/);
+assert.match(html,/id="showAll"[^>]*><span[^>]*>See Traced Words on Board/);
+assert.match(html,/id="shuffle"/);
+assert.match(css,/#wordDialog #wordScroll61a\{[^}]*overflow-y:auto/);
+assert.match(game,/\$\('summary'\)\.textContent=showAll\?'Return to Game':'Words'/);
+console.log('PASS: flat Words layout, retained discovery across boards, board-specific bonuses, completion and tracing controls.');
