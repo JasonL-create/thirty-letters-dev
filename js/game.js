@@ -480,8 +480,7 @@ function update(quiet=false){
   $('score').textContent=score;
   renderRace();
   window.tlQueue?.();
-  $('boardCurrent62dz').textContent=score;
-  $('wordsFoundCount62dz').textContent=`Words Found (${words.length})`;
+  $('summary').textContent=`Words found (${words.length})`;
   $('words').replaceChildren(...words.map(w=>{
     let s=document.createElement('div');
     s.className='wordline'+(puzzleFor(day)[1].includes(w.w)?' daily-match':'');
@@ -533,7 +532,7 @@ function outlines(){
   g.append(svg)
 }
 $("showAll").onclick=()=>{
-  closeBoards62cx();
+  $("wordDialog").close();
   showAll=true;
   render()
 };
@@ -555,7 +554,7 @@ function paintMoves62cj(){
 function render(){
   paintMoves62cj();
   $('summary').classList.toggle('return-game',showAll);
-  $('summary').hidden=!showAll;
+  $('summary').textContent=showAll?'Return to Game':`Words found (${find().length})`;
   if(picked!==null&&b[picked]==null)picked=null;
   let middle=new Set(showMiddle?find().filter(w=>w.dir!=='H').flatMap(w=>w.ids):[]);
   let used=new Set(b.filter(x=>x!=null));
@@ -849,7 +848,7 @@ $('shuffle').onclick=()=>{
   order=order.map(id=>b.includes(id)?id:a[n++]);
   savePuzzle();
   render();
-  closeBoards62cx()
+  $('wordDialog').close()
 };
 $('undo').onclick=()=>{
   let h=history.pop();
@@ -949,14 +948,21 @@ function openMenu(){
   document.documentElement.classList.add('tl-menu-open');
 }
 
-function resetBoardsPanel62dz(){
-  $('myBoards62cx').hidden=true;
+function closeBoards62cx(){
+ $('myBoards62cx').hidden=true;
   $('manageBoards').setAttribute('aria-expanded','false');
 }
-function closeBoards62cx(){
-  const dialog=$('wordDialog');
-  resetBoardsPanel62dz();
-  if(dialog.open)dialog.close();
+function positionBoards62cx(){
+ const panel=$('myBoards62cx');
+  if(panel.hidden)return;
+ const anchor=$('manageBoards').getBoundingClientRect(),area=document.querySelector('.control-area').getBoundingClientRect();
+ const viewport=window.visualViewport, w=viewport?.width||innerWidth,h=viewport?.height||innerHeight, top=viewport?.offsetTop||0,left=viewport?.offsetLeft||0;
+ const pinnedHeight=$('currentBoard62cz').hidden?143:196;
+ const right=Math.min(area.right,left+w-8),x=Math.min(anchor.right+8,right-150),bottom=Math.min(Math.max(anchor.bottom,top+pinnedHeight+7),top+h-8);
+ panel.style.left=Math.max(left+8,x)+'px';
+  panel.style.width=Math.max(140,right-Math.max(left+8,x))+'px';
+ panel.style.bottom=(innerHeight-bottom)+'px';
+  panel.style.maxHeight=Math.max(110,Math.min(bottom-top-10,Math.max(pinnedHeight,Math.round(h*.48))))+'px';
 }
 function boardMysteryCount62dm(board){
  const targets=puzzleFor(day)[1];
@@ -1003,30 +1009,42 @@ function paintBoards62cx(){
     button.onclick=()=>changeBoard62cx(solve);
     rows.push(button)
  }
- const scroller=$('savedScroll62dz'),scroll=scroller.scrollTop;
+ const scroll=list.scrollTop;
   list.replaceChildren(...rows);
   list.hidden=!rows.length;
-  scroller.scrollTop=scroll;
+  list.scrollTop=scroll;
+  positionBoards62cx();
 }
 function openSaves(){
-  if(!boardsAvailable62cy())return;
-  const dialog=$('wordDialog');
-  if(dialog.open)return;
-  cancelBoardGesture();
-  if(showAll)exitWords();
-  $('myBoards62cx').hidden=false;
-  paintBoards62cx();
-  $('savedScroll62dz').scrollTop=0;
-  $('wordScroll61a').scrollTop=0;
-  dialog.showModal();
+ if(!boardsAvailable62cy())return;
+ const panel=$('myBoards62cx');
+  if(!panel.hidden){
+    closeBoards62cx();
+    return
+  }
+ panel.hidden=false;
   $('manageBoards').setAttribute('aria-expanded','true');
+  paintBoards62cx();
+  $('savedBoards62cx').scrollTop=0;
 }
 $('manageBoards').onclick=openSaves;
 $('restore').onclick=openSaves;
 $('startFresh62cx').onclick=()=>changeBoard62cx(null);
-$('wordDialog').addEventListener('close',()=>{
-  if(!$('wordDialog').open)resetBoardsPanel62dz();
-});
+document.addEventListener('pointerdown',e=>{
+  if(!$('myBoards62cx').hidden&&!e.target.closest('#myBoards62cx,#manageBoards'))closeBoards62cx()
+},true);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('myBoards62cx').hidden){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    closeBoards62cx();
+    $('manageBoards').focus()
+  }
+},true);
+window.addEventListener('resize',positionBoards62cx);
+window.addEventListener('scroll',positionBoards62cx,{passive:true});
+window.visualViewport?.addEventListener('resize',positionBoards62cx);
+window.visualViewport?.addEventListener('scroll',positionBoards62cx);
 document.addEventListener('click',e=>{
   if(!e.target.closest('button')&&!e.target.closest('dialog')){
     picked=null;

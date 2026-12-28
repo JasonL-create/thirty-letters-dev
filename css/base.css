@@ -166,12 +166,11 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 #rankDetail53{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 #rankScroll53{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
-/* Score strip: daily target first; separate statistics, boards and leaderboards targets. */
+/* V62DV: daily point target first; the two existing click areas stay intact. */
 .race-panel{align-items:stretch;padding:6px 0}
-.race-panel #myScore61a,.race-panel #race{display:grid;gap:0 6px;align-content:center;align-items:center;min-width:0;box-sizing:border-box;padding:0 7px}
-.race-panel .score-owner62dz{flex:0 0 34%;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.race-panel #myScore61a{grid-template-rows:28px 15px;flex:none;grid-template-columns:minmax(0,1fr);grid-template-areas:"progress" "besttoday";text-align:left}
-.race-panel #race{flex:1;max-width:none;grid-template-rows:43px 25px;grid-template-columns:minmax(0,1fr) minmax(42px,.40fr);grid-template-areas:"competition high" "leaders name";text-align:center}
+.race-panel #myScore61a,.race-panel #race{display:grid;grid-template-rows:31px 15px;gap:0 6px;align-content:center;align-items:center;min-width:0;box-sizing:border-box;padding:0 7px}
+.race-panel #myScore61a{flex:0 0 34%;grid-template-columns:minmax(0,1fr);grid-template-areas:"progress" "besttoday";text-align:left}
+.race-panel #race{flex:1;max-width:none;grid-template-columns:minmax(0,1fr) minmax(42px,.40fr);grid-template-areas:"competition high" "leaders name";text-align:center}
 .race-panel #myScore61a small,.race-panel #race small,.race-panel #leaderName{font-family:inherit;font-size:clamp(9px,2.55vw,11.5px);line-height:1.15;margin:0;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .race-panel #myScore61a .number,.race-panel #race .number{font-size:clamp(19px,6.1vw,28px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.6px}
 .race-panel .score-progress62dv{grid-area:progress;display:flex;align-items:baseline;gap:.18em;white-space:nowrap;color:var(--tl-ink,#2e2e2e)}
@@ -182,27 +181,16 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel #todayBest62bm{min-width:0}
 .race-panel #pointBestCheck62dv{font-size:12px;font-weight:700;line-height:1;color:var(--tl-accent,#1f6b5b);flex:none}
 .race-panel #pointBestCheck62dv[hidden]{display:none!important}
-.race-panel .race-rank62dv{grid-area:competition;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:3px;min-width:0;text-align:left;white-space:nowrap}
+.race-panel .race-rank62dv{grid-area:competition;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;min-width:0;text-align:left;white-space:nowrap}
 .race-panel #raceLabel62df{font-weight:700;color:inherit;flex:0 1 auto}
 .race-panel #rankText{flex:none;color:inherit;font-weight:400}
-
 .race-panel #leaderScore{grid-area:high;color:var(--tl-ink,#2e2e2e)}
 .race-panel #leaderScore.my-lead62dw{color:var(--tl-accent,#1f6b5b)}
 .race-panel #gapText{grid-area:leaders;text-align:left;font-weight:600}
 .race-panel #leaderName{grid-area:name;font-weight:400;color:var(--tl-muted,#77776e);display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:350px){.race-panel #myScore61a,.race-panel #race{padding-inline:4px;column-gap:3px}.race-panel .race-rank62dv{gap:2px}}
 main[data-installed-phone] .race-panel{padding:7px 0}
-main[data-installed-phone] .race-panel #myScore61a{grid-template-rows:32px 17px}
-main[data-installed-phone] .race-panel #race{grid-template-rows:49px 25px}
-.race-panel #manageBoards{font:600 clamp(10px,2.7vw,12px)/1.1 system-ui,sans-serif;min-height:25px;align-self:stretch;text-align:left;padding:3px 7px;color:var(--tl-accent,#1f6b5b);border:0;background:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:2px;}
-.race-panel #manageBoards:focus-visible{outline:2px solid var(--tl-accent,#1f6b5b);outline-offset:-2px}
-@media(max-width:350px){.race-panel #manageBoards{padding-inline:4px}}
-/* When tracing words, keep the explicit return control; otherwise center the editing controls. */
-.control-area.newcontrols:has(#summary[hidden]){grid-template-columns:minmax(112px,118px) 90px;justify-content:space-evenly}
-.control-area.newcontrols:has(#summary[hidden]) .leftcontrols{display:none}
-.control-area.newcontrols .leftcontrols{grid-template-rows:43px;}
-@media(max-width:350px){.control-area.newcontrols:has(#summary[hidden]){grid-template-columns:112px 78px}}
-
+main[data-installed-phone] .race-panel #myScore61a,main[data-installed-phone] .race-panel #race{grid-template-rows:37px 18px}
 
 /* Base layout section 27 */
 #dailyWelcome .dp-center{text-align:center}#dailyWelcome .dp-script{font-family:'Brush Script MT','Segoe Script',cursive;font-style:italic;font-weight:700;font-size:36px;color:#1f6b5b;line-height:1.2;margin:0}#dailyWelcome .dp-heading-art{display:block;max-width:100%;height:auto;margin:0 auto}#dailyWelcome .dp-start{display:block;width:100%;background:#1f6b5b;color:white;border:0;border-radius:3px;padding:14px;font-weight:700;margin:14px 0}#dailyWelcome .dp-start:disabled{background:#aaa;color:white;opacity:1}#dailyWelcome .dp-link{color:#1f6b5b;background:none;border:0;padding:4px 0;text-decoration:underline;font-size:13px}#dailyWelcome .dp-quests{border:1px solid #c8bfaf;border-radius:8px;padding:12px;margin:16px 0}#dailyWelcome h2,#dailyWelcome h3,#dailyWelcome p{margin:8px 0}#dailyWelcome .dp-muted{color:#6c6b60;font-size:13px}#dailyWelcome article{box-sizing:border-box;background:var(--tl-panel,#f5efe1);color:var(--tl-ink,#2e2e2e);border:1px solid var(--tl-edge,#c8bfaf);border-radius:var(--tl-radius);padding:18px;max-width:440px;width:100%;}#dailyWelcome .dp-center h2{color:#2e2e2e;margin:8px 0}#dailyWelcome .dp-center p{margin:8px 0}#dailyWelcome #previousWinner{display:none!important}#dailyWelcome .dp-quests hr{border:0;border-top:1px solid #c8bfaf}#dailyWelcome #startToday{margin:14px 0}#dailyWelcome .dp-muted{color:#6c6b60}
