@@ -141,7 +141,7 @@ html[data-tl-look] #board .selected{outline:2px solid var(--tl-accent);outline-o
 html[data-tl-look] .control-area button:not(.return-game){background:var(--tl-control);color:var(--tl-ink);border-color:var(--tl-edge);box-shadow:inset 0 1px 0 var(--tl-highlight),0 2px 3px var(--tl-shadow)}
 html[data-tl-look] .control-area button:active:not(:disabled){box-shadow:inset 0 1px 3px var(--tl-shadow)}
 html[data-tl-look] :is(#menuButton,.menu-toggle){color:var(--tl-ink)}
-html[data-tl-look] :is(.brand em,#best,#gapText,#shuffle,#leaderScore,#changeRegion61b,#menuThemeName){color:var(--tl-accent)}
+html[data-tl-look] :is(.brand em,#best,#gapText,#shuffle,#changeRegion61b,#menuThemeName){color:var(--tl-accent)}
 html[data-tl-look] :is(small,.muted){color:var(--tl-muted)}
 html[data-tl-look] .race-panel #race{border-color:var(--tl-edge)}
 html[data-tl-look="night"] :is(dialog button,dialog input,dialog select,dialog textarea,#groupRankLabel,#wordDialog #showAll){background-color:var(--tl-control);color:var(--tl-ink);border-color:var(--tl-edge)}
@@ -174,7 +174,8 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel #myScore61a small,.race-panel #race small,.race-panel #leaderName{font-family:inherit;font-size:clamp(9px,2.55vw,11.5px);line-height:1.15;margin:0;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .race-panel #myScore61a .number,.race-panel #race .number{font-size:clamp(19px,6.1vw,28px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.6px}
 .race-panel .score-progress62dv{grid-area:progress;display:flex;align-items:baseline;gap:.18em;white-space:nowrap;color:var(--tl-ink,#2e2e2e)}
-.race-panel #scoreTarget62dv{color:var(--tl-accent,#1f6b5b)}
+.race-panel #score{color:var(--tl-accent,#1f6b5b)}
+.race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
 .race-panel .score-best62dv{grid-area:besttoday;display:flex;align-items:center;gap:3px;min-width:0;white-space:nowrap;color:var(--tl-muted,#77776e)}
 .race-panel #todayBest62bm{min-width:0}
 .race-panel #pointBestCheck62dv{font-size:12px;font-weight:700;line-height:1;color:var(--tl-accent,#1f6b5b);flex:none}
@@ -183,7 +184,8 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel #raceLabel62df{font-weight:700;color:inherit;flex:0 1 auto}
 .race-panel #rankText{flex:none;color:inherit;font-weight:400}
 .race-panel #rankText::before{content:"– "}
-.race-panel #leaderScore{grid-area:high;color:var(--tl-accent,#1f6b5b)}
+.race-panel #leaderScore{grid-area:high;color:var(--tl-ink,#2e2e2e)}
+.race-panel #leaderScore.my-lead62dw{color:var(--tl-accent,#1f6b5b)}
 .race-panel #gapText{grid-area:leaders;text-align:left;font-weight:600}
 .race-panel #leaderName{grid-area:name;font-weight:400;color:var(--tl-muted,#77776e);display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:350px){.race-panel #myScore61a,.race-panel #race{padding-inline:4px;column-gap:3px}.race-panel .race-rank62dv{gap:2px}}

@@ -437,6 +437,7 @@ function renderRace(){
   $('leaderName').textContent=top?.players?.username||'—';
   $('leaderName').title=$('leaderName').textContent;
   $('leaderScore').textContent=top?.best_score??0;
+  $('leaderScore').classList.toggle('my-lead62dw',!!you&&rank(you)===1);
   $('gapText').textContent='See Leaderboards';
   $('raceLabel62df').textContent=(groups53.find(g=>g.id===group53)?.name||'All Players').toUpperCase();
   $('raceLabel62df').title=$('raceLabel62df').textContent;
