@@ -173,7 +173,8 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel #race{grid-column:3;grid-row:1;width:auto;max-width:none;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
 .race-panel .score-panel-label62ee,.race-panel #race small{display:block;width:100%;min-width:0;max-width:100%;font-family:inherit;font-size:clamp(10px,3.05vw,14px);line-height:1.15;font-weight:400;color:var(--tl-muted,#77776e);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .race-panel .challenge-label62ee{font-weight:650;color:var(--tl-ink,#2e2e2e)}
-.race-panel #raceLabel62df{text-decoration:underline;text-underline-offset:2px}
+/* V62EQ: shared muted underline for leaderboard and available best-score links. */
+.race-panel #raceLabel62df,.race-panel #score[data-best-available="true"]{text-decoration-line:underline;text-decoration-color:var(--tl-muted,#77776e);text-decoration-thickness:1px;text-underline-offset:2px}
 .race-panel :is(#myScore61a,#race,#challengeScoreboard62ee) .number{font-size:clamp(23px,7.1vw,34px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.5px}
 .race-panel #challengeScoreboard62ee .number{display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(21px,6.15vw,29px)}
 .race-panel #score{color:var(--tl-accent,#1f6b5b)}
@@ -181,8 +182,6 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel #myScore61a{cursor:pointer}
 .race-panel #scoreProgress62dv{display:flex;align-items:center;justify-content:center;max-width:100%;white-space:nowrap}
 .race-panel #todayBest62bm{color:var(--tl-accent,#1f6b5b)}
-/* V62EP: a muted link cue only when a higher score is available. */
-.race-panel #score[data-best-available="true"]{text-decoration-line:underline;text-decoration-color:var(--tl-muted,#77776e);text-decoration-thickness:1px;text-underline-offset:3px}
 .race-panel :is(#score,#rankText,#todayBestLabel62eo)[hidden]{display:none!important}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
 /* V62EF: show the earned daily streak instead of the completed target. */
