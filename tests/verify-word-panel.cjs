@@ -1,6 +1,6 @@
 const assert=require('assert/strict'),fs=require('fs'),vm=require('vm');
 const game=fs.readFileSync(__dirname+'/../js/game.js','utf8'),html=fs.readFileSync(__dirname+'/../index.html','utf8'),css=fs.readFileSync(__dirname+'/../css/dialogs.css','utf8');
-function node(){return {className:'',textContent:'',children:[],hidden:false,append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},classList:{add(){}}}}
+function node(){return {className:'',textContent:'',children:[],hidden:false,append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},setAttribute(k,v){this[k]=v},classList:{add(){}}}}
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
 const context=vm.createContext({$,document:{createElement:node},day:'today',puzzleFor:()=>['Forest',['ELM','PINE','TREES']],bonusEnabled:true,solveRecords:{},find:()=>[],discovered62cu:()=>new Set(['PINE']),discoveryCounts62cn:{}});
 vm.runInContext(game.slice(game.indexOf('function renderDiscovery62cu('),game.indexOf('function discoveryKey62cn(')),context);
@@ -37,3 +37,19 @@ assert.equal(snapshots,1);assert.equal(saves,1);assert.equal(renders,1);
 assert.match(css,/#wordDialog #wordScroll61a\{[^}]*overflow-y:auto[^}]*padding-inline-end:12px[^}]*margin-inline-end:-10px[^}]*scrollbar-gutter:stable/);
 assert.match(game,/\$\('summary'\)\.textContent=showAll\?'Return to Game':'Words'/);
 console.log('PASS: flat Words layout, retained discovery across boards, board-specific bonuses, completion, tracing controls, and keyboard shuffle without altering placed letters.');
+
+assert.match(html,/id="wordsOnBoard62eb"[^>]*>Words on Current Board \(0\)<\/b><\/div>/);
+assert.match(css,/#wordDialog #words \.wordline\{display:flex;justify-content:flex-start;align-items:baseline;gap:5px/);
+const wordListCode=game.slice(game.indexOf("  $('wordsOnBoard62eb').textContent="),game.indexOf("  render();\n  if(!$('myBoards62cx').hidden)"));
+context.words=[{w:'WOMEN',p:15,dir:'H'},{w:'OMEN',p:10,dir:'V'},{w:'PINE',p:14,bonus:5,dir:'D'}];
+vm.runInContext(wordListCode,context);
+const wordRows=$('words').children;
+assert.equal($('wordsOnBoard62eb').textContent,'Words on Current Board (3)');
+assert.equal(wordRows[0].children[0].textContent,'WOMEN');
+assert.equal(wordRows[0].children[0].children[0].textContent,' →');
+assert.equal(wordRows[0].children[1].textContent,'– 15 pts');
+assert.equal(wordRows[1].children[1].textContent,'– 10 pts');
+assert.equal(wordRows[2].children[1].title,'9 + 5 bonus = 14 pts');
+assert.equal(wordRows[2].children[1]['aria-label'],'9 + 5 bonus = 14 pts');
+assert.match(wordRows[2].className,/daily-match/);
+console.log('PASS: inline score labels, word directions and mystery bonus descriptions.');

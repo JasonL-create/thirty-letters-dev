@@ -498,7 +498,7 @@ function update(quiet=false){
     direction.className='word-direction62eb';
     direction.textContent=' '+({H:'→',V:'↓',D:'↘',D2:'↙'}[w.dir]);
     name.append(direction);
-    points.textContent=w.p;
+    points.textContent='– '+w.p+' pts';
     if(w.bonus){points.title=(w.p-w.bonus)+' + '+w.bonus+' bonus = '+w.p+' pts';points.setAttribute('aria-label',points.title)}
     s.append(name,points);
     return s
