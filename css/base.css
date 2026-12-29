@@ -181,6 +181,8 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel #myScore61a{cursor:pointer}
 .race-panel #scoreProgress62dv{display:flex;align-items:center;justify-content:center;max-width:100%;white-space:nowrap}
 .race-panel #todayBest62bm{color:var(--tl-accent,#1f6b5b)}
+/* V62EP: a muted link cue only when a higher score is available. */
+.race-panel #score[data-best-available="true"]{text-decoration-line:underline;text-decoration-color:var(--tl-muted,#77776e);text-decoration-thickness:1px;text-underline-offset:3px}
 .race-panel :is(#score,#rankText,#todayBestLabel62eo)[hidden]{display:none!important}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
 /* V62EF: show the earned daily streak instead of the completed target. */

@@ -54,6 +54,7 @@ function renderChallenge59(){
   $('scoreTarget62dv').textContent=target??'—';
   $('todayBest62bm').textContent=String(score);
   $('todayBest62bm').setAttribute('aria-label','Today’s Best '+score);
+  $('score').setAttribute('data-best-available',String(score>Number($('score').textContent)));
   const completed=target!==null&&score>=target;
   $('challengeTarget62ef').hidden=completed;
   $('challengeComplete62ef').hidden=!completed;
@@ -492,11 +493,11 @@ function update(quiet=false){
     for(let w of fresh)seen.add(w.w)
   }
   if(promoted!==null)feedback(`Save ${promoted+1} available again.`);
+  $('score').textContent=score;
   dailyUpdate(words,fresh);
   savePuzzle();
   previous=new Set(words.map(w=>w.key));
   $('submitScore').disabled=best===0;
-  $('score').textContent=score;
   renderRace();
   window.tlQueue?.();
   $('wordsOnBoard62eb').textContent=`Words on Current Board (${words.length})`;
