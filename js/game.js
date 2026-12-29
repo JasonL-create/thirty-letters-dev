@@ -865,8 +865,7 @@ $('shuffle').onclick=()=>{
   let n=0;
   order=order.map(id=>b.includes(id)?id:a[n++]);
   savePuzzle();
-  render();
-  $('wordDialog').close()
+  render()
 };
 $('undo').onclick=()=>{
   let h=history.pop();

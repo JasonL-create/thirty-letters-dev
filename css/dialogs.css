@@ -166,10 +166,7 @@ html[data-tl-look] #menuDialog::backdrop,html[data-tl-look] #dailyPreview::backd
 #wordDialog[open]{width:min(calc(100vw - 28px),420px);box-sizing:border-box;max-height:80dvh;padding:16px 16px 12px;overflow:hidden;color:var(--tl-ink,#2e2e2e);font:400 13px/1.45 system-ui,sans-serif}
 #wordDialog>header{flex:none;gap:8px;margin:0;padding:0 0 13px;border-bottom:1px solid var(--tl-edge,#d4cbb9)}
 #wordDialog #wordTitle62eb{font-size:17px;font-weight:600}
-#wordDialog .word-tools62eb{display:flex;align-items:center;gap:10px}
-#wordDialog>header button:not(#shuffle){font-family:inherit;font-size:13px;font-weight:400;line-height:1.2;padding:8px 10px}
-#wordDialog #shuffle{display:flex;align-items:center;gap:4px;padding:7px 0;min-height:32px;font:400 12px/1.2 system-ui,sans-serif;border:0;border-radius:3px;color:var(--tl-accent,#1f6b5b);background:transparent;box-shadow:none;white-space:nowrap}
-#wordDialog #shuffle svg{flex:none;width:13px;height:13px}
+#wordDialog>header button{font-family:inherit;font-size:13px;font-weight:400;line-height:1.2;padding:8px 10px}
 /* Reserve space for overlay scrollbars on iOS, extending the scroll viewport into the modal padding. */
 #wordDialog #wordScroll61a{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;padding:0;margin:0;padding-inline-end:12px;margin-inline-end:-10px;scrollbar-gutter:stable;scrollbar-width:thin}
 #wordDialog #wordScroll61a>*{flex-shrink:0}
@@ -205,7 +202,7 @@ html[data-tl-look="night"] #wordDialog .theme51tile.discovered62dm{color:var(--t
 #wordDialog #words .wordline.daily-match>span:first-child{color:var(--tl-accent,#1f6b5b)}
 #wordDialog #words .word-direction62eb,#wordDialog #wordsEmpty62eb{font-size:12px;color:var(--tl-muted,#77776e)}
 #wordDialog #words .wordline>span:last-child{font-variant-numeric:tabular-nums}
-html[data-tl-look="night"] #wordDialog :is(#showAll,#shuffle){background:transparent!important;box-shadow:none!important;color:var(--tl-accent)!important}
+html[data-tl-look="night"] #wordDialog #showAll{background:transparent!important;box-shadow:none!important;color:var(--tl-accent)!important}
 html[data-tl-look="night"] #wordDialog #words .wordline.daily-match>span:last-child{color:var(--tl-ink)!important}
 html[data-tl-look="night"] #wordDialog .theme51row .word-bonus62eb.earned62eb{color:var(--tl-accent)!important}
-@media(max-width:350px){#wordDialog[open]{padding:12px}#wordDialog .word-tools62eb{gap:6px}#wordDialog .theme51tile{width:23px;height:24px}}
+@media(max-width:350px){#wordDialog[open]{padding:12px}#wordDialog .theme51tile{width:23px;height:24px}}
