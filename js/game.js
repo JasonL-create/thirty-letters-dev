@@ -43,7 +43,8 @@ function renderChallenge59(){
   const target=ok&&Number.isFinite(Number(d.target))&&Number(d.target)>0?Number(d.target):null;
   const score=Math.max(best||0,ok?Number(d.best_score)||0:0);
   $('scoreTarget62dv').textContent=target??'—';
-  $('todayBest62bm').textContent='Today’s Best '+score;
+  $('todayBest62bm').textContent=String(score);
+  $('todayBest62bm').setAttribute('aria-label','Today’s Best '+score);
   const completed=target!==null&&score>=target;
   $('challengeTarget62ef').hidden=completed;
   $('challengeComplete62ef').hidden=!completed;
