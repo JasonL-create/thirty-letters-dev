@@ -167,7 +167,7 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 
 /* V62EE: three separate scorecard targets, with the daily challenge in the center. */
 .race-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.76fr) minmax(0,1fr);gap:0;align-items:stretch;padding:6px 0}
-.race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){display:grid;grid-template-rows:16px 32px;gap:3px;align-content:center;align-items:center;justify-items:center;min-width:0;box-sizing:border-box;padding:0 5px;text-align:center;background:transparent;box-shadow:none;border:0;border-radius:0;align-self:stretch;line-height:1.15}
+.race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){display:grid;grid-template-rows:16px 32px 12px;gap:2px;align-content:center;align-items:center;justify-items:center;min-width:0;box-sizing:border-box;padding:0 5px;text-align:center;background:transparent;box-shadow:none;border:0;border-radius:0;align-self:stretch;line-height:1.15}
 .race-panel #myScore61a{grid-column:1;grid-row:1}
 .race-panel #challengeScoreboard62ee{grid-column:2;grid-row:1;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
 .race-panel #race{grid-column:3;grid-row:1;width:auto;max-width:none;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
@@ -177,9 +177,11 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel :is(#myScore61a,#race,#challengeScoreboard62ee) .number{font-size:clamp(23px,7.1vw,34px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.5px}
 .race-panel #challengeScoreboard62ee .number{display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(21px,6.15vw,29px)}
 .race-panel #score{color:var(--tl-accent,#1f6b5b)}
+/* V62EM: retain the daily best on the scorecard for board experimentation. */
+.race-panel #todayBest62bm{font-size:clamp(8px,2.6vw,11px);line-height:1.15;letter-spacing:-.12px;font-variant-numeric:tabular-nums}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
 /* V62EF: show the earned daily streak instead of the completed target. */
-/* Distribute the three visible lines evenly across the unchanged scorecard height. */
+/* Distribute the three visible lines evenly across the scorecard height. */
 .race-panel #challengeComplete62ef{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;max-width:100%;line-height:1.05;white-space:nowrap}
 .race-panel #challengeComplete62ef strong{font-size:clamp(14px,4vw,17px);font-weight:700;color:var(--tl-accent,#1f6b5b);line-height:1.05}
 .race-panel #challengeComplete62ef small{font-size:clamp(10px,3vw,11px);font-weight:400;color:var(--tl-muted,#77776e);line-height:1.05;margin:0}
@@ -192,7 +194,7 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel :is(#challengeScoreboard62ee,#race):focus:not(:focus-visible){outline:none}
 @media(max-width:350px){.race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){padding-inline:3px}.race-panel .score-panel-label62ee,.race-panel #race small{font-size:clamp(9px,3.05vw,11px)}}
 main[data-installed-phone] .race-panel{padding:7px 0}
-main[data-installed-phone] .race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){grid-template-rows:18px 34px}
+main[data-installed-phone] .race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){grid-template-rows:18px 34px 13px}
 
 /* Base layout section 27 */
 #dailyWelcome .dp-center{text-align:center}#dailyWelcome .dp-script{font-family:'Brush Script MT','Segoe Script',cursive;font-style:italic;font-weight:700;font-size:36px;color:#1f6b5b;line-height:1.2;margin:0}#dailyWelcome .dp-heading-art{display:block;max-width:100%;height:auto;margin:0 auto}#dailyWelcome .dp-start{display:block;width:100%;background:#1f6b5b;color:white;border:0;border-radius:3px;padding:14px;font-weight:700;margin:14px 0}#dailyWelcome .dp-start:disabled{background:#aaa;color:white;opacity:1}#dailyWelcome .dp-link{color:#1f6b5b;background:none;border:0;padding:4px 0;text-decoration:underline;font-size:13px}#dailyWelcome .dp-quests{border:1px solid #c8bfaf;border-radius:8px;padding:12px;margin:16px 0}#dailyWelcome h2,#dailyWelcome h3,#dailyWelcome p{margin:8px 0}#dailyWelcome .dp-muted{color:#6c6b60;font-size:13px}#dailyWelcome article{box-sizing:border-box;background:var(--tl-panel,#f5efe1);color:var(--tl-ink,#2e2e2e);border:1px solid var(--tl-edge,#c8bfaf);border-radius:var(--tl-radius);padding:18px;max-width:440px;width:100%;}#dailyWelcome .dp-center h2{color:#2e2e2e;margin:8px 0}#dailyWelcome .dp-center p{margin:8px 0}#dailyWelcome #previousWinner{display:none!important}#dailyWelcome .dp-quests hr{border:0;border-top:1px solid #c8bfaf}#dailyWelcome #startToday{margin:14px 0}#dailyWelcome .dp-muted{color:#6c6b60}
