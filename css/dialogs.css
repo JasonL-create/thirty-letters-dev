@@ -168,7 +168,8 @@ html[data-tl-look] #menuDialog::backdrop,html[data-tl-look] #dailyPreview::backd
 #wordDialog>header button:not(#shuffle){font-family:inherit;font-size:13px;font-weight:400;line-height:1.2;padding:8px 10px}
 #wordDialog #shuffle{display:flex;align-items:center;gap:4px;padding:7px 0;min-height:32px;font:400 12px/1.2 system-ui,sans-serif;border:0;border-radius:3px;color:var(--tl-accent,#1f6b5b);background:transparent;box-shadow:none;white-space:nowrap}
 #wordDialog #shuffle svg{flex:none;width:13px;height:13px}
-#wordDialog #wordScroll61a{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;padding:0;margin:0}
+/* Reserve space for overlay scrollbars on iOS, extending the scroll viewport into the modal padding. */
+#wordDialog #wordScroll61a{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;padding:0;margin:0;padding-inline-end:12px;margin-inline-end:-10px;scrollbar-gutter:stable;scrollbar-width:thin}
 #wordDialog #wordScroll61a>*{flex-shrink:0}
 #wordDialog .word-section-title62eb{font:600 14px/1.3 system-ui,sans-serif;color:var(--tl-ink,#2e2e2e)}
 #wordDialog #challenge59{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 0;margin:0;border:0;border-bottom:1px solid var(--tl-edge,#d4cbb9);border-radius:0;text-align:left}

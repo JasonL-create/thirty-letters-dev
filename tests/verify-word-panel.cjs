@@ -22,6 +22,6 @@ assert.match(html,/<button id="summary"[^>]*>Words<\/button>/);
 assert.match(html,/id="wordsOnBoard62eb"[^>]*>Words on Current Board \(0\)/);
 assert.match(html,/id="showAll"[^>]*><span[^>]*>See Traced Words on Board/);
 assert.match(html,/id="shuffle"/);
-assert.match(css,/#wordDialog #wordScroll61a\{[^}]*overflow-y:auto/);
+assert.match(css,/#wordDialog #wordScroll61a\{[^}]*overflow-y:auto[^}]*padding-inline-end:12px[^}]*margin-inline-end:-10px[^}]*scrollbar-gutter:stable/);
 assert.match(game,/\$\('summary'\)\.textContent=showAll\?'Return to Game':'Words'/);
 console.log('PASS: flat Words layout, retained discovery across boards, board-specific bonuses, completion and tracing controls.');
