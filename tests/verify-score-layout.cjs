@@ -7,7 +7,7 @@ let calls=[];
 const ctx=vm.createContext({$,day:'2026-12-27',best:222,challenge59Data:{date:'2026-12-27',target:209,best_score:222},liveUser:'me',liveRows:[{player_id:'other',best_score:299,players:{username:'SallyM'}},{player_id:'me',best_score:222,players:{username:'Jason'}}],groups53:[],group53:0,rankUpdated:0,recordStats:r=>calls.push(r),renderStats:()=>{},document:{createElement:()=>({insertCell:()=>({})})}});
 vm.runInContext(challenge+race,ctx);ctx.renderChallenge59();ctx.renderRace();
 assert.equal($('scoreTarget62dv').textContent,209);assert.equal($('challengeScore59').textContent,209);assert.equal($('challengeCheck59').hidden,false);assert.equal($('todayBest62bm').textContent,'Today’s Best 222');assert.equal($('pointBestCheck62dv').hidden,false);
-assert.equal($('leaderName').textContent,'SallyM');assert.equal($('leaderScore').textContent,299);assert.equal($('rankText').textContent,'My Rank #2');assert.equal($('raceLabel62df').textContent,'All Players');
+assert.equal($('leaderName').textContent,'SallyM');assert.equal($('leaderScore').textContent,299);assert.equal($('rankText').textContent,'Rank #2');assert.equal($('raceLabel62df').textContent,'All Players');
 ctx.best=222;ctx.renderChallenge59();assert.equal($('pointBestCheck62dv').hidden,false);
 ctx.best=100;ctx.challenge59Data.best_score=0;ctx.renderChallenge59();assert.equal($('pointBestCheck62dv').hidden,true);
 ctx.challenge59Data.date='2026-12-26';ctx.renderChallenge59();assert.equal($('scoreTarget62dv').textContent,'—');assert.equal($('pointBestCheck62dv').hidden,true);
@@ -18,19 +18,29 @@ ctx.liveRows[1].best_score=299;ctx.renderRace();assert.equal($('leaderScore').cl
 ctx.liveRows[1].best_score=222;ctx.renderRace();assert.equal($('leaderScore').classList.contains('my-lead62dw'),false);
 ctx.liveRows=[];ctx.renderRace();assert.equal($('rankText').textContent,'Unranked');assert.equal($('leaderScore').classList.contains('my-lead62dw'),false);
 assert.match(css,/#score\{color:var\(--tl-accent,#1f6b5b\)\}/);assert.match(css,/#scoreTarget62dv\{color:var\(--tl-ink,#2e2e2e\)\}/);
-assert.match(css,/#leaderScore\{grid-area:high;color:var\(--tl-ink,#2e2e2e\)\}/);assert.match(css,/#leaderScore\.my-lead62dw\{color:var\(--tl-accent,#1f6b5b\)\}/);
+assert.match(css,/#leaderScore\{color:var\(--tl-ink,#2e2e2e\)\}/);assert.match(css,/#leaderScore\.my-lead62dw\{color:var\(--tl-accent,#1f6b5b\)\}/);
 assert.match(html,/id="myScore61a" role="button" tabindex="0"/);assert.match(html,/id="race" onclick="renderRace\(\);openRace53\(\)"/);
-assert.match(html,/const score=\$\('myScore61a'\),stats=\$\('statsDialog'\)/);assert.match(css,/#leaderName\{grid-area:name;[^}]*text-overflow:ellipsis/);
+assert.match(html,/const score=\$\('myScore61a'\),stats=\$\('statsDialog'\)/);assert.match(css,/#leaderName,#todayBest62bm\)\[hidden\]\{display:none!important\}/);
 assert.match(css,/main\[data-installed-phone\] .race-panel/);
-console.log('PASS: daily target, check based on best, date reset, rank and region, lead/tie/loss colors, existing click targets and username truncation.');
+console.log('PASS: daily target, check based on best, date reset, rank and region, lead/tie/loss colors, existing click targets and accessible leader name.');
 
-// V62EA: restore the compact two-target scoreboard and separate board actions.
-assert.match(css,/\.race-panel \.race-rank62dv\{[^}]*flex-direction:column/);
-assert.doesNotMatch(css,/#rankText::before/);
-assert.match(html,/<div class="race-rank62dv"><small id="raceLabel62df">All Players<\/small><small id="rankText">Unranked<\/small>/);
+// V62EE: exactly three targets, preserving the existing stats/leaderboard handlers.
+assert.match(css,/\.race-panel\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1.76fr\) minmax\(0,1fr\)/);
+assert.match(html,/<small id="rankText" class="score-panel-label62ee"[^>]*>Unranked<\/small><div class="number" id="scoreProgress62dv"><span id="score">0<\/span>/);
+assert.match(html,/<button id="challengeScoreboard62ee"[^>]*onclick="openWords62ee\(\)"><span[^>]*>Daily Point Challenge<\/span>/);
+assert.match(html,/<button id="race"[^>]*><small id="raceLabel62df"[^>]*>All Players<\/small><strong id="leaderScore"/);
+assert.doesNotMatch(html,/class="score-slash62dv"/);
+assert.match(game,/function openWords62ee\(\)\{[\s\S]*?if\(!dialog.open\)dialog.showModal\(\)/);
 assert.match(html,/<div class="leftcontrols">[\s\S]*?<button id="manageBoards"[^>]*>Manage Boards<\/button>[\s\S]*?<button id="summary"[^>]*>Words<\/button>/);
 assert.match(html,/<section id="myBoards62cx"[^>]*hidden>/);
 assert.match(html,/<dialog id="wordDialog" aria-labelledby="wordTitle62eb"><header><b id="wordTitle62eb">Words<\/b>/);
 assert.match(game,/function positionBoards62cx\(/);
 assert.match(game,/function boardMysteryCount62dm\(/);
-console.log('PASS: two-row scoreboard with stacked rank, separate saved boards and words found, and per-board mystery counts.');
+console.log('PASS: three-column scoreboard with separate daily challenge, separate saved boards and words found, and per-board mystery counts.');
+
+const wordPanel={open:false,showModal(){this.open=true;actions.push('open')}};
+const actions=[];const openCtx=vm.createContext({$:()=>wordPanel,showAll:true,exitWords(){actions.push('exit');openCtx.showAll=false},calls:actions});
+vm.runInContext(game.slice(game.indexOf('function openWords62ee(){'),game.indexOf('function canMove62cj(')),openCtx);
+openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);
+wordPanel.open=false;openCtx.openWords62ee();assert.deepEqual(actions,['exit','open','open']);
+console.log('PASS: challenge panel opens in normal and traced modes without duplicate dialogs.');

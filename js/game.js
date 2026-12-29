@@ -441,11 +441,10 @@ function renderRace(){
   $('leaderName').title=$('leaderName').textContent;
   $('leaderScore').textContent=top?.best_score??0;
   $('leaderScore').classList.toggle('my-lead62dw',!!you&&rank(you)===1);
-  $('gapText').textContent='See Leaderboards';
   const groupName=groups53.find(g=>g.id===group53)?.name||'All Players';
   $('raceLabel62df').textContent=group53===1?groupName.replace(/^Region\s*[–—-]\s*/i,''):groupName;
   $('raceLabel62df').title=$('raceLabel62df').textContent;
-  $('rankText').textContent=you?'My Rank #'+rank(you):'Unranked';
+  $('rankText').textContent=you?'Rank #'+rank(you):'Unranked';
   $('rankings').replaceChildren(...entries.map(e=>{
     let tr=document.createElement('tr');
     if(e.player_id===liveUser)tr.className='you';
@@ -549,6 +548,11 @@ let showMiddle=false;
 function exitWords(){
   showAll=false;
   render()
+}
+function openWords62ee(){
+  if(showAll)exitWords();
+  const dialog=$('wordDialog');
+  if(!dialog.open)dialog.showModal();
 }
 function canMove62cj(dir){
   if(!sel)return false;
