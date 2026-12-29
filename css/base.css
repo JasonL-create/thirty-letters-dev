@@ -177,9 +177,11 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel :is(#myScore61a,#race,#challengeScoreboard62ee) .number{font-size:clamp(23px,7.1vw,34px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.5px}
 .race-panel #challengeScoreboard62ee .number{display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(21px,6.15vw,29px)}
 .race-panel #score{color:var(--tl-accent,#1f6b5b)}
-/* V62EN: compact daily-best score, inline with the current board score. */
-.race-panel #scoreProgress62dv{display:flex;align-items:baseline;justify-content:center;gap:3px;max-width:100%;white-space:nowrap}
-.race-panel #todayBest62bm{flex:none;font-size:clamp(9px,2.8vw,12px);line-height:1.15;letter-spacing:0;font-weight:400;color:var(--tl-muted,#77776e);font-variant-numeric:tabular-nums}
+/* V62EO: tap to switch between centered current and daily-best scores. */
+.race-panel #myScore61a{cursor:pointer}
+.race-panel #scoreProgress62dv{display:flex;align-items:center;justify-content:center;max-width:100%;white-space:nowrap}
+.race-panel #todayBest62bm{color:var(--tl-accent,#1f6b5b)}
+.race-panel :is(#score,#rankText,#todayBestLabel62eo)[hidden]{display:none!important}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
 /* V62EF: show the earned daily streak instead of the completed target. */
 /* Distribute the three visible lines evenly across the scorecard height. */

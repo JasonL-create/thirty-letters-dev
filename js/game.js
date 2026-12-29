@@ -37,6 +37,15 @@ function saveSolves(){
     devStorage.setItem((testMode?'test-':'')+'thirty-v39-solve-history',JSON.stringify(solveRecords))
   }catch(e){}
 }
+function showBest62eo(show=false){
+  if($('todayBest62bm').hidden===!show)return;
+  $('todayBest62bm').hidden=!show;
+  $('todayBestLabel62eo').hidden=!show;
+  $('score').hidden=show;
+  $('rankText').hidden=show;
+  $('myScore61a').setAttribute('aria-pressed',String(show));
+  $('myScore61a').setAttribute('aria-describedby',(show?'todayBestLabel62eo':'rankText')+' scoreProgress62dv');
+}
 function renderChallenge59(){
   let d=challenge59Data;
   let ok=!!d&&d.date===day;
@@ -465,6 +474,7 @@ function renderRace(){
   if($('statsDialog').open)renderStats();
 }
 function update(quiet=false){
+  showBest62eo(false);
   showAll=false;
   let words=find(),score=boardScore(words),fresh=words.filter(w=>!previous.has(w.key));
   let oldBest=best,promoted=null;
@@ -608,6 +618,7 @@ function render(){
   $('restore').disabled=!best
 }
 function selectBoardSquare(r,c){
+  showBest62eo(false);
   chooseDirection(r,c);
   sel={r,c,single:true};
   render()
