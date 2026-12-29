@@ -45,6 +45,7 @@ openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);openCtx.openWo
 wordPanel.open=false;openCtx.openWords62ee();assert.deepEqual(actions,['exit','open','open']);
 console.log('PASS: challenge panel opens in normal and traced modes without duplicate dialogs.');
 
-assert.match(css,/#challengeComplete62ef\{position:relative;display:flex;[^}]*align-items:center;justify-content:center/);
-assert.match(css,/#challengeComplete62ef small\{position:absolute;top:calc\(100% \+ 1px\);left:50%;transform:translateX\(-50%\)/);
-console.log('PASS: completion title centered on score row independently of streak.');
+assert.match(css,/#challengeScoreboard62ee:has\(#challengeComplete62ef:not\(\[hidden\]\) #challengeStreak62ef:not\(\[hidden\]\)\)\{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0\}/);
+assert.match(css,/#challengeComplete62ef:has\(#challengeStreak62ef:not\(\[hidden\]\)\)\{display:contents\}/);
+assert.doesNotMatch(css,/#challengeComplete62ef small\{[^}]*position:absolute/);
+console.log('PASS: evenly spaced completed challenge lines with regular two-row layout before completion or while streak loads.');
