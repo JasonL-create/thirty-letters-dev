@@ -44,3 +44,7 @@ vm.runInContext(game.slice(game.indexOf('function openWords62ee(){'),game.indexO
 openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);
 wordPanel.open=false;openCtx.openWords62ee();assert.deepEqual(actions,['exit','open','open']);
 console.log('PASS: challenge panel opens in normal and traced modes without duplicate dialogs.');
+
+assert.match(css,/#challengeComplete62ef\{position:relative;display:flex;[^}]*align-items:center;justify-content:center/);
+assert.match(css,/#challengeComplete62ef small\{position:absolute;top:calc\(100% \+ 1px\);left:50%;transform:translateX\(-50%\)/);
+console.log('PASS: completion title centered on score row independently of streak.');

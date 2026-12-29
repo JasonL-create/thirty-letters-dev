@@ -179,9 +179,10 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 .race-panel #score{color:var(--tl-accent,#1f6b5b)}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
 /* V62EF: show the earned daily streak instead of the completed target. */
-.race-panel #challengeComplete62ef{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;max-width:100%;line-height:1.05;white-space:nowrap}
+/* Center the completion title on the same row as both scores; the streak sits immediately beneath it. */
+.race-panel #challengeComplete62ef{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:100%;line-height:1.05;white-space:nowrap}
 .race-panel #challengeComplete62ef strong{font-size:clamp(14px,4vw,17px);font-weight:700;color:var(--tl-accent,#1f6b5b);line-height:1.05}
-.race-panel #challengeComplete62ef small{font-size:clamp(10px,3vw,11px);font-weight:400;color:var(--tl-muted,#77776e);line-height:1.05;margin:0}
+.race-panel #challengeComplete62ef small{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:clamp(10px,3vw,11px);font-weight:400;color:var(--tl-muted,#77776e);line-height:1.05;margin:0}
 .race-panel :is(#challengeTarget62ef,#challengeComplete62ef,#challengeStreak62ef,#leaderName,#todayBest62bm)[hidden]{display:none!important}
 .race-panel #leaderScore{color:var(--tl-ink,#2e2e2e)}
 .race-panel #leaderScore.my-lead62dw{color:var(--tl-accent,#1f6b5b)}
