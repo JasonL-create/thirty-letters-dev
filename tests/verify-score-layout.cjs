@@ -4,13 +4,13 @@ const challenge=game.slice(game.indexOf('function renderChallenge59(){'),game.in
 const race=game.slice(game.indexOf('function renderRace(){'),game.indexOf('function update('));
 const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,{textContent:'',hidden:false,replaceChildren(){},classList:{classes:new Set(),toggle(c,on){if(on)this.classes.add(c);else this.classes.delete(c)},contains(c){return this.classes.has(c)}}});return elements.get(id)};
 let calls=[];
-const ctx=vm.createContext({$,day:'2026-12-27',best:222,challenge59Data:{date:'2026-12-27',target:209,best_score:222},liveUser:'me',liveRows:[{player_id:'other',best_score:299,players:{username:'SallyM'}},{player_id:'me',best_score:222,players:{username:'Jason'}}],groups53:[],group53:0,rankUpdated:0,recordStats:r=>calls.push(r),renderStats:()=>{},document:{createElement:()=>({insertCell:()=>({})})}});
+const ctx=vm.createContext({$,window:{pointChallengeStreak62ef:()=>3},day:'2026-12-27',best:222,challenge59Data:{date:'2026-12-27',target:209,best_score:222},liveUser:'me',liveRows:[{player_id:'other',best_score:299,players:{username:'SallyM'}},{player_id:'me',best_score:222,players:{username:'Jason'}}],groups53:[],group53:0,rankUpdated:0,recordStats:r=>calls.push(r),renderStats:()=>{},document:{createElement:()=>({insertCell:()=>({})})}});
 vm.runInContext(challenge+race,ctx);ctx.renderChallenge59();ctx.renderRace();
-assert.equal($('scoreTarget62dv').textContent,209);assert.equal($('challengeScore59').textContent,209);assert.equal($('challengeCheck59').hidden,false);assert.equal($('todayBest62bm').textContent,'Today’s Best 222');assert.equal($('pointBestCheck62dv').hidden,false);
+assert.equal($('scoreTarget62dv').textContent,209);assert.equal($('challengeScore59').textContent,209);assert.equal($('challengeCheck59').hidden,false);assert.equal($('todayBest62bm').textContent,'Today’s Best 222');assert.equal($('challengeTarget62ef').hidden,true);assert.equal($('challengeComplete62ef').hidden,false);assert.equal($('challengeStreak62ef').textContent,'3 Day Streak');assert.equal($('challengeStreak62ef').hidden,false);
 assert.equal($('leaderName').textContent,'SallyM');assert.equal($('leaderScore').textContent,299);assert.equal($('rankText').textContent,'Rank #2');assert.equal($('raceLabel62df').textContent,'All Players');
-ctx.best=222;ctx.renderChallenge59();assert.equal($('pointBestCheck62dv').hidden,false);
-ctx.best=100;ctx.challenge59Data.best_score=0;ctx.renderChallenge59();assert.equal($('pointBestCheck62dv').hidden,true);
-ctx.challenge59Data.date='2026-12-26';ctx.renderChallenge59();assert.equal($('scoreTarget62dv').textContent,'—');assert.equal($('pointBestCheck62dv').hidden,true);
+ctx.best=222;ctx.window.pointChallengeStreak62ef=()=>null;ctx.renderChallenge59();assert.equal($('challengeStreak62ef').hidden,true);assert.equal($('challengeComplete62ef').hidden,false);ctx.window.pointChallengeStreak62ef=()=>3;ctx.renderChallenge59();assert.equal($('challengeTarget62ef').hidden,true);assert.equal($('challengeComplete62ef').hidden,false);assert.equal($('challengeStreak62ef').textContent,'3 Day Streak');assert.equal($('challengeStreak62ef').hidden,false);
+ctx.best=100;ctx.challenge59Data.best_score=0;ctx.renderChallenge59();assert.equal($('challengeTarget62ef').hidden,false);assert.equal($('challengeComplete62ef').hidden,true);assert.equal($('challengeStreak62ef').hidden,true);
+ctx.challenge59Data.date='2026-12-26';ctx.renderChallenge59();assert.equal($('scoreTarget62dv').textContent,'—');assert.equal($('challengeTarget62ef').hidden,false);assert.equal($('challengeComplete62ef').hidden,true);assert.equal($('challengeStreak62ef').hidden,true);
 ctx.groups53=[{id:1,name:'Region – Oregon'},{id:7,name:"Jason’s Friends"}];ctx.group53=1;ctx.renderRace();assert.equal($('raceLabel62df').textContent,'Oregon');ctx.group53=7;ctx.renderRace();assert.equal($('raceLabel62df').textContent,'Jason’s Friends');assert.deepEqual(calls,[2]);
 assert.equal($('leaderScore').classList.contains('my-lead62dw'),false);
 ctx.liveRows[1].best_score=310;ctx.renderRace();assert.equal($('leaderScore').textContent,310);assert.equal($('leaderScore').classList.contains('my-lead62dw'),true);
@@ -22,7 +22,7 @@ assert.match(css,/#leaderScore\{color:var\(--tl-ink,#2e2e2e\)\}/);assert.match(c
 assert.match(html,/id="myScore61a" role="button" tabindex="0"/);assert.match(html,/id="race" onclick="renderRace\(\);openRace53\(\)"/);
 assert.match(html,/const score=\$\('myScore61a'\),stats=\$\('statsDialog'\)/);assert.match(css,/#leaderName,#todayBest62bm\)\[hidden\]\{display:none!important\}/);
 assert.match(css,/main\[data-installed-phone\] .race-panel/);
-console.log('PASS: daily target, check based on best, date reset, rank and region, lead/tie/loss colors, existing click targets and accessible leader name.');
+console.log('PASS: daily target, completion and streak based on best, date reset, rank and region, lead/tie/loss colors, existing click targets and accessible leader name.');
 
 // V62EE: exactly three targets, preserving the existing stats/leaderboard handlers.
 assert.match(css,/\.race-panel\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1.76fr\) minmax\(0,1fr\)/);

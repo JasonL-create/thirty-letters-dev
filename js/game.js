@@ -44,7 +44,13 @@ function renderChallenge59(){
   const score=Math.max(best||0,ok?Number(d.best_score)||0:0);
   $('scoreTarget62dv').textContent=target??'—';
   $('todayBest62bm').textContent='Today’s Best '+score;
-  $('pointBestCheck62dv').hidden=target===null||score<target;
+  const completed=target!==null&&score>=target;
+  $('challengeTarget62ef').hidden=completed;
+  $('challengeComplete62ef').hidden=!completed;
+  const streak=completed?window.pointChallengeStreak62ef?.():null;
+  const streakLabel=Number.isInteger(streak)&&streak>0?streak+' Day Streak':'';
+  $('challengeStreak62ef').hidden=!streakLabel;
+  if($('challengeStreak62ef').textContent!==streakLabel)$('challengeStreak62ef').textContent=streakLabel;
   $('challenge59').hidden=!ok;
   $('menuChallenge59').hidden=!ok;
   if(!ok)return;

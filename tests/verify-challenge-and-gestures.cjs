@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {chromium}=require('playwright');
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const sync=read('js/sync.js');
-const challengeCode=sync.slice(sync.indexOf('let pointCongratsPending59='),sync.indexOf('function previewAchievements59'));
+const challengeCode=sync.slice(sync.indexOf('let pointStreakCache62ef='),sync.indexOf('function previewAchievements59'));
 const stub=`const gate=$('betaGate');const main=document.querySelector('main');
 const hasStarted=()=>true;const client={rpc:async()=>({data:[{date:'2026-12-23',point_complete:true},{date:'2026-12-24',point_complete:true},{date:'2026-12-25',point_complete:true},{date:'2026-12-22',point_complete:false}]})};
 `+challengeCode+`
@@ -49,10 +49,13 @@ gate.hidden=true;gate.classList.remove('routing','checking');main.inert=false;li
  await touch('touchStart',a);await page.waitForTimeout(220);await page.evaluate(()=>grid.releasePointerCapture(gesture.pointerId));await touch('touchMove',{...a,x:a.x+3});await page.waitForTimeout(30);x=await state();assert(!x.ghost&&!x.gesture);assert.equal(x.b[0],2);await touch('touchEnd');
  await touch('touchStart',a);await page.waitForTimeout(220);await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));x=await state();assert(!x.ghost&&!x.gesture);await touch('touchEnd');
  // Server-confirmed score, streak and duplicate suppression.
- await page.evaluate(()=>queuePointCongrats59({date:day,target:202,best_score:208}));
+ await page.evaluate(()=>{challenge59Data={date:day,target:202,best_score:208};renderChallenge59();queuePointCongrats59(challenge59Data)});
  await page.waitForFunction(()=>!$('pointStreak62dt').hidden);
  assert.equal(await page.locator('#pointCongratsScore59').textContent(),'208 / 202');
  assert.equal(await page.locator('#pointStreakCurrent62dt').textContent(),'4 Days');
+ assert.equal(await page.locator('#challengeStreak62ef').textContent(),'4 Day Streak');
+ assert(await page.locator('#challengeComplete62ef').isVisible());
+ assert(!(await page.locator('#challengeTarget62ef').isVisible()));
  await page.locator('#pointCongrats59 footer button').tap();
  await page.evaluate(()=>queuePointCongrats59({date:day,target:202,best_score:245}));
  assert.equal(await page.locator('#pointCongrats59').evaluate(e=>e.open),false);

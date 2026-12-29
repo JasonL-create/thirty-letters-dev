@@ -93,7 +93,13 @@ async function fetchChallenge59(){
       if(r.error)throw r.error;
       if(livePuzzle?.id===p.id&&liveUser===u){
         challenge59Data=r.data;
-        renderChallenge59()
+        renderChallenge59();
+        // Fetch only when the challenge is complete and no history is cached.
+        // The scoreboard and congratulations card share the same history request.
+        const d=challenge59Data,target=Number(d?.target);
+        if(d?.date===day&&Number.isFinite(target)&&target>0&&Math.max(best||0,Number(d.best_score)||0)>=target&&window.pointChallengeStreak62ef()==null){
+          void readStatsHistory62ef().catch(e=>console.warn('Challenge streak:',e.message))
+        }
       }
     }catch(e){
       console.warn('Challenge:',e.message)
@@ -203,6 +209,32 @@ $('devCareerPreview62cw').onclick=()=>{
     careerShow62cw(289,327)
   };
 
+let pointStreakCache62ef=null,statsHistoryRequest62ef=null;
+function pointStreakKey62ef(){
+  return JSON.stringify([liveUser,day,livePuzzle?.id,DEV,testMode])
+}
+window.pointChallengeStreak62ef=()=>pointStreakCache62ef?.key===pointStreakKey62ef()?pointStreakCache62ef.value[0]:null;
+function readStatsHistory62ef(){
+  const key=pointStreakKey62ef(),date=day;
+  if(statsHistoryRequest62ef?.key===key)return statsHistoryRequest62ef.promise;
+  const request={key,promise:null};
+  request.promise=(async()=>{
+    const r=await client.rpc(DEV?'tl_my_test_stats60':'tl_my_official_stats61');
+    if(r.error||!Array.isArray(r.data))throw Error(r.error?.message||'Missing challenge history');
+    if(key===pointStreakKey62ef()){
+      // Prior completed days + today, if the scoreboard or popup confirms
+      // completion. Including today once tolerates delayed stats publication.
+      const dates=[...r.data.filter(row=>row.date<date&&row.point_complete===true).map(row=>row.date),date];
+      pointStreakCache62ef={key,value:streak60a(dates,date)};
+      renderChallenge59()
+    }
+    return r.data
+  })().finally(()=>{
+    if(statsHistoryRequest62ef===request)statsHistoryRequest62ef=null
+  });
+  statsHistoryRequest62ef=request;
+  return request.promise
+}
 let pointCongratsPending59=null,pointCongratsSeen59=new Set(),pointCongratsView59=0;
 const pointTips62dt=[
   'Have you tried moving your lines using the arrows?',
@@ -233,14 +265,10 @@ function showPointCard62dt(score,target,date,preview=false){
 }
 async function loadPointStreak62dt(p,view){
   try{
-    const r=await client.rpc(DEV?'tl_my_test_stats60':'tl_my_official_stats61');
-    if(r.error||!Array.isArray(r.data))throw Error(r.error?.message||'Missing challenge history');
-    if(view!==pointCongratsView59||p.user!==liveUser||p.date!==day||!$('pointCongrats59').open)return;
-    // The score crossing was already confirmed by the challenge RPC. Include
-    // today even if the stats endpoint has not yet caught up.
-    const dates=[...r.data.filter(r=>r.date<p.date&&r.point_complete===true).map(r=>r.date),p.date];
-    const [current,best]=streak60a(dates,p.date);
-    paintPointStreak62dt(current,best)
+    const key=pointStreakKey62ef();
+    if(pointStreakCache62ef?.key!==key)await readStatsHistory62ef();
+    if(key!==pointStreakKey62ef()||view!==pointCongratsView59||p.user!==liveUser||p.date!==day||!$('pointCongrats59').open||pointStreakCache62ef?.key!==key)return;
+    paintPointStreak62dt(...pointStreakCache62ef.value)
   }catch(e){console.warn('Challenge streak:',e.message)}
 }
 function queuePointCongrats59(d){
@@ -338,9 +366,9 @@ let devAdminAccess=false;
 async function fetchOfficialStats(){
     if(!liveUser)return;
     try{
-      let r=await client.rpc(DEV?'tl_my_test_stats60':'tl_my_official_stats61');
-      if(r.error)throw r.error;
-      cloudStats=r.data||[];
+      const owner=liveUser,rows=await readStatsHistory62ef();
+      if(owner!==liveUser)return;
+      cloudStats=rows;
       {
         let d=await client.rpc(DEV?'tl_dev_discovery_stats62cn':'tl_live_discovery_stats62cr');
         if(d.error)throw d.error;

@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const game=fs.readFileSync(__dirname+'/../js/game.js','utf8'),sync=fs.readFileSync(__dirname+'/../js/sync.js','utf8'),html=fs.readFileSync(__dirname+'/../index.html','utf8');
 const drag=game.slice(game.indexOf("const grid=$('board');"),game.indexOf('let smart=true;'));
-const point=sync.slice(sync.indexOf('let pointCongratsPending59='),sync.indexOf('function previewAchievements59'));
+const point=sync.slice(sync.indexOf('let pointStreakCache62ef='),sync.indexOf('function previewAchievements59'));
 const streak=game.slice(game.indexOf('function streak60a('),game.indexOf('function rows60a('));
 const listeners=(o={})=>Object.assign(o,{handlers:{},addEventListener(t,f){(this.handlers[t]??=[]).push(f)},emit(t,e={}){for(const f of this.handlers[t]||[])f(e)}});
 const tile=i=>({dataset:{index:String(i)},getBoundingClientRect:()=>({left:i*50,right:i*50+40,top:0,bottom:40,width:40,height:40}),classList:{remove(){}}});
@@ -30,12 +30,13 @@ down(3);hold();ctx.cancelBoardGesture(false);clean();assert.equal(ctx.b[3],0);
 down(3);hold();ctx.window.emit('pointerup',{...evt(3),clientX:-100,clientY:-100});clean();assert.equal(ctx.b[3],0);
 assert.match(game,/\.checked&&!!sel&&b\[sel\.r\*6\+sel\.c\]!=null&&canMove62cj/);
 const els=new Map(),el=id=>{if(!els.has(id))els.set(id,{hidden:true,open:false,showModal(){this.open=true}});return els.get(id)},memory=new Map();
-const pc=vm.createContext({console,document:listeners({hidden:false,querySelector:()=>null}),$:el,liveUser:'p',liveOpen:true,day:'2026-12-26',gate:{hidden:true},hasStarted:()=>true,gesture:null,picked:null,DEV:true,devStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},client:{rpc:async()=>({data:[{date:'2026-12-23',point_complete:true},{date:'2026-12-24',point_complete:true},{date:'2026-12-25',point_complete:true},{date:'2026-12-22',point_complete:false}]})},queueMicrotask});
+let statsCalls=0;
+const pc=vm.createContext({console,window:{},livePuzzle:{id:31},testMode:true,renderChallenge59(){},document:listeners({hidden:false,querySelector:()=>null}),$:el,liveUser:'p',liveOpen:true,day:'2026-12-26',gate:{hidden:true},hasStarted:()=>true,gesture:null,picked:null,DEV:true,devStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},client:{rpc:async()=>{statsCalls++;return {data:[{date:'2026-12-23',point_complete:true},{date:'2026-12-24',point_complete:true},{date:'2026-12-25',point_complete:true},{date:'2026-12-22',point_complete:false}]} }},queueMicrotask});
 vm.runInContext(streak+'\n'+point,pc);
 (async()=>{
  pc.queuePointCongrats59({date:pc.day,target:202,best_score:201});assert(!el('pointCongrats59').open);
  pc.gesture={};pc.queuePointCongrats59({date:pc.day,target:202,best_score:208});assert(!el('pointCongrats59').open);pc.gesture=null;pc.showPendingPoint59();assert(el('pointCongrats59').open);await new Promise(r=>setImmediate(r));
- assert.equal(el('pointCongratsScore59').textContent,'208 / 202');assert.equal(el('pointStreakCurrent62dt').textContent,'4 Days');assert.equal(el('pointStreak62dt').hidden,false);
+ assert.equal(el('pointCongratsScore59').textContent,'208 / 202');assert.equal(el('pointStreakCurrent62dt').textContent,'4 Days');assert.equal(el('pointStreak62dt').hidden,false);assert.equal(pc.window.pointChallengeStreak62ef(),4);assert.equal(statsCalls,1);
  el('pointCongrats59').open=false;pc.queuePointCongrats59({date:pc.day,target:202,best_score:260});assert(!el('pointCongrats59').open);
  pc.showPointCard62dt(208,202,pc.day,true);assert.equal(el('pointStreakCurrent62dt').textContent,'7 Days');assert.equal(el('pointStreakBest62dt').textContent,'Your Best Streak: 16 Days');
  assert.equal(new Set(Array.from({length:7},(_,i)=>pc.pointTip62dt('2026-12-'+(20+i)))).size,7);
