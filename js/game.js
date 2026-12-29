@@ -976,36 +976,40 @@ function boardMysteryCount62dm(board){
  const targets=puzzleFor(day)[1];
   return new Set(find(board).filter(w=>targets.includes(w.w)).map(w=>w.w)).size;
 }
-function boardLabel62dm(button,label,board){
- const show=bonusEnabled&&puzzleFor(day)[1].length===3&&validLayout62cx(board);
- button.classList.toggle('boardMystery62dm',show);
-  button.replaceChildren();
- const name=document.createElement('span');
+function boardLabel62dm(button,label,score,board){
+  const eligible=bonusEnabled&&puzzleFor(day)[1].length===3&&validLayout62cx(board);
+  const n=eligible?boardMysteryCount62dm(board):0;
+  button.classList.add('board-entry62ed');
+  const name=document.createElement('span'),points=document.createElement('span');
+  name.className='board-label62ed';
   name.textContent=label;
-  button.append(name);
- if(show){
-    const n=boardMysteryCount62dm(board),count=document.createElement('small');
+  points.className='board-score62ed';
+  points.textContent=score;
+  let accessible=label+' '+score+' points';
+  if(n>0){
+    const count=document.createElement('small');
     count.className='boardMysteryCount62dm';
     count.textContent=n+'/3';
     count.title=n+' of 3 Mystery Words on this board';
-    button.setAttribute('aria-label',label+', '+count.title);
-    button.append(count)
+    name.append(count);
+    accessible+=', '+count.title;
   }
- else button.removeAttribute('aria-label');
+  button.replaceChildren(name,points);
+  button.setAttribute('aria-label',accessible);
 }
 function paintBoards62cx(){
  const list=$('savedBoards62cx'),bestButton=$('todayBestBoard62cx');
-  boardLabel62dm(bestButton,'Today’s Best '+best,bestBoard);
+  boardLabel62dm(bestButton,'Today’s Best',best,bestBoard);
  bestButton.disabled=best<=0;
  bestButton.onclick=()=>changeBoard62cx({board:bestBoard,order:bestOrder62cx});
  const current=$('currentBoard62cz'),score=boardScore(find());
   current.hidden=score<=0||sameLayout62cx(b,bestBoard);
-  boardLabel62dm(current,'Current '+score,b);
+  boardLabel62dm(current,'Current',score,b);
   current.onclick=closeBoards62cx;
  const rows=savedBoards62cx.filter(c=>!sameLayout62cx(c.board,bestBoard)&&!sameLayout62cx(c.board,b)).map(c=>{
   const button=document.createElement('button');
     button.type='button';
-    boardLabel62dm(button,'Score '+c.score,c.board);
+    boardLabel62dm(button,'Score',c.score,c.board);
     button.onclick=()=>changeBoard62cx(c);
     return button
  });
@@ -1013,7 +1017,7 @@ function paintBoards62cx(){
   if(solve&&validLayout62cx(solve.board)&&!sameLayout62cx(solve.board,bestBoard)&&!sameLayout62cx(solve.board,b)&&!savedBoards62cx.some(c=>sameLayout62cx(c.board,solve.board))){
   const button=document.createElement('button');
     button.type='button';
-    boardLabel62dm(button,'Daily Solve '+boardScore(find(solve.board)),solve.board);
+    boardLabel62dm(button,'Daily Solve',boardScore(find(solve.board)),solve.board);
     button.onclick=()=>changeBoard62cx(solve);
     rows.push(button)
  }
