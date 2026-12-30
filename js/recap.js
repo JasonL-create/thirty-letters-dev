@@ -17,7 +17,7 @@ function render(mode){
       c.innerHTML=`<div class="dp-waiting"><h2>Welcome to Thirty Letters!</h2><p class="dp-wait-confirm">You're ready for the next puzzle.</p><p>A new game begins every morning at 6 AM Pacific.</p><hr class="dp-divider"><div class="dp-next-label">Next Game Starts in</div><div class="dp-countdown" data-next-game>${escapeDP(countdownText(actualState))}</div><button class="dp-start" data-action="help">How to Play</button>${previewData?'<button class="dp-link" data-action="review">See latest results</button>':''}</div>`;
       return;
     }
-    if(mode==='welcome'){
+    if(mode==='welcome'||mode==='first-welcome'){
       let hint='Space',target=226;
       try{
         if(sharedPuzzle)hint=puzzleFor(day)[0];
@@ -25,11 +25,13 @@ function render(mode){
       }catch(e){}
       // Reuse the real welcome markup so the DEV preview stays visually identical.
       const welcome=document.querySelector('#dailyWelcome .daily-goal62dt').cloneNode(true);
+      welcome.toggleAttribute('data-first-welcome',mode==='first-welcome');
       welcome.querySelector('#welcomeDate').textContent=new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
       welcome.querySelector('#welcomeTargetLive').textContent=target??'Unavailable';
       welcome.querySelector('#welcomeHintLive').textContent=hint;
       welcome.querySelector('#startToday').dataset.action='play';
       welcome.querySelector('#welcomeHelpLive').dataset.action='help';
+      welcome.querySelector('#firstWelcomeHelp62er').dataset.action='help';
       for(const el of welcome.querySelectorAll('[id]')){
         el.dataset.welcomePart=el.id;
         el.removeAttribute('id');

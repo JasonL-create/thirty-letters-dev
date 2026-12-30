@@ -205,3 +205,18 @@ html[data-tl-look="night"] #wordDialog #showAll{background:transparent!important
 html[data-tl-look="night"] #wordDialog #words .wordline.daily-match>span:last-child{color:var(--tl-ink)!important}
 html[data-tl-look="night"] #wordDialog .theme51row .word-bonus62eb.earned62eb{color:var(--tl-accent)!important}
 @media(max-width:350px){#wordDialog[open]{padding:12px}#wordDialog .theme51tile{width:23px;height:24px}}
+
+
+/* V62ER: first-time welcome, with the same card and controls as the daily welcome. */
+.daily-goal62dt .first-welcome62er{display:none}
+.daily-goal62dt[data-first-welcome] .daily-only62er{display:none!important}
+.daily-goal62dt[data-first-welcome] .first-welcome62er{display:flex;flex-direction:column;align-items:center;gap:clamp(9px,1.5vh,16px)}
+:is(#dailyWelcome,#dailyPreview) .first-welcome62er .dp-script{font-family:"Brush Script MT","Apple Chancery","Segoe Script",cursive;font-style:italic;font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1.12;color:var(--tl-accent,#1f6b5b)}
+:is(#dailyWelcome,#dailyPreview) .first-welcome62er h2{font-size:clamp(19px,5.4vw,25px);letter-spacing:.02em}
+:is(#dailyWelcome,#dailyPreview) .first-rules62er{display:flex;flex-direction:column;gap:9px;line-height:1.37;font-size:clamp(14px,3.8vw,17px);max-width:34ch}
+:is(#dailyWelcome,#dailyPreview) .first-rules62er h3{font-size:inherit;font-weight:700}
+:is(#dailyWelcome,#dailyPreview) .first-rules62er strong{color:var(--tl-accent,#1f6b5b);font-weight:700}
+.first-directions62er{white-space:nowrap;font-weight:600}
+:is(#dailyWelcome,#dailyPreview) .first-welcome62er .first-learn62er{font-size:16px;font-weight:700;margin:0 auto;min-height:36px}
+:is(#dailyWelcome,#dailyPreview) .daily-goal62dt[data-first-welcome]{gap:8px}
+#dailyWelcome:has(.daily-goal62dt[data-first-welcome]) article{max-width:390px;padding:clamp(14px,3.5vw,24px)}

@@ -138,8 +138,9 @@ async function careerRead62cw(){
     let q=await client.rpc(DEV?'tl_my_test_stats60':'tl_my_official_stats61');
     if(q.error)throw q.error;
     if(key!==careerKey62cw())return null;
-    let rows=q.data||[];
-    return {key,date,high:Math.max(0,...rows.filter(r=>r.date<date).map(r=>Number(r.score)||0)),today:Number(rows.find(r=>r.date===date)?.score)||0}
+    let rows=Array.isArray(q.data)?q.data:[];
+    const played=Array.isArray(q.data)?rows.some(r=>r.date<=date&&(r.played===true||Number(r.score)>0||Number(r.words)>0||Number(r.used)>0||r.solved===true||r.all_letters===true||r.point_complete===true)):null;
+    return {key,date,high:Math.max(0,...rows.filter(r=>r.date<date).map(r=>Number(r.score)||0)),today:Number(rows.find(r=>r.date===date)?.score)||0,played}
   }
 async function careerLoad62cw(){
     let key=careerKey62cw();
@@ -163,6 +164,28 @@ async function careerLoad62cw(){
     careerLoading62cw={key,promise};
     return promise
   }
+// Choose once per player/puzzle, using the existing career history request.
+let firstWelcomeDecision62er=null,firstWelcomeSeen62er=new Set();
+function firstWelcomeKey62er(){return 'thirty-intro-seen62er:'+liveUser}
+function markFirstWelcome62er(){
+    const key=firstWelcomeKey62er();
+    firstWelcomeSeen62er.add(key);
+    try{devStorage.setItem(key,'1')}catch(e){}
+}
+function firstWelcome62er(){
+    const key=careerKey62cw();
+    if(!key)return false;
+    const seen=firstWelcomeKey62er();
+    if(firstWelcomeSeen62er.has(seen))return false;
+    try{if(devStorage.getItem(seen)==='1')return false}catch(e){}
+    if(firstWelcomeDecision62er?.key!==key)firstWelcomeDecision62er={key,until:Date.now()+2500,value:null};
+    const d=firstWelcomeDecision62er;
+    if(d.value!==null)return d.value;
+    if(careerRecord62cw?.key===key){d.value=careerRecord62cw.played===false;return d.value}
+    // Do not stall onboarding indefinitely if history is unavailable.
+    if(Date.now()>=d.until||Date.now()<careerRetry62cw){d.value=false;return false}
+    return null
+}
 function careerShow62cw(high,score){
     $('careerOld62cw').textContent=high;
     $('careerNew62cw').textContent=score;
@@ -565,6 +588,7 @@ let startedMemory=new Set();
   $('startToday').onclick=()=>{
     if(puzzleTransition||!boardReady||!liveOpen||!recapAccepted62ch())return;
     window.tlRecapAccept62bz();
+    markFirstWelcome62er();
     welcomeSeenMemory.add(welcomeKey());
     try{
       devStorage.setItem(welcomeKey(),'1')
@@ -577,7 +601,7 @@ let startedMemory=new Set();
     clock();
     requestAnimationFrame(fitBoard)
   };
-$('welcomeHelpLive').onclick=()=>{
+$('firstWelcomeHelp62er').onclick=$('welcomeHelpLive').onclick=()=>{
     $('helpDialog').showModal()
   };
 let previousWinnerData=null, winnerFetchAt=0;
@@ -695,7 +719,13 @@ let recapAccepted62bz=new Set();
     let resting=gate.hidden&&(!liveOpen||welcome);
     let wasResting=main.classList.contains('resting');
     const recapReady=recapAccepted62ch();
-    $('dailyWelcome').hidden=!welcome||!recapReady||!!document.querySelector('#dailyPreview[open][data-actual]');
+    let first=false;
+    if(welcome){
+      void careerLoad62cw();
+      if(recapReady)first=firstWelcome62er()
+    }
+    if(first!==null)document.querySelector('#dailyWelcome .daily-goal62dt').toggleAttribute('data-first-welcome',first);
+    $('dailyWelcome').hidden=!welcome||!recapReady||first===null||!!document.querySelector('#dailyPreview[open][data-actual]');
     $('overnight').hidden=true;
     const waiting=resting&&$('dailyWelcome').hidden&&!document.querySelector('dialog[open]');
     // Keep the same branded gate visible after authentication until the first
@@ -709,7 +739,6 @@ let recapAccepted62bz=new Set();
     if(welcome&&DEV)renderPreviousWinner();
     if(welcome){
       careerPaint62cw();
-      void careerLoad62cw();
       $('welcomeHintLive').textContent=livePuzzle.theme||'—';
       const target=challenge59Data?.date===livePuzzle.date?challenge59Data.target:null;
       $('welcomeTargetLive').textContent=target??'—';
