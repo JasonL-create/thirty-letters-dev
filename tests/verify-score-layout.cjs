@@ -76,3 +76,5 @@ assert.match(css,/#currentScoreLabel62eu\)\{color:var\(--tl-ink,#2e2e2e\)\}/);
 assert.match(css,/\.number\{font-size:clamp\(26px,8.2vw,38px\);line-height:1;font-weight:700/);
 assert.match(css,/#challengeScoreboard62ee \.number\{font-size:clamp\(19px,5.6vw,26px\);font-weight:400\}/);
 console.log('PASS: charcoal heading, larger bold green score, smaller regular-weight challenge, no points suffix.');
+assert.match(css,/\.race-panel #race\{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;[^}]*padding-inline:5px/);
+console.log('PASS: right column group name, rank and leaderboard link centered with symmetric padding.');
