@@ -43,13 +43,13 @@ openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);openCtx.openWo
 wordPanel.open=false;openCtx.openWords62ee();assert.deepEqual(actions,['exit','open','open']);
 console.log('PASS: challenge panel opens in normal and traced modes without duplicate dialogs.');
 
-assert.match(css,/#challengeScoreboard62ee:has\(#challengeComplete62ef:not\(\[hidden\]\) #challengeStreak62ef:not\(\[hidden\]\)\)\{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0\}/);
+assert.doesNotMatch(css,/#challengeScoreboard62ee:has\(#challengeComplete62ef:not\(\[hidden\]\) #challengeStreak62ef:not\(\[hidden\]\)\)\{display:flex/);
 assert.match(css,/#challengeComplete62ef:has\(#challengeStreak62ef:not\(\[hidden\]\)\)\{display:contents\}/);
 assert.doesNotMatch(css,/#challengeComplete62ef small\{[^}]*position:absolute/);
-console.log('PASS: evenly spaced completed challenge lines with regular two-row layout before completion or while streak loads.');
+console.log('PASS: challenge completion and streak use aligned scoreboard rows, with streak row left empty until available.');
 
 assert.match(html,/<span id="score">0<\/span><\/span><small id="todayBestScore62fe">Today’s Best <span id="todayBestValue62fe">0<\/span><\/small><\/div>/);
-assert.match(css,/grid-template-rows:16px minmax\(32px,auto\);gap:3px/);
+assert.match(css,/grid-template-rows:16px clamp\(32px,8.2vw,38px\) 15px;gap:2px/);
 assert.match(css,/#scoreProgress62dv,#challengeTarget62ef\)\{position:relative;display:inline-flex;align-items:baseline;justify-content:center;width:max-content/);
 ctx.day='2026-12-29';ctx.best=228;ctx.challenge59Data={date:ctx.day,target:193,best_score:228};
 $('score').textContent='134';ctx.renderChallenge59();
@@ -76,7 +76,7 @@ assert.match(css,/#currentScoreLabel62eu\)\{color:var\(--tl-ink,#2e2e2e\)\}/);
 assert.match(css,/\.number\{font-size:clamp\(26px,8.2vw,38px\);line-height:1;font-weight:700/);
 assert.match(css,/#challengeScoreboard62ee \.number\{font-size:clamp\(19px,5.6vw,26px\);font-weight:400\}/);
 console.log('PASS: charcoal heading, larger bold green score, smaller regular-weight challenge, no points suffix.');
-assert.match(css,/\.race-panel #race\{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;[^}]*padding-inline:5px/);
+assert.match(css,/\.race-panel #race\{grid-column:3;grid-row:1;text-align:center;[^}]*padding-inline:5px/);
 console.log('PASS: right column group name, rank and leaderboard link centered with symmetric padding.');
 
 // V62FE: today's best always reflects the greater of local best and this day's server-confirmed best.
@@ -106,3 +106,12 @@ assert.equal(browser.height,installed.height);assert.equal(browser.height,deskto
 assert.equal(parseFloat(browser.padding),7); assert(parseFloat(installed.padding)>=7);
 assert.equal(installed.padding,desktop.padding);
 console.log('PASS: 8px mobile scoreboard padding and 7px browser grid inset without increasing board frame height.');
+
+// V62FG: the three columns share identical row sizing and explicit row placements.
+assert.match(css,/\.race-panel :is\(#myScore61a,#challengeScoreboard62ee,#race\)\{display:grid;grid-template-columns:minmax\(0,1fr\);grid-template-rows:16px clamp\(32px,8.2vw,38px\) 15px;gap:2px;align-content:center;align-items:center;justify-items:center/);
+assert.match(css,/main\[data-installed-phone\] \.race-panel :is\(#myScore61a,#challengeScoreboard62ee,#race\)\{grid-template-rows:18px clamp\(34px,8.2vw,38px\) 15px\}/);
+assert.match(css,/#currentScoreLabel62eu,\.challenge-label62ee,#raceLabel62df\)\{grid-row:1;grid-column:1\}/);
+assert.match(css,/#scoreProgress62dv,#challengeTarget62ef,#challengeComplete62ef,#challengeComplete62ef strong,#rankText\)\{grid-row:2;grid-column:1\}/);
+assert.match(css,/#todayBestScore62fe,#challengeStreak62ef,#leaderboardLink62eu\)\{grid-row:3;grid-column:1\}/);
+assert.doesNotMatch(css,/#myScore61a\{grid-template-rows:/);
+console.log('PASS: shared three-row grid, aligned headings, scores/rank, secondary labels, including installed phone.');
