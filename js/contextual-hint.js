@@ -24,7 +24,7 @@
     return !!liveUser&&!!sharedPuzzle&&liveOpen&&!document.hidden&&gate.hidden&&!main.inert&&!main.classList.contains('resting')&&$('dailyWelcome').hidden
   }
   function canHint(){
-    return basePlayable()&&!gesture&&picked===null&&!showAll&&pointers.size===0&&$('myBoards62cx').hidden&&!document.querySelector('dialog[open]')
+    return basePlayable()&&!gesture&&picked===null&&!showAll&&pointers.size===0&&!document.querySelector('dialog[open]')
   }
   function hasUnusedScoringLetter(board,scoredWords){
     let placed=0;
