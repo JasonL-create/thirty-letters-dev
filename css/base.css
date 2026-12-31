@@ -215,8 +215,7 @@ html .dpad button.move-available62cj{border-color:var(--tl-accent,#1f6b5b)!impor
 /* V62EY: compact single-row gameplay controls; Hints, line movement, undo, remove. */
 .control-area.newcontrols.compact-controls62ey{display:grid;grid-template-columns:minmax(47px,.85fr) minmax(0,2.75fr) minmax(0,1.38fr);align-items:end;gap:clamp(4px,1.4vw,9px);width:100%}
 .compact-controls62ey .leftcontrols{display:block;min-width:0}
-.compact-controls62ey .movecontrols{position:static;min-width:0;display:flex;flex-direction:column;gap:3px}
-.compact-controls62ey .movecontrols>small{position:static;transform:none;font-size:10px;line-height:1;letter-spacing:0;text-align:center}
+.compact-controls62ey .movecontrols{position:static;min-width:0;display:block}
 .compact-controls62ey .dpad{height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:3px;align-items:center}
 .compact-controls62ey .dpad button:nth-child(n){grid-area:auto;width:100%;justify-self:stretch}
 .compact-controls62ey .editcontrols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:3px;min-width:0}
@@ -230,7 +229,6 @@ html[data-tl-look] .compact-controls62ey #summary.return-game,.compact-controls6
 
 /* V62EZ: give distinct control groups and the directional buttons more room. */
 .control-area.newcontrols.compact-controls62ey{gap:clamp(7px,2.65vw,13px);box-sizing:border-box;padding-block:3px 4px}
-.compact-controls62ey .movecontrols{gap:5px}
 .compact-controls62ey .dpad,.compact-controls62ey .editcontrols{gap:clamp(4px,1.4vw,7px)}
 .compact-controls62ey #undo svg{width:clamp(20px,6.4vw,28px);stroke-width:1.9}
 @media(max-width:350px){.control-area.newcontrols.compact-controls62ey{gap:7px}.compact-controls62ey .dpad,.compact-controls62ey .editcontrols{gap:3px}}
