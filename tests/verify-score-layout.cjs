@@ -89,3 +89,20 @@ ctx.day='2027-01-01';ctx.best=0;$('score').textContent='0';ctx.renderChallenge59
 assert.equal($('todayBestValue62fe').textContent,0);
 assert.match(css,/#todayBestScore62fe\{[^}]*font-size:clamp\(9px,2.7vw,11.5px\);font-weight:400;[^}]*color:var\(--tl-muted,#77776e\)/);
 console.log('PASS: visible daily best beneath current score, local and official scores, reset on new day, small muted styling.');
+
+// V62FF: narrow browser and installed-phone scoreboard retain breathing room.
+assert.match(css,/@media\(max-width:600px\)\{\.race-panel,main\[data-installed-phone\] \.race-panel\{padding-block:8px\}\}/);
+const fit=game.slice(game.indexOf('function fitBoard(){'),game.indexOf("window.addEventListener('resize',fitBoard)"));
+function testFit(phone,installed,room=750){
+  const main={classList:{contains:()=>false},clientHeight:room,clientWidth:390,children:[],toggleAttribute(){},style:{setProperty(){},removeProperty(){}}};
+  const board={style:{}},cs={display:'flex',paddingLeft:'14px',paddingRight:'14px',paddingTop:'10px',paddingBottom:'10px'};
+  const child={tagName:'DIV',getBoundingClientRect:()=>({height:330})};
+  main.children=[child,board];
+  const ctx=vm.createContext({document:{querySelector:()=>main},$:id=>id==='board'?board:null,matchMedia:q=>({matches:q.includes('standalone')?installed:phone}),navigator:{standalone:installed},getComputedStyle:()=>cs});
+  vm.runInContext(fit+';fitBoard();',ctx);return board.style;
+}
+const browser=testFit(true,false),installed=testFit(true,true),desktop=testFit(false,false);
+assert.equal(browser.height,installed.height);assert.equal(browser.height,desktop.height);
+assert.equal(parseFloat(browser.padding),7); assert(parseFloat(installed.padding)>=7);
+assert.equal(installed.padding,desktop.padding);
+console.log('PASS: 8px mobile scoreboard padding and 7px browser grid inset without increasing board frame height.');
