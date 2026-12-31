@@ -42,6 +42,7 @@ function renderChallenge59(){
   let ok=!!d&&d.date===day;
   const target=ok&&Number.isFinite(Number(d.target))&&Number(d.target)>0?Number(d.target):null;
   const score=Math.max(best||0,ok?Number(d.best_score)||0:0);
+  $('todayBestValue62fe').textContent=score;
   $('scoreTarget62dv').textContent=target??'—';
   const completed=target!==null&&score>=target;
   $('challengeTarget62ef').hidden=completed;
