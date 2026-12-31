@@ -42,9 +42,9 @@ function showBest62eo(show=false){
   $('todayBest62bm').hidden=!show;
   $('todayBestLabel62eo').hidden=!show;
   $('score').hidden=show;
-  $('rankText').hidden=show;
+  $('currentScoreLabel62eu').hidden=show;
   $('myScore61a').setAttribute('aria-pressed',String(show));
-  $('myScore61a').setAttribute('aria-describedby',(show?'todayBestLabel62eo':'rankText')+' scoreProgress62dv');
+  $('myScore61a').setAttribute('aria-describedby',(show?'todayBestLabel62eo':'currentScoreLabel62eu')+' scoreProgress62dv');
 }
 function renderChallenge59(){
   let d=challenge59Data;
@@ -461,7 +461,7 @@ function renderRace(){
   const groupName=groups53.find(g=>g.id===group53)?.name||'All Players';
   $('raceLabel62df').textContent=group53===1?groupName.replace(/^Region\s*[–—-]\s*/i,''):groupName;
   $('raceLabel62df').title=$('raceLabel62df').textContent;
-  $('rankText').textContent=you?'Rank #'+rank(you):'Unranked';
+  $('rankText').textContent=you?'My Rank #'+rank(you).toLocaleString('en-US'):'My Rank —';
   $('rankings').replaceChildren(...entries.map(e=>{
     let tr=document.createElement('tr');
     if(e.player_id===liveUser)tr.className='you';
