@@ -1064,7 +1064,8 @@ function fitBoard(){
  m.style.setProperty('--layout-gap',gap+'px');
  const size=Math.max(0,Math.min(width,room-gap*children.length));
  const mobileBrowser=matchMedia("(pointer:coarse) and (max-width:600px)").matches&&!matchMedia("(display-mode:standalone)").matches&&!navigator.standalone;
-  const pad=mobileBrowser?Math.min(5,size*.015):Math.min(width*.055,size*.08);
+  // Keep a small interior inset on compact phone boards without increasing the frame height.
+  const pad=mobileBrowser?Math.min(7,size*.25):Math.min(width*.055,size*.08);
  g.style.width=width+'px';
   g.style.height=size+'px';
   g.style.padding=pad+'px '+(pad+(width-size)/2)+'px';
