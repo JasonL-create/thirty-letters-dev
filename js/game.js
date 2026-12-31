@@ -47,6 +47,12 @@ function renderChallenge59(){
   const completed=target!==null&&score>=target;
   $('challengeTarget62ef').hidden=completed;
   $('challengeComplete62ef').hidden=!completed;
+  // The progress bar follows today's best, just like completion and streaks.
+  const progress=$('challengeProgress62fj');
+  progress.hidden=target===null||completed;
+  progress.max=target??1;
+  progress.value=target===null?0:Math.min(target,Math.max(0,score));
+  progress.title=target===null?'':Math.min(target,Math.max(0,score))+' of '+target+' points';
   const streak=completed?window.pointChallengeStreak62ef?.():null;
   const streakLabel=Number.isInteger(streak)&&streak>0?streak+' Day Streak':'';
   $('challengeStreak62ef').hidden=!streakLabel;
