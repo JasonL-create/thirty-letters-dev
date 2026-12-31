@@ -862,7 +862,7 @@ function applyCloud(x,animate=false){
         flash.clear();
         solveFlash.clear();
       }
-      update(!animate);
+      update(!animate,false);
       paintHintBoards62ey();
       if($('menuDialog').open)renderMenuTheme();
       clock()
