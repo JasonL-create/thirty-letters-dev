@@ -25,7 +25,7 @@ assert.match(css,/main\[data-installed-phone\] .race-panel/);
 console.log('PASS: daily target, completion and streak based on best, date reset, rank and region, lead/tie/loss colors, existing click targets and preserved leaderboard data.');
 
 // V62EE: exactly three targets, preserving the existing stats/leaderboard handlers.
-assert.match(css,/\.race-panel\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1.08fr\) minmax\(0,.94fr\)/);
+assert.match(css,/\.race-panel\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1.08fr\) minmax\(0,1fr\)/);
 assert.match(html,/<small id="currentScoreLabel62eu" class="score-panel-label62ee"[^>]*>MY SCORE<\/small><span class="number" id="scoreProgress62dv"><span id="score">0<\/span>/);
 assert.match(html,/<button id="challengeScoreboard62ee"[^>]*onclick="openWords62ee\(\)"><span[^>]*>Challenge<\/span>/);
 assert.match(html,/<button id="race"[^>]*><small id="raceLabel62df"[^>]*>All Players<\/small><small id="rankText"[^>]*>My Rank —<\/small><span id="leaderboardLink62eu">See Leaderboard<\/span><strong id="leaderScore" hidden/);
@@ -67,9 +67,9 @@ console.log('PASS: static current board score, no underline or toggle, daily bes
 ctx.liveRows=Array.from({length:2344},(_,i)=>({player_id:'p'+i,best_score:300,players:{username:'Player'}}));ctx.liveRows.push({player_id:'me',best_score:200,players:{username:'Jason'}});ctx.renderRace();
 assert.equal($('rankText').textContent,'My Rank #2,345');
 const card=html.slice(html.indexOf('<div class="scores race-panel">'),html.indexOf('<div id="feedback"'));
-assert(card.indexOf('id="race"')<card.indexOf('id="myScore61a"'));assert(card.indexOf('id="myScore61a"')<card.indexOf('id="challengeScoreboard62ee"'));
+assert(card.indexOf('id="myScore61a"')<card.indexOf('id="challengeScoreboard62ee"'));assert(card.indexOf('id="challengeScoreboard62ee"')<card.indexOf('id="race"'));
 assert.doesNotMatch(card,/score-unit62eu|>pts<\/span>/);
-assert.match(css,/#race\{grid-column:1;grid-row:1/);assert.match(css,/#myScore61a\{grid-column:2;grid-row:1/);assert.match(css,/#challengeScoreboard62ee\{grid-column:3;grid-row:1/);
+assert.match(css,/#race\{grid-column:3;grid-row:1[^}]*border-inline-start:1px solid/);assert.match(css,/#myScore61a\{grid-column:1;grid-row:1;cursor:default/);assert.match(css,/#challengeScoreboard62ee\{grid-column:2;grid-row:1;border-inline-start:1px solid/);
 console.log('PASS: explicit leaderboard panel, rank remains visible, 4-digit comma formatting, and both centered number wrappers without units.');
 
 assert.match(css,/#currentScoreLabel62eu\)\{color:var\(--tl-ink,#2e2e2e\)\}/);
