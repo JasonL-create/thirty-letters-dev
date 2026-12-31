@@ -48,7 +48,7 @@ assert.match(css,/#challengeComplete62ef:has\(#challengeStreak62ef:not\(\[hidden
 assert.doesNotMatch(css,/#challengeComplete62ef small\{[^}]*position:absolute/);
 console.log('PASS: evenly spaced completed challenge lines with regular two-row layout before completion or while streak loads.');
 
-assert.match(html,/<span id="score">0<\/span><\/span><\/div>/);
+assert.match(html,/<span id="score">0<\/span><\/span><small id="todayBestScore62fe">Today’s Best <span id="todayBestValue62fe">0<\/span><\/small><\/div>/);
 assert.match(css,/grid-template-rows:16px minmax\(32px,auto\);gap:3px/);
 assert.match(css,/#scoreProgress62dv,#challengeTarget62ef\)\{position:relative;display:inline-flex;align-items:baseline;justify-content:center;width:max-content/);
 ctx.day='2026-12-29';ctx.best=228;ctx.challenge59Data={date:ctx.day,target:193,best_score:228};
@@ -78,3 +78,14 @@ assert.match(css,/#challengeScoreboard62ee \.number\{font-size:clamp\(19px,5.6vw
 console.log('PASS: charcoal heading, larger bold green score, smaller regular-weight challenge, no points suffix.');
 assert.match(css,/\.race-panel #race\{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;[^}]*padding-inline:5px/);
 console.log('PASS: right column group name, rank and leaderboard link centered with symmetric padding.');
+
+// V62FE: today's best always reflects the greater of local best and this day's server-confirmed best.
+ctx.day='2026-12-31';ctx.best=222;ctx.challenge59Data={date:ctx.day,target:240,best_score:210};
+$('score').textContent='215';ctx.renderChallenge59();
+assert.equal($('score').textContent,'215');assert.equal($('todayBestValue62fe').textContent,222);
+ctx.best=230;ctx.renderChallenge59();assert.equal($('todayBestValue62fe').textContent,230);
+ctx.challenge59Data.best_score=260;ctx.renderChallenge59();assert.equal($('todayBestValue62fe').textContent,260);
+ctx.day='2027-01-01';ctx.best=0;$('score').textContent='0';ctx.renderChallenge59();
+assert.equal($('todayBestValue62fe').textContent,0);
+assert.match(css,/#todayBestScore62fe\{[^}]*font-size:clamp\(9px,2.7vw,11.5px\);font-weight:400;[^}]*color:var\(--tl-muted,#77776e\)/);
+console.log('PASS: visible daily best beneath current score, local and official scores, reset on new day, small muted styling.');
