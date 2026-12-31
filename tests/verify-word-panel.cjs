@@ -20,7 +20,7 @@ context.bonusEnabled=false;context.renderDiscovery62cu();assert.equal($('themeTi
 assert.match(html,/<button id="manageBoards"[^>]*>Manage Boards<\/button>/);
 assert.match(html,/<button id="summary"[^>]*>Words<\/button>/);
 assert.match(html,/id="wordsOnBoard62eb"[^>]*>Words on Current Board \(0\)/);
-assert.match(html,/id="showAll"[^>]*><span[^>]*>See Traced Words on Board/);
+assert.match(html,/id="showAll"[^>]*><span[^>]*>See Outlined Words on Board/);
 assert.equal((html.match(/id="shuffle"/g)||[]).length,1);
 assert.match(html,/<div class="bank-layout"><div id="bank"><\/div><div class="shuffle-footer"><button id="shuffle"[^>]*>/);
 assert.doesNotMatch(html.slice(html.indexOf('<dialog id="wordDialog"'),html.indexOf('</dialog>',html.indexOf('<dialog id="wordDialog"'))),/id="shuffle"/);
