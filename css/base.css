@@ -165,38 +165,34 @@ html[data-tl-look="night"] #myScore61a #best{color:var(--tl-accent)}
 #rankDetail53{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 #rankScroll53{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
-/* V62EE: three separate scorecard targets, with the daily challenge in the center. */
-.race-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.76fr) minmax(0,1fr);gap:0;align-items:stretch;padding:6px 0}
+/* V62EU: leaderboard, centered current score, and challenge. The units sit outside the centered numeral. */
+.race-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,.94fr);gap:0;align-items:stretch;padding:6px 0}
 .race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){display:grid;grid-template-rows:16px 32px;gap:3px;align-content:center;align-items:center;justify-items:center;min-width:0;box-sizing:border-box;padding:0 5px;text-align:center;background:transparent;box-shadow:none;border:0;border-radius:0;align-self:stretch;line-height:1.15}
-.race-panel #myScore61a{grid-column:1;grid-row:1}
-.race-panel #challengeScoreboard62ee{grid-column:2;grid-row:1;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
-.race-panel #race{grid-column:3;grid-row:1;width:auto;max-width:none;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
-.race-panel .score-panel-label62ee,.race-panel #race small{display:block;width:100%;min-width:0;max-width:100%;font-family:inherit;font-size:clamp(10px,3.05vw,14px);line-height:1.15;font-weight:400;color:var(--tl-muted,#77776e);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.race-panel .challenge-label62ee{font-weight:650;color:var(--tl-ink,#2e2e2e)}
-/* V62EQ: shared muted underline for leaderboard and available best-score links. */
-.race-panel #raceLabel62df,.race-panel #score[data-best-available="true"]{text-decoration-line:underline;text-decoration-color:var(--tl-muted,#77776e);text-decoration-thickness:1px;text-underline-offset:2px}
-.race-panel :is(#myScore61a,#race,#challengeScoreboard62ee) .number{font-size:clamp(23px,7.1vw,34px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.5px}
-.race-panel #challengeScoreboard62ee .number{display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(21px,6.15vw,29px)}
+.race-panel #race{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left;width:auto;max-width:none;padding-inline:clamp(5px,2.1vw,13px) 5px;border:0}
+.race-panel #myScore61a{grid-column:2;grid-row:1;border-inline-start:1px solid var(--tl-edge,#d4cbb9);cursor:pointer}
+.race-panel #challengeScoreboard62ee{grid-column:3;grid-row:1;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
+.race-panel .score-panel-label62ee,.race-panel #race small{display:block;width:100%;min-width:0;max-width:100%;font-family:inherit;font-size:clamp(10px,3.05vw,14px);line-height:1.15;font-weight:400;color:var(--tl-ink,#2e2e2e);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.race-panel :is(#raceLabel62df,#currentScoreLabel62eu,#todayBestLabel62eo,.challenge-label62ee){font-weight:700}
+.race-panel #race #raceLabel62df{font-weight:700}
+.race-panel #rankText{font-size:clamp(10px,2.85vw,13px);font-variant-numeric:tabular-nums}
+.race-panel #leaderboardLink62eu{font-size:clamp(9px,2.85vw,13px);line-height:1.15;color:var(--tl-accent,#1f6b5b);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.race-panel #score[data-best-available="true"]{text-decoration-line:underline;text-decoration-color:var(--tl-muted,#77776e);text-decoration-thickness:1px;text-underline-offset:2px}
+.race-panel :is(#myScore61a,#challengeScoreboard62ee) .number{font-size:clamp(23px,7.1vw,34px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.5px}
+.race-panel #challengeScoreboard62ee .number{font-size:clamp(21px,6.15vw,29px)}
 .race-panel #score{color:var(--tl-accent,#1f6b5b)}
-/* V62EO: tap to switch between centered current and daily-best scores. */
-.race-panel #myScore61a{cursor:pointer}
-.race-panel #scoreProgress62dv{display:flex;align-items:center;justify-content:center;max-width:100%;white-space:nowrap}
 .race-panel #todayBest62bm{color:var(--tl-accent,#1f6b5b)}
-.race-panel :is(#score,#rankText,#todayBestLabel62eo)[hidden]{display:none!important}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
-/* V62EF: show the earned daily streak instead of the completed target. */
-/* Distribute the three visible lines evenly across the scorecard height. */
+.race-panel :is(#scoreProgress62dv,#challengeTarget62ef){position:relative;display:inline-flex;align-items:baseline;justify-content:center;width:max-content;max-width:100%;white-space:nowrap}
+.race-panel .score-unit62eu{position:absolute;inset-inline-start:100%;bottom:.21em;margin-inline-start:3px;font-size:clamp(10px,3vw,14px);font-weight:400;line-height:1;letter-spacing:0;color:var(--tl-ink,#2e2e2e)}
 .race-panel #challengeComplete62ef{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;max-width:100%;line-height:1.05;white-space:nowrap}
-.race-panel #challengeComplete62ef strong{font-size:clamp(14px,4vw,17px);font-weight:700;color:var(--tl-accent,#1f6b5b);line-height:1.05}
-.race-panel #challengeComplete62ef small{font-size:clamp(10px,3vw,11px);font-weight:400;color:var(--tl-muted,#77776e);line-height:1.05;margin:0}
+.race-panel #challengeComplete62ef strong{font-size:clamp(12px,3.5vw,16px);font-weight:700;color:var(--tl-accent,#1f6b5b);line-height:1.05}
+.race-panel #challengeComplete62ef small{font-size:clamp(10px,2.8vw,11px);font-weight:400;color:var(--tl-muted,#77776e);line-height:1.05;margin:0}
 .race-panel #challengeScoreboard62ee:has(#challengeComplete62ef:not([hidden]) #challengeStreak62ef:not([hidden])){display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0}
 .race-panel #challengeComplete62ef:has(#challengeStreak62ef:not([hidden])){display:contents}
-.race-panel :is(#challengeTarget62ef,#challengeComplete62ef,#challengeStreak62ef,#leaderName,#todayBest62bm)[hidden]{display:none!important}
-.race-panel #leaderScore{color:var(--tl-ink,#2e2e2e)}
-.race-panel #leaderScore.my-lead62dw{color:var(--tl-accent,#1f6b5b)}
+.race-panel :is(#score,#currentScoreLabel62eu,#todayBestLabel62eo,#challengeTarget62ef,#challengeComplete62ef,#challengeStreak62ef,#leaderScore,#leaderName,#todayBest62bm)[hidden]{display:none!important}
 .race-panel :is(#myScore61a,#challengeScoreboard62ee,#race):focus-visible{outline:2px solid var(--tl-accent,#1f6b5b);outline-offset:-2px;border-radius:3px}
 .race-panel :is(#challengeScoreboard62ee,#race):focus:not(:focus-visible){outline:none}
-@media(max-width:350px){.race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){padding-inline:3px}.race-panel .score-panel-label62ee,.race-panel #race small{font-size:clamp(9px,3.05vw,11px)}}
+@media(max-width:350px){.race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){padding-inline:3px}.race-panel .score-panel-label62ee,.race-panel #race small{font-size:clamp(9px,3.05vw,11px)}.race-panel .score-unit62eu{margin-inline-start:2px}}
 main[data-installed-phone] .race-panel{padding:7px 0}
 main[data-installed-phone] .race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){grid-template-rows:18px 34px}
 
