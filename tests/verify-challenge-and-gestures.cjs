@@ -34,11 +34,11 @@ gate.hidden=true;gate.classList.remove('routing','checking');main.inert=false;li
  const current=await bounds('#score'),target=await bounds('#scoreTarget62dv'),panel=await bounds('#myScore61a'),challengePanel=await bounds('#challengeScoreboard62ee'),card=await bounds('.race-panel');
  assert(Math.abs(center(current)-center(panel))<1);assert(Math.abs(center(target)-center(challengePanel))<1);assert(Math.abs(current.y+current.height/2-target.y-target.height/2)<2);assert.equal(await page.locator('.race-panel .score-unit62eu').count(),0);assert(await page.locator('#score').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))>await page.locator('#scoreTarget62dv').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)));assert.equal(await page.locator('#scoreTarget62dv').evaluate(e=>getComputedStyle(e).fontWeight),'400');assert(!(await page.locator('#leaderScore').isVisible()));assert(await page.locator('#leaderboardLink62eu').isVisible());
  await page.locator('#myScore61a').tap();
- assert(await page.locator('#todayBestLabel62eo').isVisible());assert.equal(await page.locator('#todayBest62bm').textContent(),'228');assert(!(await page.locator('#score').isVisible()));assert(await page.locator('#rankText').isVisible());
- const bestBounds=await bounds('#todayBest62bm');assert(Math.abs(center(bestBounds)-center(panel))<1);assert(Math.abs(bestBounds.y-current.y)<1);assert.equal((await bounds('.race-panel')).height,card.height);
- await page.locator('#myScore61a').tap();assert(await page.locator('#score').isVisible());
- await page.locator('#myScore61a').focus();await page.keyboard.press('Enter');assert(await page.locator('#todayBest62bm').isVisible());
- await page.locator('#board [data-index="0"]').tap();assert(await page.locator('#score').isVisible());
+ assert.equal(await page.locator('#score').textContent(),'202');assert(await page.locator('#rankText').isVisible());
+ assert.equal(await page.locator('#myScore61a').evaluate(e=>e.tagName),'DIV');
+ assert.equal(await page.locator('#todayBest62bm').count(),0);
+ assert.equal(await page.locator('#score').evaluate(e=>getComputedStyle(e).textDecorationLine),'none');
+ assert.equal((await bounds('.race-panel')).height,card.height);
  await page.evaluate(()=>{best=0;liveRows=[];update(true)});
  const cdp=await context.newCDPSession(page);
  const pt=async i=>{let r=await page.locator('#board [data-index="'+i+'"]').boundingBox();assert(r);return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2),id:1}};
