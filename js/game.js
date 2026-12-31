@@ -932,7 +932,7 @@ function requestBoardAction62ey(restore){
     changeBoard62cx({board:bestBoard,order:bestOrder62cx});
     return
   }
-  const label=restore?'Restore Today’s Best':'Start Fresh';
+  const label=restore?'Restore Today’s Best':'Start Fresh Board';
   $('boardActionTitle62ey').textContent=label+'?';
   $('boardActionNote62ey').textContent=restore?'This replaces your current board with your highest-scoring board.':'This clears your current board. Today’s best board is kept automatically.';
   $('clearOnly').textContent=label;
