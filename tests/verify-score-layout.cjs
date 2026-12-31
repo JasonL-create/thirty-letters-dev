@@ -31,15 +31,13 @@ assert.match(html,/<button id="challengeScoreboard62ee"[^>]*onclick="openWords62
 assert.match(html,/<button id="race"[^>]*><small id="raceLabel62df"[^>]*>All Players<\/small><small id="rankText"[^>]*>My Rank —<\/small><span id="leaderboardLink62eu">See Leaderboard<\/span><strong id="leaderScore" hidden/);
 assert.doesNotMatch(html,/class="score-slash62dv"/);
 assert.match(game,/function openWords62ee\(\)\{[\s\S]*?if\(!dialog.open\)dialog.showModal\(\)/);
-assert.match(html,/<div class="leftcontrols">[\s\S]*?<button id="manageBoards"[^>]*>Manage Boards<\/button>[\s\S]*?<button id="summary"[^>]*>Words<\/button>/);
-assert.match(html,/<section id="myBoards62cx"[^>]*hidden>/);
-assert.match(html,/<dialog id="wordDialog" aria-labelledby="wordTitle62eb"><header><b id="wordTitle62eb">Words<\/b>/);
-assert.match(game,/function positionBoards62cx\(/);
-assert.match(game,/function boardMysteryCount62dm\(/);
+assert.match(html,/<div class="leftcontrols">[\s\S]*?<button id="summary"[^>]*>Hints<\/button>/);
+assert.doesNotMatch(html,/id="manageBoards"|id="myBoards62cx"|id="redo"/);
+assert.match(html,/<dialog id="wordDialog" aria-labelledby="wordTitle62eb"><header><b id="wordTitle62eb">Hints<\/b>/);
 console.log('PASS: three-column scoreboard with separate daily challenge, separate saved boards and words found, and per-board mystery counts.');
 
 const wordPanel={open:false,showModal(){this.open=true;actions.push('open')}};
-const actions=[];const openCtx=vm.createContext({$:()=>wordPanel,showAll:true,exitWords(){actions.push('exit');openCtx.showAll=false},calls:actions});
+const actions=[];const openCtx=vm.createContext({$:()=>wordPanel,showAll:true,exitWords(){actions.push('exit');openCtx.showAll=false},calls:actions,paintHintBoards62ey(){}});
 vm.runInContext(game.slice(game.indexOf('function openWords62ee(){'),game.indexOf('function canMove62cj(')),openCtx);
 openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);openCtx.openWords62ee();assert.deepEqual(actions,['exit','open']);
 wordPanel.open=false;openCtx.openWords62ee();assert.deepEqual(actions,['exit','open','open']);
