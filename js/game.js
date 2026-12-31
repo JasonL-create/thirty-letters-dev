@@ -119,11 +119,14 @@ function discoveryBoards62cn(){
     return {}
   }
 }
-function dailyUpdate(words,fresh){
+function dailyUpdate(words,fresh,playerMove=false){
   let [theme,targets]=puzzleFor(day),found=new Set(words.map(w=>w.w));
   let count=targets.filter(w=>found.has(w)).length;
   if(bonusEnabled&&liveUser){
     let d=discoveryBoards62cn(),changed=false;
+    // Only a genuinely new mystery word formed by an active move can teach the tutorial.
+    const known=playerMove?discovered62cu():null;
+    const newlyFound=playerMove&&fresh.some(w=>targets.includes(w.w)&&!known.has(w.w));
     for(let w of targets)if(found.has(w)&&!d[w]){
       d[w]=b.slice();
       changed=true
@@ -131,6 +134,7 @@ function dailyUpdate(words,fresh){
     if(changed)try{
       devStorage.setItem(discoveryKey62cn(),JSON.stringify(d))
     }catch(e){}
+    if(newlyFound)window.tlMysteryIntro62fd?.();
   }
   for(let w of fresh)if(targets.includes(w.w))for(let i of w.ids)solveFlash.set(i,{id:b[i],until:Date.now()+3000});
   $('themeName').textContent=theme;
@@ -462,7 +466,7 @@ function renderRace(){
   if(you&&group53===0)recordStats(rank(you));
   if($('statsDialog').open)renderStats();
 }
-function update(quiet=false){
+function update(quiet=false,playerMove=!quiet){
   showAll=false;
   let words=find(),score=boardScore(words),fresh=words.filter(w=>!previous.has(w.key));
   let oldBest=best,promoted=null;
@@ -481,7 +485,7 @@ function update(quiet=false){
   }
   if(promoted!==null)feedback(`Save ${promoted+1} available again.`);
   $('score').textContent=score;
-  dailyUpdate(words,fresh);
+  dailyUpdate(words,fresh,playerMove);
   savePuzzle();
   previous=new Set(words.map(w=>w.key));
   $('submitScore').disabled=best===0;
