@@ -72,3 +72,11 @@ assert.match(moveRules[0][1],/color:var\(--tl-accent,#1f6b5b\)!important/);
 assert.doesNotMatch(moveRules[0][1],/background/);
 assert.doesNotMatch(css,/\.dpad button\.move-available62cj/);
 console.log('PASS: available arrow outlines and ink match Hints without a fill, including Dark Mode.');
+
+// V62FI: board actions in a single bordered card, then challenge, tracing, mystery words and word list.
+const box=hintScroll.match(/<section class="hint-board-actions62ey" aria-label="Board actions">([\s\S]*?)<\/section>/);
+assert(box);assert.match(box[1],/id="startFresh62cx"[^>]*>Start Fresh Board<\/button>/);assert.match(box[1],/id="todayBestBoard62cx"/);
+const sections=['id="startFresh62cx"','id="todayBestBoard62cx"','id="challenge59"','id="showAll"','id="dailyTheme"','class="current-words62eb"'];
+assert(sections.every((marker,i)=>hintScroll.indexOf(marker)>=0&&(i===0||hintScroll.indexOf(marker)>hintScroll.indexOf(sections[i-1]))));
+assert.match(css,/#wordDialog \.hint-board-actions62ey\{box-sizing:border-box;padding:12px 11px;margin:0;border:1px solid var\(--tl-edge,#d4cbb9\);border-radius:9px;gap:7px\}/);
+console.log('PASS: grouped board actions, Start Fresh Board label and outlined words above Mystery Words.');
