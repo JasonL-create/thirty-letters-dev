@@ -61,7 +61,7 @@ assert.equal($('score').textContent,'0');
 assert.equal($('challengeComplete62ef').hidden,true);
 assert.doesNotMatch(game,/showBest62eo|todayBest62bm|data-best-available/);
 assert.doesNotMatch(css,/data-best-available|todayBest62bm/);
-assert.match(game,/\$\('score'\)\.textContent=score;\s*dailyUpdate\(words,fresh\)/);
+assert.match(game,/\$\('score'\)\.textContent=score;\s*dailyUpdate\(words,fresh,playerMove\)/);
 console.log('PASS: static current board score, no underline or toggle, daily best still determines challenge completion.');
 // Rank remains in the leaderboard column even with four-digit ranks.
 ctx.liveRows=Array.from({length:2344},(_,i)=>({player_id:'p'+i,best_score:300,players:{username:'Player'}}));ctx.liveRows.push({player_id:'me',best_score:200,players:{username:'Jason'}});ctx.renderRace();
