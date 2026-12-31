@@ -37,24 +37,12 @@ function saveSolves(){
     devStorage.setItem((testMode?'test-':'')+'thirty-v39-solve-history',JSON.stringify(solveRecords))
   }catch(e){}
 }
-function showBest62eo(show=false){
-  if($('todayBest62bm').hidden===!show)return;
-  $('todayBest62bm').hidden=!show;
-  $('todayBestLabel62eo').hidden=!show;
-  $('score').hidden=show;
-  $('currentScoreLabel62eu').hidden=show;
-  $('myScore61a').setAttribute('aria-pressed',String(show));
-  $('myScore61a').setAttribute('aria-describedby',(show?'todayBestLabel62eo':'currentScoreLabel62eu')+' scoreProgress62dv');
-}
 function renderChallenge59(){
   let d=challenge59Data;
   let ok=!!d&&d.date===day;
   const target=ok&&Number.isFinite(Number(d.target))&&Number(d.target)>0?Number(d.target):null;
   const score=Math.max(best||0,ok?Number(d.best_score)||0:0);
   $('scoreTarget62dv').textContent=target??'—';
-  $('todayBest62bm').textContent=String(score);
-  $('todayBest62bm').setAttribute('aria-label','Today’s Best '+score);
-  $('score').setAttribute('data-best-available',String(score>Number($('score').textContent)));
   const completed=target!==null&&score>=target;
   $('challengeTarget62ef').hidden=completed;
   $('challengeComplete62ef').hidden=!completed;
@@ -475,7 +463,6 @@ function renderRace(){
   if($('statsDialog').open)renderStats();
 }
 function update(quiet=false){
-  showBest62eo(false);
   showAll=false;
   let words=find(),score=boardScore(words),fresh=words.filter(w=>!previous.has(w.key));
   let oldBest=best,promoted=null;
@@ -619,7 +606,6 @@ function render(){
   $('restore').disabled=!best
 }
 function selectBoardSquare(r,c){
-  showBest62eo(false);
   chooseDirection(r,c);
   sel={r,c,single:true};
   render()
