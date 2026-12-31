@@ -67,6 +67,7 @@ console.log('PASS: board actions first, scrollable cards, up/down/left/right ord
 // Available arrows use Hints' shared accent with no filled background in any appearance.
 const moveRules=[...base.matchAll(/html \.dpad button\.move-available62cj\{([^}]+)\}/g)];
 assert.equal(moveRules.length,1);
+assert.match(moveRules[0][1],/border-width:2px!important/);
 assert.match(moveRules[0][1],/border-color:var\(--tl-accent,#1f6b5b\)!important/);
 assert.match(moveRules[0][1],/color:var\(--tl-accent,#1f6b5b\)!important/);
 assert.doesNotMatch(moveRules[0][1],/background/);
