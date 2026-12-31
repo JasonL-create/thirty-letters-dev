@@ -190,7 +190,8 @@ html[data-tl-look="night"] :is(#board,#bank) .tile:not(.empty):not(.used):not(.f
 .race-panel :is(#challengeScoreboard62ee,#race):focus-visible{outline:2px solid var(--tl-accent,#1f6b5b);outline-offset:-2px;border-radius:3px}
 .race-panel :is(#challengeScoreboard62ee,#race):focus:not(:focus-visible){outline:none}
 @media(max-width:350px){.race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){padding-inline:3px}.race-panel .score-panel-label62ee,.race-panel #race small{font-size:clamp(9px,3.05vw,11px)}}
-main[data-installed-phone] .race-panel{padding:7px 0}
+/* V62FF: compact 6pt vertical inset for the mobile scoreboard. */
+@media(max-width:600px){.race-panel,main[data-installed-phone] .race-panel{padding-block:8px}}
 main[data-installed-phone] .race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){grid-template-rows:18px minmax(34px,auto)}
 /* V62FE: always-visible small daily best beneath the current score. */
 .race-panel #myScore61a{grid-template-rows:16px minmax(32px,auto) auto;gap:2px}
