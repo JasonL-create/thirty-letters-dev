@@ -35,7 +35,7 @@ for(const gate of ['closed','auth','welcome','resting','inert','hidden','picked'
  if(gate==='hidden')t.document.hidden=true;
  if(gate==='picked')t.ctx.picked=0;
  if(gate==='gesture')t.ctx.gesture={};
- if(gate==='boards')t.$('myBoards62cx').hidden=false;
+ if(gate==='boards')t.$('wordDialog').open=true;
  if(gate==='tracing')t.ctx.showAll=true;
  t.advance(20000);assert.equal(t.count,0,gate)
 }
