@@ -248,14 +248,15 @@ html[data-tl-look="night"] #summary.words-hint62ew{outline-color:#69b99b!importa
 /* V62EZ: board actions first, followed by distinct cards in one scroll area. */
 #wordDialog>header{border-bottom:0;padding-bottom:11px}
 #wordDialog #wordScroll61a{gap:9px;padding-block:1px 6px}
-#wordDialog .hint-board-actions62ey{padding:0;margin:0;border:0;gap:7px}
+/* V62FI: place the two board actions in a shared card, distinct from hints. */
+#wordDialog .hint-board-actions62ey{box-sizing:border-box;padding:12px 11px;margin:0;border:1px solid var(--tl-edge,#d4cbb9);border-radius:9px;gap:7px}
 #wordDialog .hint-board-actions62ey button{min-height:40px;border-radius:8px}
 #wordDialog :is(#challenge59,#dailyTheme,#showAll,.current-words62eb),#wordDialog #dailyTheme:has(#themeTiles:not([hidden])){
   box-sizing:border-box;margin:0;padding:12px 11px;border:1px solid var(--tl-edge,#d4cbb9);border-radius:9px;
 }
 #wordDialog #showAll{min-height:46px}
 #wordDialog .current-words62eb .word-list-heading62eb{margin-bottom:7px}
-@media(max-width:350px){#wordDialog :is(#challenge59,#dailyTheme,#showAll,.current-words62eb),#wordDialog #dailyTheme:has(#themeTiles:not([hidden])){padding:10px 8px}#wordDialog #wordScroll61a{gap:8px}}
+@media(max-width:350px){#wordDialog :is(#challenge59,#dailyTheme,#showAll,.current-words62eb),#wordDialog #dailyTheme:has(#themeTiles:not([hidden])){padding:10px 8px}#wordDialog .hint-board-actions62ey{padding:10px 8px}#wordDialog #wordScroll61a{gap:8px}}
 
 /* V62FD: first mystery-word discovery, consistent with the other teaching cards. */
 #mysteryIntro62fd{box-sizing:border-box;width:min(90vw,360px);max-height:90dvh;overflow:auto;padding:22px;text-align:center;background:var(--tl-panel,#faf5e9);color:var(--tl-ink,#2e2e2e);border:1px solid var(--tl-edge,#d4cbb9);border-radius:var(--tl-radius,12px)}
