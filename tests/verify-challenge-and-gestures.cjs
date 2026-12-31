@@ -27,6 +27,19 @@ gate.hidden=true;gate.classList.remove('routing','checking');main.inert=false;li
  await page.goto('https://tl.test/thirty-letters-dev/');
  await page.evaluate(()=>{b=Array(36).fill(null);b[0]=2;b[1]=0;b[2]=19;sel={r:0,c:0,single:true};update(true);document.querySelector('main').classList.remove('resting');fitBoard()});
  await page.waitForTimeout(100);
+ // Current and challenge numerals share centered geometry independent of pts suffixes.
+ await page.evaluate(()=>{best=228;challenge59Data={date:day,target:240,best_score:228};$('score').textContent='202';liveRows=[{player_id:'other',best_score:299,players:{username:'SallyM'}},{player_id:liveUser,best_score:228,players:{username:'JasonL'}}];renderChallenge59();renderRace()});
+ const bounds=async sel=>{const r=await page.locator(sel).boundingBox();assert(r);return r};
+ const center=r=>r.x+r.width/2;
+ const current=await bounds('#score'),target=await bounds('#scoreTarget62dv'),panel=await bounds('#myScore61a'),challengePanel=await bounds('#challengeScoreboard62ee'),card=await bounds('.race-panel');
+ assert(Math.abs(center(current)-center(panel))<1);assert(Math.abs(center(target)-center(challengePanel))<1);assert(Math.abs(current.y+current.height/2-target.y-target.height/2)<2);assert((await bounds('#scoreProgress62dv .score-unit62eu')).x>=current.x+current.width);assert((await bounds('#challengeTarget62ef .score-unit62eu')).x>=target.x+target.width);assert(!(await page.locator('#leaderScore').isVisible()));assert(await page.locator('#leaderboardLink62eu').isVisible());
+ await page.locator('#myScore61a').tap();
+ assert(await page.locator('#todayBestLabel62eo').isVisible());assert.equal(await page.locator('#todayBest62bm').textContent(),'228');assert(!(await page.locator('#score').isVisible()));assert(await page.locator('#rankText').isVisible());
+ const bestBounds=await bounds('#todayBest62bm');assert(Math.abs(center(bestBounds)-center(panel))<1);assert(Math.abs(bestBounds.y-current.y)<1);assert.equal((await bounds('.race-panel')).height,card.height);
+ await page.locator('#myScore61a').tap();assert(await page.locator('#score').isVisible());
+ await page.locator('#myScore61a').focus();await page.keyboard.press('Enter');assert(await page.locator('#todayBest62bm').isVisible());
+ await page.locator('#board [data-index="0"]').tap();assert(await page.locator('#score').isVisible());
+ await page.evaluate(()=>{best=0;liveRows=[];update(true)});
  const cdp=await context.newCDPSession(page);
  const pt=async i=>{let r=await page.locator('#board [data-index="'+i+'"]').boundingBox();assert(r);return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2),id:1}};
  const touch=async(type,p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p?[p]:[]});
