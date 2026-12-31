@@ -503,7 +503,7 @@ function update(quiet=false){
     return s
   }));
   render();
-  if(!$('myBoards62cx').hidden)paintBoards62cx();
+  paintHintBoards62ey();
   setTimeout(render,1050);
   setTimeout(render,3050)
 }
@@ -557,6 +557,7 @@ function exitWords(){
 function openWords62ee(){
   if(showAll)exitWords();
   const dialog=$('wordDialog');
+  paintHintBoards62ey();
   if(!dialog.open)dialog.showModal();
 }
 function canMove62cj(dir){
@@ -571,7 +572,7 @@ function paintMoves62cj(){
 function render(){
   paintMoves62cj();
   $('summary').classList.toggle('return-game',showAll);
-  $('summary').textContent=showAll?'Return to Game':'Words';
+  $('summary').textContent=showAll?'Return to Game':'Hints';
   if(picked!==null&&b[picked]==null)picked=null;
   let middle=new Set(showMiddle?find().filter(w=>w.dir!=='H').flatMap(w=>w.ids):[]);
   let used=new Set(b.filter(x=>x!=null));
@@ -602,8 +603,7 @@ function render(){
   void(picked!==null?'Tap an empty square or letter to move or swap':!sel?'Select a row or square':sel.single?`Row ${sel.r+1}, square ${sel.c+1}`:`Building row ${sel.r+1}`);
   document.querySelectorAll('[data-dir],#del,#return').forEach(t=>t.disabled=!sel);
   $('undo').disabled=!history.length;
-  $('redo').disabled=!redo.length;
-  $('restore').disabled=!best
+
 }
 function selectBoardSquare(r,c){
   chooseDirection(r,c);
@@ -879,44 +879,26 @@ $('undo').onclick=()=>{
     update(true)
   }
 };
-$('redo').onclick=()=>{
-  let h=redo.pop();
-  if(h){
-    history.push(state());
-    b=h.b;
-    order=h.order;
-    sel=h.sel;
-    direction=h.direction||[0,1];
-    lastPlaced=h.lastPlaced??null;
-    flash.clear();
-    update(true)
-  }
-};
-function archiveCurrent62cx(){
- if(!b.some(v=>v!==null)||sameLayout62cx(b,bestBoard))return false;
- const previous=savedBoards62cx.find(c=>sameLayout62cx(c.board,b));
- const item={id:activeBoard62cx||previous?.id||boardId62cx(),board:b.slice(),order:order.slice(),score:boardScore(find())};
- const candidates=[item,...savedBoards62cx.filter(c=>c.id!==item.id&&!sameLayout62cx(c.board,b))];
- savedBoards62cx=cleanArchive62cx(candidates,bestBoard);
-  return candidates.length>BOARD_LIMIT62CX;
-}
 // The synchronization closure owns boardReady; the main element's inert state is its public interaction gate.
 function boardsAvailable62cy(){
   return liveOpen&&$('dailyWelcome').hidden&&!document.querySelector('main').inert
 }
 function changeBoard62cx(target){
- if(!boardsAvailable62cy())return;
- cancelBoardGesture(false);
- if(target&&sameLayout62cx(target.board,b)){
-    closeBoards62cx();
-    return
+  if(!boardsAvailable62cy())return;
+  cancelBoardGesture(false);
+  if(target&&sameLayout62cx(target.board,b)){closeHints62ey();return}
+  // The current board is automatically recorded by update(); ensure the best
+  // snapshot is preserved even when starting fresh immediately after a move.
+  const score=boardScore(find());
+  if(score>best){
+    best=score;
+    bestBoard=b.slice();
+    bestOrder62cx=order.slice();
   }
- if(target?.id)savedBoards62cx=savedBoards62cx.filter(c=>c.id!==target.id);
- const pruned=archiveCurrent62cx();
- b=target?target.board.slice():Array(36).fill(null);
+  b=target?target.board.slice():Array(36).fill(null);
   if(target?.order)order=target.order.slice();
- activeBoard62cx=target?.id||null;
- history=[];
+  activeBoard62cx=null;
+  history=[];
   redo=[];
   picked=null;
   lastPlaced=null;
@@ -925,30 +907,39 @@ function changeBoard62cx(target){
   previous=new Set(find().map(w=>w.key));
   flash.clear();
   solveFlash.clear();
-  closeBoards62cx();
+  closeHints62ey();
   update(true);
-  if(pruned)feedback('25 saved boards · lowest score removed.');
 }
-function clearBoard(){
-  changeBoard62cx(null)
+function closeHints62ey(){
+  for(const id of ['clearDialog','wordDialog'])if($(id).open)$(id).close();
 }
-function showClear(){
-  openSaves()
+function paintHintBoards62ey(){
+  const restore=$('todayBestBoard62cx'),fresh=$('startFresh62cx');
+  $('bestScore62ey').textContent=best;
+  restore.disabled=best<=0||sameLayout62cx(b,bestBoard);
+  fresh.disabled=!b.some(v=>v!==null);
 }
-$('clear').onclick=openSaves;
-$('checkpointContinue').onclick=()=>{
-  $('checkpointTutorial').close();
-  openSaves()
-};
-$('clearOnly').onclick=()=>{
-  $('clearDialog').close();
-  clearBoard()
-};
-$('saveClear').onclick=$('clearOnly').onclick;
-$('menuClear').onclick=()=>{
-  $('checkpointDialog').close();
-  clearBoard()
-};
+function requestBoardAction62ey(restore){
+  if(!boardsAvailable62cy())return;
+  const button=restore?$('todayBestBoard62cx'):$('startFresh62cx');
+  if(button.disabled)return;
+  if(restore&&!b.some(v=>v!==null)){
+    changeBoard62cx({board:bestBoard,order:bestOrder62cx});
+    return
+  }
+  const label=restore?'Restore Today’s Best':'Start Fresh';
+  $('boardActionTitle62ey').textContent=label+'?';
+  $('boardActionNote62ey').textContent=restore?'This replaces your current board with your highest-scoring board.':'This clears your current board. Today’s best board is kept automatically.';
+  $('clearOnly').textContent=label;
+  // Resolve the latest best snapshot only at confirmation, not at menu open.
+  $('clearOnly').onclick=()=>{
+    if(restore&&best<=0){closeHints62ey();return}
+    changeBoard62cx(restore?{board:bestBoard,order:bestOrder62cx}:null)
+  };
+  if(!$('clearDialog').open)$('clearDialog').showModal()
+}
+$('startFresh62cx').onclick=()=>requestBoardAction62ey(false);
+$('todayBestBoard62cx').onclick=()=>requestBoardAction62ey(true);
 function openMenu(){
   const d=$('menuDialog');
   if(d.open){
@@ -964,107 +955,6 @@ function openMenu(){
   document.documentElement.classList.add('tl-menu-open');
 }
 
-function closeBoards62cx(){
- $('myBoards62cx').hidden=true;
-  $('manageBoards').setAttribute('aria-expanded','false');
-}
-function positionBoards62cx(){
- const panel=$('myBoards62cx');
-  if(panel.hidden)return;
- const anchor=$('manageBoards').getBoundingClientRect(),area=document.querySelector('.control-area').getBoundingClientRect();
- const viewport=window.visualViewport, w=viewport?.width||innerWidth,h=viewport?.height||innerHeight, top=viewport?.offsetTop||0,left=viewport?.offsetLeft||0;
- const pinnedHeight=$('currentBoard62cz').hidden?143:196;
- const right=Math.min(area.right,left+w-8),x=Math.min(anchor.right+8,right-150),bottom=Math.min(Math.max(anchor.bottom,top+pinnedHeight+7),top+h-8);
- panel.style.left=Math.max(left+8,x)+'px';
-  panel.style.width=Math.max(140,right-Math.max(left+8,x))+'px';
- panel.style.bottom=(innerHeight-bottom)+'px';
-  panel.style.maxHeight=Math.max(110,Math.min(bottom-top-10,Math.max(pinnedHeight,Math.round(h*.48))))+'px';
-}
-function boardMysteryCount62dm(board){
- const targets=puzzleFor(day)[1];
-  return new Set(find(board).filter(w=>targets.includes(w.w)).map(w=>w.w)).size;
-}
-function boardLabel62dm(button,label,score,board){
-  const eligible=bonusEnabled&&puzzleFor(day)[1].length===3&&validLayout62cx(board);
-  const n=eligible?boardMysteryCount62dm(board):0;
-  button.classList.add('board-entry62ed');
-  const name=document.createElement('span'),points=document.createElement('span');
-  name.className='board-label62ed';
-  name.textContent=label;
-  points.className='board-score62ed';
-  points.textContent=score;
-  let accessible=label+' '+score+' points';
-  if(n>0){
-    const count=document.createElement('small');
-    count.className='boardMysteryCount62dm';
-    count.textContent=n+'/3';
-    count.title=n+' of 3 Mystery Words on this board';
-    name.append(count);
-    accessible+=', '+count.title;
-  }
-  button.replaceChildren(name,points);
-  button.setAttribute('aria-label',accessible);
-}
-function paintBoards62cx(){
- const list=$('savedBoards62cx'),bestButton=$('todayBestBoard62cx');
-  boardLabel62dm(bestButton,'Today’s Best',best,bestBoard);
- bestButton.disabled=best<=0;
- bestButton.onclick=()=>changeBoard62cx({board:bestBoard,order:bestOrder62cx});
- const current=$('currentBoard62cz'),score=boardScore(find());
-  current.hidden=score<=0||sameLayout62cx(b,bestBoard);
-  boardLabel62dm(current,'Current',score,b);
-  current.onclick=closeBoards62cx;
- const rows=savedBoards62cx.filter(c=>!sameLayout62cx(c.board,bestBoard)&&!sameLayout62cx(c.board,b)).map(c=>{
-  const button=document.createElement('button');
-    button.type='button';
-    boardLabel62dm(button,'Score',c.score,c.board);
-    button.onclick=()=>changeBoard62cx(c);
-    return button
- });
- const solve=solveRecords[day];
-  if(solve&&validLayout62cx(solve.board)&&!sameLayout62cx(solve.board,bestBoard)&&!sameLayout62cx(solve.board,b)&&!savedBoards62cx.some(c=>sameLayout62cx(c.board,solve.board))){
-  const button=document.createElement('button');
-    button.type='button';
-    boardLabel62dm(button,'Daily Solve',boardScore(find(solve.board)),solve.board);
-    button.onclick=()=>changeBoard62cx(solve);
-    rows.push(button)
- }
- const scroll=list.scrollTop;
-  list.replaceChildren(...rows);
-  list.hidden=!rows.length;
-  list.scrollTop=scroll;
-  positionBoards62cx();
-}
-function openSaves(){
- if(!boardsAvailable62cy())return;
- const panel=$('myBoards62cx');
-  if(!panel.hidden){
-    closeBoards62cx();
-    return
-  }
- panel.hidden=false;
-  $('manageBoards').setAttribute('aria-expanded','true');
-  paintBoards62cx();
-  $('savedBoards62cx').scrollTop=0;
-}
-$('manageBoards').onclick=openSaves;
-$('restore').onclick=openSaves;
-$('startFresh62cx').onclick=()=>changeBoard62cx(null);
-document.addEventListener('pointerdown',e=>{
-  if(!$('myBoards62cx').hidden&&!e.target.closest('#myBoards62cx,#manageBoards'))closeBoards62cx()
-},true);
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!$('myBoards62cx').hidden){
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    closeBoards62cx();
-    $('manageBoards').focus()
-  }
-},true);
-window.addEventListener('resize',positionBoards62cx);
-window.addEventListener('scroll',positionBoards62cx,{passive:true});
-window.visualViewport?.addEventListener('resize',positionBoards62cx);
-window.visualViewport?.addEventListener('scroll',positionBoards62cx);
 document.addEventListener('click',e=>{
   if(!e.target.closest('button')&&!e.target.closest('dialog')){
     picked=null;
@@ -1100,8 +990,8 @@ function checkDay(){
 }
 function resetDay(next){
   cancelBoardGesture(false);
-  for(let id of ["clearDialog","checkpointDialog","checkpointTutorial","hintDialog","solveDialog"])if($(id).open)$(id).close();
-  closeBoards62cx();
+  for(let id of ["clearDialog","wordDialog","hintDialog","solveDialog"])if($(id).open)$(id).close();
+  closeHints62ey();
   savedBoards62cx=[];
   activeBoard62cx=null;
   day=next;
