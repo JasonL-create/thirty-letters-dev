@@ -115,3 +115,10 @@ assert.match(css,/#scoreProgress62dv,#challengeTarget62ef,#challengeComplete62ef
 assert.match(css,/#todayBestScore62fe,#challengeStreak62ef,#leaderboardLink62eu\)\{grid-row:3;grid-column:1\}/);
 assert.doesNotMatch(css,/#myScore61a\{grid-template-rows:/);
 console.log('PASS: shared three-row grid, aligned headings, scores/rank, secondary labels, including installed phone.');
+
+// V62FH: remove the visible line movement label and its spacing, not the accessible controls.
+assert.match(html,/<div class="movecontrols" role="group" aria-label="Move Line"><div class="dpad"><button data-dir="up" aria-label="Move line up">↑<\/button><button data-dir="down" aria-label="Move line down">↓<\/button><button data-dir="left" aria-label="Move line left">←<\/button><button data-dir="right" aria-label="Move line right">→<\/button><\/div><\/div>/);
+assert.match(css,/\.compact-controls62ey \.movecontrols\{position:static;min-width:0;display:block\}/);
+assert.doesNotMatch(css,/\.compact-controls62ey \.movecontrols>small/);
+assert.match(css,/html \.dpad button\.move-available62cj/);
+console.log('PASS: single-row directional controls with accessible names and availability indicators, without a visual label.');
