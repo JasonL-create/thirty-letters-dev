@@ -74,7 +74,7 @@ async function flush61c(){
       busy61c=false
     }
   }
-$('fresh61c').onclick=openSaves;
+
 for(let type of ['pointerdown','keydown'])document.addEventListener(type,e=>{
     if(eligible61c()&&e.target.closest?.('main'))lastAction61c=Date.now()
   },true);
@@ -261,7 +261,7 @@ function readStatsHistory62ef(){
 let pointCongratsPending59=null,pointCongratsSeen59=new Set(),pointCongratsView59=0;
 const pointTips62dt=[
   'Have you tried moving your lines using the arrows?',
-  'Try a fresh board in Manage Boards. Your personal best stays saved.',
+  'Try Start Fresh in Hints. Today’s best board stays saved.',
   'Use today’s hint to find all 3 Mystery Words for bonus points.',
   'Try connecting multiple words with a single letter.',
   'Make the game your own. Try Dark Mode or Original in Settings → Appearance.',
@@ -707,7 +707,7 @@ let recapAccepted62bz=new Set();
     if(liveOpen&&gate.hidden)observedOpen62cs=true;
     if(!liveOpen&&wasOpen62cb&&gate.hidden){
       cancelBoardGesture(false);
-      closeBoards62cx();
+      closeHints62ey();
       closing62cs=observedOpen62cs;
       observedOpen62cs=false;
       document.querySelectorAll('dialog[open]:not(#dailyPreview)').forEach(d=>d.close());
@@ -863,7 +863,7 @@ function applyCloud(x,animate=false){
         solveFlash.clear();
       }
       update(!animate);
-      if(!$('myBoards62cx').hidden)paintBoards62cx();
+      paintHintBoards62ey();
       if($('menuDialog').open)renderMenuTheme();
       clock()
     }finally{
@@ -1377,7 +1377,7 @@ $('devOpen').onclick=()=>devControl(true);
     if(!liveOpen)return alert('Open the test game first.');
     if(confirm('Clear the current test board? Saved boards and best score remain.')){
       $('settingsDialog').close();
-      clearBoard()
+      changeBoard62cx(null)
     }
   };
 
