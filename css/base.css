@@ -220,3 +220,10 @@ html .dpad button.move-available62cj{background:var(--tl-accent,#1F6B5B)!importa
 html[data-tl-look] .compact-controls62ey #summary:not(.return-game),.compact-controls62ey #summary:not(.return-game){width:100%;font-size:clamp(11px,3.3vw,15px);font-weight:600;color:var(--tl-accent,#1f6b5b);border-color:var(--tl-accent,#1f6b5b)}
 html[data-tl-look] .compact-controls62ey #summary.return-game,.compact-controls62ey #summary.return-game{width:100%;font-size:10px;line-height:1.15;padding:3px}
 @media(max-width:350px){.control-area.newcontrols.compact-controls62ey{gap:4px;grid-template-columns:minmax(42px,.85fr) minmax(0,2.75fr) minmax(0,1.38fr)}.compact-controls62ey .dpad,.compact-controls62ey .editcontrols{gap:2px}}
+
+/* V62EZ: give distinct control groups and the directional buttons more room. */
+.control-area.newcontrols.compact-controls62ey{gap:clamp(7px,2.65vw,13px);box-sizing:border-box;padding-block:3px 4px}
+.compact-controls62ey .movecontrols{gap:5px}
+.compact-controls62ey .dpad,.compact-controls62ey .editcontrols{gap:clamp(4px,1.4vw,7px)}
+.compact-controls62ey #undo svg{width:clamp(23px,7vw,31px);stroke-width:1.9}
+@media(max-width:350px){.control-area.newcontrols.compact-controls62ey{gap:7px}.compact-controls62ey .dpad,.compact-controls62ey .editcontrols{gap:3px}}
