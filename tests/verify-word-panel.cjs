@@ -17,8 +17,8 @@ context.renderDiscovery62cu([{w:'ELM'},{w:'PINE'},{w:'TREES'}]);
 assert.equal($('themeCheck59').hidden,false);
 assert.equal($('themeTiles').children[3].children.at(-1).textContent,'+10 ✓');
 context.bonusEnabled=false;context.renderDiscovery62cu();assert.equal($('themeTiles').hidden,true);
-assert.match(html,/<button id="manageBoards"[^>]*>Manage Boards<\/button>/);
-assert.match(html,/<button id="summary"[^>]*>Words<\/button>/);
+assert.doesNotMatch(html,/id="manageBoards"/);
+assert.match(html,/<button id="summary"[^>]*>Hints<\/button>/);
 assert.match(html,/id="wordsOnBoard62eb"[^>]*>Words on Current Board \(0\)/);
 assert.match(html,/id="showAll"[^>]*><span[^>]*>See Outlined Words on Board/);
 assert.equal((html.match(/id="shuffle"/g)||[]).length,1);
@@ -35,12 +35,12 @@ assert.deepEqual([...sh.b],[1,4,null,null]);assert.deepEqual([...sh.order],[2,1,
 assert.deepEqual([...sh.order].sort((a,b)=>a-b),[0,1,2,3,4,5]);
 assert.equal(snapshots,1);assert.equal(saves,1);assert.equal(renders,1);
 assert.match(css,/#wordDialog #wordScroll61a\{[^}]*overflow-y:auto[^}]*padding-inline-end:12px[^}]*margin-inline-end:-10px[^}]*scrollbar-gutter:stable/);
-assert.match(game,/\$\('summary'\)\.textContent=showAll\?'Return to Game':'Words'/);
+assert.match(game,/\$\('summary'\)\.textContent=showAll\?'Return to Game':'Hints'/);
 console.log('PASS: flat Words layout, retained discovery across boards, board-specific bonuses, completion, tracing controls, and keyboard shuffle without altering placed letters.');
 
 assert.match(html,/id="wordsOnBoard62eb"[^>]*>Words on Current Board \(0\)<\/b><\/div>/);
 assert.match(css,/#wordDialog #words \.wordline\{display:grid;grid-template-columns:6\.2em max-content;justify-content:start;align-items:baseline;gap:5px/);
-const wordListCode=game.slice(game.indexOf("  $('wordsOnBoard62eb').textContent="),game.indexOf("  render();\n  if(!$('myBoards62cx').hidden)"));
+const wordListCode=game.slice(game.indexOf("  $('wordsOnBoard62eb').textContent="),game.indexOf("  render();\n  paintHintBoards62ey();"));
 context.words=[{w:'WOMEN',p:15,dir:'H'},{w:'OMEN',p:10,dir:'V'},{w:'PINE',p:14,bonus:5,dir:'D'}];
 vm.runInContext(wordListCode,context);
 const wordRows=$('words').children;
