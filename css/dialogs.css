@@ -256,3 +256,11 @@ html[data-tl-look="night"] #summary.words-hint62ew{outline-color:#69b99b!importa
 #wordDialog #showAll{min-height:46px}
 #wordDialog .current-words62eb .word-list-heading62eb{margin-bottom:7px}
 @media(max-width:350px){#wordDialog :is(#challenge59,#dailyTheme,#showAll,.current-words62eb),#wordDialog #dailyTheme:has(#themeTiles:not([hidden])){padding:10px 8px}#wordDialog #wordScroll61a{gap:8px}}
+
+/* V62FD: first mystery-word discovery, consistent with the other teaching cards. */
+#mysteryIntro62fd{box-sizing:border-box;width:min(90vw,360px);max-height:90dvh;overflow:auto;padding:22px;text-align:center;background:var(--tl-panel,#faf5e9);color:var(--tl-ink,#2e2e2e);border:1px solid var(--tl-edge,#d4cbb9);border-radius:var(--tl-radius,12px)}
+#mysteryIntro62fd h2{font-size:25px;line-height:1.2;margin:0 0 13px;color:var(--tl-accent,#1f6b5b)}
+#mysteryIntro62fd h3{font-size:18px;line-height:1.3;margin:0 0 14px}
+#mysteryIntro62fd p{font-size:15px;line-height:1.5;margin:0 0 19px}
+#mysteryIntro62fd footer{display:block;margin:0}
+#mysteryIntro62fd footer button{width:100%;min-height:44px;background:var(--tl-primary,#1f6b5b);color:var(--tl-primary-ink,#fff);border:1px solid var(--tl-primary-edge,#1f6b5b);font-weight:700;border-radius:var(--tl-button-radius,8px)}
