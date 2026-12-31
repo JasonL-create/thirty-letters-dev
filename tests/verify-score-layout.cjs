@@ -50,9 +50,9 @@ assert.match(css,/#challengeComplete62ef:has\(#challengeStreak62ef:not\(\[hidden
 assert.doesNotMatch(css,/#challengeComplete62ef small\{[^}]*position:absolute/);
 console.log('PASS: evenly spaced completed challenge lines with regular two-row layout before completion or while streak loads.');
 
-assert.match(html,/<span id="score">0<\/span><span id="todayBest62bm"[^>]*hidden>0<\/span><span class="score-unit62eu">pts<\/span><\/span>/);
-assert.match(css,/grid-template-rows:16px 32px;gap:3px/);
-assert.match(css,/#scoreProgress62dv,#challengeTarget62ef\)\{position:relative;display:inline-flex;align-items:baseline;justify-content:center;width:max-content/);assert.match(css,/\.score-unit62eu\{position:absolute;inset-inline-start:100%/);
+assert.match(html,/<span id="score">0<\/span><span id="todayBest62bm"[^>]*hidden>0<\/span><\/span>/);
+assert.match(css,/grid-template-rows:16px minmax\(32px,auto\);gap:3px/);
+assert.match(css,/#scoreProgress62dv,#challengeTarget62ef\)\{position:relative;display:inline-flex;align-items:baseline;justify-content:center;width:max-content/);
 assert.match(css,/#todayBest62bm\{[^}]*color:var\(--tl-accent,#1f6b5b\)/);
 ctx.day='2026-12-28';ctx.challenge59Data={date:ctx.day,target:190,best_score:228};ctx.best=228;
 $('score').textContent=134;ctx.renderChallenge59();
@@ -88,6 +88,11 @@ ctx.showBest62eo(true);assert.equal($('rankText').hidden,false);assert.equal($('
 ctx.showBest62eo(false);assert.equal($('myScore61a')['aria-describedby'],'currentScoreLabel62eu scoreProgress62dv');
 const card=html.slice(html.indexOf('<div class="scores race-panel">'),html.indexOf('<div id="feedback"'));
 assert(card.indexOf('id="race"')<card.indexOf('id="myScore61a"'));assert(card.indexOf('id="myScore61a"')<card.indexOf('id="challengeScoreboard62ee"'));
-assert.equal((card.match(/class="score-unit62eu">pts<\/span>/g)||[]).length,2);
+assert.doesNotMatch(card,/score-unit62eu|>pts<\/span>/);
 assert.match(css,/#race\{grid-column:1;grid-row:1/);assert.match(css,/#myScore61a\{grid-column:2;grid-row:1/);assert.match(css,/#challengeScoreboard62ee\{grid-column:3;grid-row:1/);
-console.log('PASS: explicit leaderboard panel, rank remains visible, 4-digit comma formatting, and both centered number wrappers with independently positioned units.');
+console.log('PASS: explicit leaderboard panel, rank remains visible, 4-digit comma formatting, and both centered number wrappers without units.');
+
+assert.match(css,/#currentScoreLabel62eu,#todayBestLabel62eo\)\{color:var\(--tl-ink,#2e2e2e\)\}/);
+assert.match(css,/\.number\{font-size:clamp\(26px,8.2vw,38px\);line-height:1;font-weight:700/);
+assert.match(css,/#challengeScoreboard62ee \.number\{font-size:clamp\(19px,5.6vw,26px\);font-weight:400\}/);
+console.log('PASS: charcoal heading, larger bold green score, smaller regular-weight challenge, no points suffix.');
