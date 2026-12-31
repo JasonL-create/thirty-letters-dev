@@ -60,7 +60,15 @@ assert(hintScroll.indexOf('id="startFresh62cx"')<hintScroll.indexOf('id="challen
 assert(hintScroll.indexOf('id="todayBestBoard62cx"')<hintScroll.indexOf('id="dailyTheme"'));
 const dpad=html.match(/<div class="dpad">([\s\S]*?)<\/div>/)[1];
 assert.deepEqual([...dpad.matchAll(/data-dir="([^"]+)"/g)].map(x=>x[1]),['up','down','left','right']);
-assert.match(html,/<button id="undo"[^>]*>[\s\S]*?<path d="M3 12a9 9 0 1 1 2\.64 6\.36M3 5v7h7"/);
+assert.match(html,/<button id="undo"[^>]*>[\s\S]*?<path d="M6\.1 6\.1a8\.35 8\.35 0 1 1-\.2 11\.4"\/><path d="M3\.3 9\.1 3\.8 2\.6 10\.2 8\.2Z" fill="currentColor" stroke="none"/);
 assert.match(base,/gap:clamp\(7px,2\.65vw,13px\)/);
 assert.match(css,/#wordDialog :is\(#challenge59,#dailyTheme,#showAll,\.current-words62eb\),#wordDialog #dailyTheme:has\(#themeTiles:not\(\[hidden\]\)\)\{[\s\S]*?border:1px solid var\(--tl-edge,#d4cbb9\);border-radius:9px/);
 console.log('PASS: board actions first, scrollable cards, up/down/left/right order, circular undo and improved control spacing.');
+// Available arrows use Hints' shared accent with no filled background in any appearance.
+const moveRules=[...base.matchAll(/html \.dpad button\.move-available62cj\{([^}]+)\}/g)];
+assert.equal(moveRules.length,1);
+assert.match(moveRules[0][1],/border-color:var\(--tl-accent,#1f6b5b\)!important/);
+assert.match(moveRules[0][1],/color:var\(--tl-accent,#1f6b5b\)!important/);
+assert.doesNotMatch(moveRules[0][1],/background/);
+assert.doesNotMatch(css,/\.dpad button\.move-available62cj/);
+console.log('PASS: available arrow outlines and ink match Hints without a fill, including Dark Mode.');
