@@ -74,8 +74,8 @@ console.log('PASS: explicit leaderboard panel, rank remains visible, 4-digit com
 
 assert.match(css,/#currentScoreLabel62eu\)\{color:var\(--tl-ink,#2e2e2e\)\}/);
 assert.match(css,/\.number\{font-size:clamp\(26px,8.2vw,38px\);line-height:1;font-weight:700/);
-assert.match(css,/#challengeScoreboard62ee \.number\{font-size:clamp\(19px,5.6vw,26px\);font-weight:400\}/);
-console.log('PASS: charcoal heading, larger bold green score, smaller regular-weight challenge, no points suffix.');
+assert.match(css,/#challengeScoreboard62ee \.number\{font-size:clamp\(22px,6.7vw,31px\);font-weight:500\}/);
+console.log('PASS: charcoal heading, larger bold green score, smaller medium-weight challenge, no points suffix.');
 assert.match(css,/\.race-panel #race\{grid-column:3;grid-row:1;text-align:center;[^}]*padding-inline:5px/);
 console.log('PASS: right column group name, rank and leaderboard link centered with symmetric padding.');
 
@@ -122,3 +122,18 @@ assert.match(css,/\.compact-controls62ey \.movecontrols\{position:static;min-wid
 assert.doesNotMatch(css,/\.compact-controls62ey \.movecontrols>small/);
 assert.match(css,/html \.dpad button\.move-available62cj/);
 console.log('PASS: single-row directional controls with accessible names and availability indicators, without a visual label.');
+
+// V62FJ: progress follows the daily best and disappears on completion or before the puzzle loads.
+ctx.day='2026-12-31';ctx.best=20;ctx.challenge59Data={date:ctx.day,target:193,best_score:0};
+$('score').textContent='20';ctx.renderChallenge59();
+let progress=$('challengeProgress62fj');
+assert.equal(progress.hidden,false);assert.equal(progress.max,193);assert.equal(progress.value,20);assert.equal(progress.title,'20 of 193 points');
+ctx.best=90;ctx.challenge59Data.best_score=121;$('score').textContent='10';ctx.renderChallenge59();
+assert.equal(progress.value,121);assert.equal(progress.title,'121 of 193 points');
+ctx.best=220;ctx.renderChallenge59();assert.equal(progress.hidden,true);assert.equal(progress.value,193);assert.equal($('challengeComplete62ef').hidden,false);
+ctx.day='2027-01-01';ctx.best=0;ctx.renderChallenge59();assert.equal(progress.hidden,true);assert.equal(progress.value,0);
+ctx.challenge59Data={date:ctx.day,target:200,best_score:0};ctx.renderChallenge59();assert.equal(progress.hidden,false);assert.equal(progress.value,0);assert.equal(progress.max,200);
+assert.match(html,/<progress id="challengeProgress62fj" max="1" value="0" aria-label="Today’s Point Challenge progress" hidden><\/progress>/);
+assert.match(css,/#challengeProgress62fj\{grid-row:3;grid-column:1;display:block;width:70%;max-width:100px;height:5px/);
+assert.match(css,/#challengeProgress62fj\[hidden\]\{display:none!important\}/);
+console.log('PASS: compact third-row daily-best progress, capped at target, hides on completion, resets with next puzzle.');
