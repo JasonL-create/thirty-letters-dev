@@ -177,7 +177,13 @@ html[data-tl-look="night"] :is(#board,#bank) .tile:not(.empty):not(.used):not(.f
 .race-panel #rankText{font-size:clamp(10px,2.85vw,13px);font-variant-numeric:tabular-nums}
 .race-panel #leaderboardLink62eu{font-size:clamp(9px,2.85vw,13px);line-height:1.15;color:var(--tl-accent,#1f6b5b);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .race-panel :is(#myScore61a,#challengeScoreboard62ee) .number{font-size:clamp(26px,8.2vw,38px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.5px}
-.race-panel #challengeScoreboard62ee .number{font-size:clamp(19px,5.6vw,26px);font-weight:400}
+.race-panel #challengeScoreboard62ee .number{font-size:clamp(22px,6.7vw,31px);font-weight:500}
+/* V62FJ: understated challenge progress in the existing third row. */
+.race-panel #challengeProgress62fj{grid-row:3;grid-column:1;display:block;width:70%;max-width:100px;height:5px;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;overflow:hidden;background:var(--tl-edge,#d4cbb9);accent-color:var(--tl-accent,#1f6b5b)}
+.race-panel #challengeProgress62fj::-webkit-progress-bar{background:var(--tl-edge,#d4cbb9);border-radius:999px}
+.race-panel #challengeProgress62fj::-webkit-progress-value{background:var(--tl-accent,#1f6b5b);border-radius:999px}
+.race-panel #challengeProgress62fj::-moz-progress-bar{background:var(--tl-accent,#1f6b5b);border-radius:999px}
+.race-panel #challengeProgress62fj[hidden]{display:none!important}
 .race-panel #score{color:var(--tl-accent,#1f6b5b)}
 .race-panel #scoreTarget62dv{color:var(--tl-ink,#2e2e2e)}
 .race-panel :is(#scoreProgress62dv,#challengeTarget62ef){position:relative;display:inline-flex;align-items:baseline;justify-content:center;width:max-content;max-width:100%;white-space:nowrap}
@@ -210,7 +216,7 @@ main[data-installed-phone] .race-panel :is(#myScore61a,#challengeScoreboard62ee,
 
 /* Base layout section 30 */
 /* V62FA: available moves share the Hints accent border and ink; the control surface stays unchanged. */
-html .dpad button.move-available62cj{border-color:var(--tl-accent,#1f6b5b)!important;color:var(--tl-accent,#1f6b5b)!important}
+html .dpad button.move-available62cj{border-width:2px!important;border-color:var(--tl-accent,#1f6b5b)!important;color:var(--tl-accent,#1f6b5b)!important}
 
 /* V62EY: compact single-row gameplay controls; Hints, line movement, undo, remove. */
 .control-area.newcontrols.compact-controls62ey{display:grid;grid-template-columns:minmax(47px,.85fr) minmax(0,2.75fr) minmax(0,1.38fr);align-items:end;gap:clamp(4px,1.4vw,9px);width:100%}
