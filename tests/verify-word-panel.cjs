@@ -53,3 +53,14 @@ assert.equal(wordRows[2].children[1].title,'9 + 5 bonus = 14 pts');
 assert.equal(wordRows[2].children[1]['aria-label'],'9 + 5 bonus = 14 pts');
 assert.match(wordRows[2].className,/daily-match/);
 console.log('PASS: aligned score labels, word directions and mystery bonus descriptions.');
+
+// V62EZ: board actions first, distinct cards, and compact reordered controls.
+const hintScroll=html.slice(html.indexOf('id="wordScroll61a"'),html.indexOf('</dialog>',html.indexOf('id="wordScroll61a"')));
+assert(hintScroll.indexOf('id="startFresh62cx"')<hintScroll.indexOf('id="challenge59"'));
+assert(hintScroll.indexOf('id="todayBestBoard62cx"')<hintScroll.indexOf('id="dailyTheme"'));
+const dpad=html.match(/<div class="dpad">([\s\S]*?)<\/div>/)[1];
+assert.deepEqual([...dpad.matchAll(/data-dir="([^"]+)"/g)].map(x=>x[1]),['up','down','left','right']);
+assert.match(html,/<button id="undo"[^>]*>[\s\S]*?<path d="M3 12a9 9 0 1 1 2\.64 6\.36M3 5v7h7"/);
+assert.match(base,/gap:clamp\(7px,2\.65vw,13px\)/);
+assert.match(css,/#wordDialog :is\(#challenge59,#dailyTheme,#showAll,\.current-words62eb\),#wordDialog #dailyTheme:has\(#themeTiles:not\(\[hidden\]\)\)\{[\s\S]*?border:1px solid var\(--tl-edge,#d4cbb9\);border-radius:9px/);
+console.log('PASS: board actions first, scrollable cards, up/down/left/right order, circular undo and improved control spacing.');
