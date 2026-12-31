@@ -92,8 +92,16 @@ async function fetchChallenge59(){
       let r=await client.rpc('tl_challenge59',{p_id:p.id,p_test:DEV});
       if(r.error)throw r.error;
       if(livePuzzle?.id===p.id&&liveUser===u){
+        const prior=challenge59Data;
         challenge59Data=r.data;
         renderChallenge59();
+        // Any successful challenge read can be the first to confirm the target.
+        // Detect completion here, not just in publish(): a concurrent refresh
+        // may have already received the verified score before publish resumes.
+        const confirmed=challenge59Data;
+        if(prior?.date===day&&confirmed?.date===day&&Number(prior.target)===Number(confirmed.target)&&Number(prior.best_score)<Number(confirmed.target)&&Number(confirmed.best_score)>=Number(confirmed.target)){
+          queuePointCongrats59(confirmed);
+        }
         // Fetch only when the challenge is complete and no history is cached.
         // The scoreboard and congratulations card share the same history request.
         const d=challenge59Data,target=Number(d?.target);
@@ -807,9 +815,7 @@ function scoreSubmission62ct(){
       let r=await client.rpc(DEV?'tl_dev_publish60':'tl_publish61',{p_id:livePuzzle.id,p_board:board,p_solve:solve,p_test:testMode,p_full:full});
       if(r.error)throw r.error;
       lastSent=key;
-      let priorChallenge=challenge59Data;
       await fetchChallenge59();
-      if(priorChallenge&&challenge59Data&&priorChallenge.date===challenge59Data.date&&priorChallenge.target===challenge59Data.target&&priorChallenge.best_score<priorChallenge.target&&challenge59Data.best_score>=challenge59Data.target)queuePointCongrats59(challenge59Data);
       await careerCheck62cw(careerBefore);
       if($('statsDialog').open)fetchOfficialStats();
     }catch(e){
