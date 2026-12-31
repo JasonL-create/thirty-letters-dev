@@ -235,3 +235,12 @@ html[data-tl-look="night"] #wordDialog .theme51row .word-bonus62eb.earned62eb{co
 #wordsHint62ew footer button{width:100%;min-height:44px;background:var(--tl-primary,#1f6b5b);color:var(--tl-primary-ink,#fff);border:1px solid var(--tl-primary-edge,#1f6b5b);font-weight:700;border-radius:var(--tl-button-radius,8px)}
 #summary.words-hint62ew{outline:3px solid #287b58!important;outline-offset:-3px!important;font-weight:700}
 html[data-tl-look="night"] #summary.words-hint62ew{outline-color:#69b99b!important}
+
+/* V62EY: board actions stay in the existing scrollable Hints menu. */
+#wordDialog .hint-board-actions62ey{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--tl-edge,#d4cbb9)}
+#wordDialog .hint-board-actions62ey button{font:500 13px/1.25 system-ui,sans-serif;min-height:40px;width:100%;padding:9px 12px;text-align:center;border-color:var(--tl-edge,#d4cbb9)}
+#wordDialog #todayBestBoard62cx{color:var(--tl-accent,#1f6b5b)}
+#wordDialog #bestScore62ey{font-weight:600;margin-inline-start:5px;font-variant-numeric:tabular-nums}
+#wordDialog .hint-board-actions62ey button:disabled{opacity:.5}
+#clearDialog .board-confirm62ey{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#clearDialog .board-confirm62ey button{min-height:44px}
