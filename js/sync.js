@@ -393,6 +393,24 @@ $('simulate60a').onclick=()=>{
   };
 $('devControls57').hidden=true;
 let devAdminAccess=false;
+function setDevScoreboardPreview62fo(enabled){
+    const active=DEV&&devAdminAccess&&enabled;
+    window.devScoreboardPreview62fo=!!active;
+    const button=$('devScoreboardPreview62fo');
+    button.textContent=active?'End Completed Scoreboard Preview':'Preview Completed Scoreboard';
+    button.setAttribute('aria-pressed',String(!!active));
+    $('testBanner').textContent=active?'BETA TEST MODE · Scoreboard preview only':'BETA TEST MODE · Practice results only';
+    renderChallenge59();
+  }
+$('devScoreboardPreview62fo').onclick=()=>{
+    if(!DEV||!devAdminAccess)return;
+    if(!window.devScoreboardPreview62fo&&(!liveOpen||!hasStarted())){
+      alert('Open the test game and start the board first.');
+      return;
+    }
+    setDevScoreboardPreview62fo(!window.devScoreboardPreview62fo);
+    $('settingsDialog').close();
+  };
   let refreshing=false,publishing=false,dirty=false,lastSent='',lastFetch=0,finalReady=false,rankBusy=false;
 async function fetchOfficialStats(){
     if(!liveUser)return;
@@ -1097,7 +1115,8 @@ async function refreshPuzzle(){
       }
       if(changed){
         challenge59Data=null;
-        renderChallenge59()
+        if(DEV&&window.devScoreboardPreview62fo)setDevScoreboardPreview62fo(false);
+        else renderChallenge59()
       }
       livePuzzle=p;
       serverOffset=Date.parse(p.server_now)-Date.now();
