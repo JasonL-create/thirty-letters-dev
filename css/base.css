@@ -164,11 +164,11 @@ html[data-tl-look="night"] :is(#board,#bank) .tile:not(.empty):not(.used):not(.f
 #rankDetail53{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 #rankScroll53{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
-/* V62FB: current-board score, daily challenge, and leaderboard in left-to-right order. */
-.race-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:0;align-items:stretch;padding:6px 0}
+/* V62FM: leaderboard, challenge, and current-board score in left-to-right order. */
+.race-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:0;align-items:stretch;padding:6px 0;border-width:2px}
 .race-panel :is(#myScore61a,#challengeScoreboard62ee,#race){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:15px 24px 14px;gap:0;align-content:center;align-items:center;justify-items:center;min-width:0;box-sizing:border-box;padding:0 5px;text-align:center;background:transparent;box-shadow:none;border:0;border-radius:0;align-self:stretch;line-height:1.15}
-.race-panel #race{grid-column:3;grid-row:1;text-align:center;width:auto;max-width:none;padding-inline:5px;border:0;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
-.race-panel #myScore61a{grid-column:1;grid-row:1;cursor:default}
+.race-panel #race{grid-column:1;grid-row:1;text-align:left;justify-items:start;width:auto;max-width:none;padding-inline:clamp(5px,2vw,10px) 5px;border:0}
+.race-panel #myScore61a{grid-column:3;grid-row:1;cursor:default;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
 .race-panel #challengeScoreboard62ee{grid-column:2;grid-row:1;border-inline-start:1px solid var(--tl-edge,#d4cbb9)}
 .race-panel .score-panel-label62ee,.race-panel #race small{display:block;width:100%;min-width:0;max-width:100%;font-family:inherit;font-size:clamp(10px,3.05vw,14px);line-height:1.15;font-weight:400;color:var(--tl-ink,#2e2e2e);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .race-panel :is(#raceLabel62df,#currentScoreLabel62eu,.challenge-label62ee){font-weight:700}
@@ -231,7 +231,7 @@ html .dpad button.move-available62cj{border-width:2px!important;border-color:var
 .compact-controls62ey :is(#undo,#return){grid-column:auto;grid-row:auto;font-size:clamp(23px,7vw,30px)}
 .compact-controls62ey .dpad button{font-size:clamp(20px,6.5vw,28px)}
 .compact-controls62ey .editcontrols svg{width:clamp(20px,6vw,26px);height:auto}
-html[data-tl-look] .compact-controls62ey #summary:not(.return-game),.compact-controls62ey #summary:not(.return-game){width:100%;font-size:clamp(11px,3.3vw,15px);font-weight:600;color:var(--tl-accent,#1f6b5b);border-color:var(--tl-accent,#1f6b5b)}
+html[data-tl-look] .compact-controls62ey #summary:not(.return-game),.compact-controls62ey #summary:not(.return-game){width:100%;font-size:clamp(11px,3.3vw,15px);font-weight:600;color:var(--tl-ink,#2e2e2e);border-color:var(--tl-edge,#d4cbb9)}
 html[data-tl-look] .compact-controls62ey #summary.return-game,.compact-controls62ey #summary.return-game{width:100%;font-size:10px;line-height:1.15;padding:3px}
 @media(max-width:350px){.control-area.newcontrols.compact-controls62ey{gap:4px;grid-template-columns:minmax(42px,.85fr) minmax(0,2.75fr) minmax(0,1.38fr)}.compact-controls62ey .dpad,.compact-controls62ey .editcontrols{gap:2px}}
 

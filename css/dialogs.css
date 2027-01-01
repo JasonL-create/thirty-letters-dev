@@ -233,8 +233,7 @@ html[data-tl-look="night"] #wordDialog .theme51row .word-bonus62eb.earned62eb{co
 #wordsHint62ew p{font-size:15px;line-height:1.45;margin:0 0 14px}
 #wordsHint62ew footer{display:block;margin:4px 0 0}
 #wordsHint62ew footer button{width:100%;min-height:44px;background:var(--tl-primary,#1f6b5b);color:var(--tl-primary-ink,#fff);border:1px solid var(--tl-primary-edge,#1f6b5b);font-weight:700;border-radius:var(--tl-button-radius,8px)}
-#summary.words-hint62ew{outline:3px solid #287b58!important;outline-offset:-3px!important;font-weight:700}
-html[data-tl-look="night"] #summary.words-hint62ew{outline-color:#69b99b!important}
+#summary.words-hint62ew{outline:2px solid var(--tl-ink,#2e2e2e)!important;outline-offset:-2px!important;font-weight:700}
 
 /* V62EY: board actions stay in the existing scrollable Hints menu. */
 #wordDialog .hint-board-actions62ey{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--tl-edge,#d4cbb9)}
