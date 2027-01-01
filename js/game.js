@@ -57,7 +57,7 @@ function renderChallenge59(){
   progress.value=target===null?0:Math.min(target,Math.max(0,score));
   progress.title=target===null?'':Math.min(target,Math.max(0,score))+' of '+target+' points';
   const streak=preview?7:completed?window.pointChallengeStreak62ef?.():null;
-  const streakLabel=Number.isInteger(streak)&&streak>0?streak+' Day Streak':'';
+  const streakLabel=Number.isInteger(streak)&&streak>0?streak+' Day\nChallenge Streak':'';
   $('challengeStreak62ef').hidden=!streakLabel;
   if($('challengeStreak62ef').textContent!==streakLabel)$('challengeStreak62ef').textContent=streakLabel;
   $('challenge59').hidden=!ok;
