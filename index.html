@@ -52,8 +52,8 @@ html[data-tl-look="modern"] #menuButton {
   box-shadow:inset 0 1px 1px #ffffff50,inset 0 -3px 0 #17252d,0 3px 5px #0007;
 }
 /* Existing three-column scoreboard, with a warm face and restrained green edge. */
-html[data-tl-look="modern"] .race-panel {
-  --tl-ink:#29372f;--tl-muted:#5b6258;--tl-edge:#c7c4a6;--tl-accent:#26754b;
+html[data-tl-look="modern"] :is(.race-panel,#board,dialog).race-panel {
+  --tl-panel:#f1e8d0;--tl-ink:#29372f;--tl-muted:#5b6258;--tl-edge:#c7c4a6;--tl-accent:#26754b;
   background:linear-gradient(180deg,#fff8e5 0%,#f1e8d0 52%,#e1d5b4 100%);
   color:var(--tl-ink);
   border-color:#83b884;
