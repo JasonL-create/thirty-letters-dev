@@ -112,14 +112,13 @@ html[data-tl-look="modern"] #board .tile.selected {
   box-shadow:inset 0 0 0 1px #e5ffd6,inset 0 0 10px #70ef6760,0 0 7px #8dfb8caa;
   z-index:1;
 }
-/* Occupied selection uses deep copper for contrast against the gold tile. */
+/* Occupied selection retains the same green as empty cells, with a thicker ring. */
 html[data-tl-look="modern"] #board .tile.selected:not(.empty) {
-  outline:3px solid #a84619;
-  outline-offset:-3px;
-  box-shadow:inset 0 0 0 1px #ffe5b7,inset 0 0 10px #c76b3544,0 0 7px #e7834399;
+  outline-width:3.5px;
+  outline-offset:-3.5px;
 }
 html[data-tl-look="modern"] #board .tile.picked {outline:2px dashed #d9ffd2}
-html[data-tl-look="modern"] #board .tile.picked:not(.empty) {outline:3px dashed #a84619;outline-offset:-3px}
+html[data-tl-look="modern"] #board .tile.picked:not(.empty) {outline:3.5px dashed #a7ff92;outline-offset:-3.5px}
 html[data-tl-look="modern"] .word-outlines rect {stroke:#a4ff96;stroke-width:2;opacity:.95}
 html[data-tl-look="modern"] .control-area button:not(.return-game) {
   border-color:#697a83;
