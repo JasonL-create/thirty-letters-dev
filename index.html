@@ -38,12 +38,9 @@ html[data-tl-look="modern"] main>header {
   background:transparent;
   color:var(--tl-ink);
 }
-html[data-tl-look="modern"] .brand {
-  color:#fff2d6;
-  text-shadow:0 1px 0 #a48a58,0 2px 1px #111b1d,0 4px 5px #0009;
-}
-html[data-tl-look="modern"] .brand em {color:#a4d99b;text-shadow:0 1px 0 #47714f,0 2px 2px #111b1d}
-html[data-tl-look="modern"] .brand img {box-shadow:0 2px 5px #0c161aaa,0 0 0 1px #98c6a46b}
+/* Keep the standard dark-appearance wordmark and unmodified logo. */
+html[data-tl-look="modern"] .brand {color:#e8e1d3}
+html[data-tl-look="modern"] .brand em {color:#a8d5bd}
 html[data-tl-look="modern"] #menuButton {
   border:1px solid #77878b;
   border-radius:12px;
@@ -51,14 +48,14 @@ html[data-tl-look="modern"] #menuButton {
   color:#f5edde;
   box-shadow:inset 0 1px 1px #ffffff50,inset 0 -3px 0 #17252d,0 3px 5px #0007;
 }
-/* Existing three-column scoreboard, with a warm face and restrained green edge. */
+/* Existing three-column scoreboard, with a warm face and slate edge. */
 html[data-tl-look="modern"] :is(.race-panel,#board,dialog).race-panel {
   --tl-panel:#f1e8d0;--tl-ink:#29372f;--tl-muted:#5b6258;--tl-edge:#c7c4a6;--tl-accent:#26754b;
   background:linear-gradient(180deg,#fff8e5 0%,#f1e8d0 52%,#e1d5b4 100%);
   color:var(--tl-ink);
-  border-color:#83b884;
+  border-color:#4b575d;
   border-radius:15px;
-  box-shadow:inset 0 1px 1px #fff,inset 0 -3px 0 #ab9b7438,0 0 0 2px #263e35,0 4px 8px #0a1219a0;
+  box-shadow:inset 0 1px 1px #fff,inset 0 -3px 0 #ab9b7438,0 4px 8px #07111699;
 }
 html[data-tl-look="modern"] .race-panel #scoreTarget62dv {
   color:#805d20;font-weight:750;text-shadow:0 1px 0 #fff8e4;
